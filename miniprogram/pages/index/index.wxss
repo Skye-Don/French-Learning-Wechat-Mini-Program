@@ -1,0 +1,340 @@
+.hero {
+  padding: 36rpx 40rpx 40rpx;
+}
+.hero__date {
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+  color: var(--c-ink-3);
+  text-transform: uppercase;
+  margin-bottom: 14rpx;
+}
+.hero__title {
+  font-size: 60rpx;
+  line-height: 1.2;
+  color: var(--c-blue);
+  letter-spacing: 0.5rpx;
+}
+.hero__name { color: var(--c-ink); }
+.hero__sub {
+  margin-top: 18rpx;
+  font-size: 25rpx;
+  color: var(--c-ink-3);
+  line-height: 1.6;
+}
+
+/* 今日进度卡 */
+.dash {
+  position: relative;
+  background: linear-gradient(150deg, #21477F 0%, #17396B 52%, #0F2A52 100%);
+  border-radius: var(--r-xl);
+  padding: 40rpx 40rpx 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 18rpx 44rpx rgba(23, 57, 107, 0.24);
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.dash--press {
+  transform: scale(0.985);
+  box-shadow: 0 10rpx 26rpx rgba(23, 57, 107, 0.18);
+}
+.dash::after {
+  content: '';
+  position: absolute;
+  right: -80rpx;
+  top: -100rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+.dash__label {
+  display: flex;
+  align-items: center;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 2rpx;
+}
+.dash__cal {
+  margin-left: 16rpx;
+  padding: 2rpx 14rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 999rpx;
+  font-size: 19rpx;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+.dash__streak {
+  display: flex;
+  align-items: baseline;
+  margin-top: 6rpx;
+}
+.dash__num {
+  font-family: "Songti SC", "Times New Roman", serif;
+  font-size: 84rpx;
+  line-height: 1;
+  color: #fff;
+}
+.dash__unit {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.75);
+  margin-left: 8rpx;
+}
+.dash__hint {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.dash__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.ring {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+.ring__inner { text-align: center; line-height: 1.1; }
+.ring__num { font-size: 42rpx; font-weight: 600; color: #fff; }
+.ring__goal { font-size: 20rpx; color: rgba(255, 255, 255, 0.55); }
+.dash__ringLabel {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 1rpx;
+}
+
+.dash__bar {
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  bottom: 30rpx;
+  height: 6rpx;
+  border-radius: 6rpx;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.dash__barFill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #FFFFFF 0%, #C9D9F0 100%);
+  transition: width 0.5s ease;
+}
+
+/* 区块标题 */
+.section__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  letter-spacing: 0.5rpx;
+  line-height: 1.25;
+}
+.section__zh {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+}
+.section__more {
+  font-size: 24rpx;
+  color: var(--c-ink-3);
+}
+
+/* 每日地道法语卡 */
+.daily {
+  background: #fff;
+  border-radius: var(--r-xl);
+  padding: 36rpx 36rpx 30rpx;
+  box-shadow: var(--sh-md);
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+}
+.daily__top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 28rpx;
+}
+.daily__flag {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+}
+.daily__text {
+  font-size: 42rpx;
+  line-height: 1.5;
+  color: var(--c-ink);
+  letter-spacing: 0.3rpx;
+}
+.daily__zh {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--c-ink-3);
+  line-height: 1.6;
+}
+.daily__divider {
+  height: 1rpx;
+  background: var(--c-line);
+  margin: 28rpx 0 22rpx;
+}
+.daily__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.daily__scene {
+  font-size: 23rpx;
+  color: var(--c-ink-3);
+  flex: 1;
+  margin-right: 20rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.daily__arrow {
+  font-size: 24rpx;
+  color: var(--c-blue);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 开始学习 —— 白底细描边 + serif 斜体 + 三色点，克制的法式 ins 风 */
+.start {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1rpx solid rgba(23, 57, 107, 0.14);
+  border-radius: 32rpx;
+  padding: 42rpx 40rpx 60rpx;
+  box-shadow: 0 12rpx 32rpx rgba(23, 57, 107, 0.07);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  overflow: hidden;
+}
+.start--press {
+  transform: scale(0.978);
+  box-shadow: 0 6rpx 18rpx rgba(23, 57, 107, 0.05);
+}
+
+.start__left { flex: 1; min-width: 0; }
+
+.start__fr {
+  font-size: 56rpx;
+  line-height: 1.1;
+  font-style: italic;
+  color: var(--c-blue);
+  letter-spacing: 0.5rpx;
+}
+
+.start__zh {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 4rpx;
+}
+
+.start__ring {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(23, 57, 107, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.start__arrow {
+  font-size: 34rpx;
+  line-height: 1;
+  color: var(--c-blue);
+  margin-top: -2rpx;
+}
+
+/* 左下角三色小圆点：bleu-blanc-rouge 的极简暗示 */
+.start__tri {
+  position: absolute;
+  left: 42rpx;
+  bottom: 26rpx;
+  display: flex;
+  align-items: center;
+}
+.start__dot {
+  width: 9rpx;
+  height: 9rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+  opacity: 0.9;
+}
+
+.start__sign {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 21rpx;
+  font-style: italic;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+  opacity: 0.75;
+}
+
+/* 即将上线 */
+.soon {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 8rpx 32rpx;
+  border: 1rpx dashed rgba(23, 57, 107, 0.18);
+}
+.soon__item {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.soon__item:last-child { border-bottom: none; }
+.soon__dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--c-red);
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.soon__name { font-size: 27rpx; color: var(--c-ink); }
+.soon__desc { font-size: 22rpx; color: var(--c-ink-3); margin-top: 4rpx; }
+
+.foot {
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  padding: 60rpx 0 20rpx;
+  opacity: 0.7;
+}
+
+/* ---------- V1 并排开始/复习 ---------- */
+.startrow { display: flex; gap: 20rpx; }
+.startrow .start {
+  flex: 1; min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 210rpx;
+  padding: 36rpx 32rpx 30rpx;
+}
+.startrow .start__fr { font-size: 44rpx; }
+.startrow .start__ring {
+  position: absolute; right: 28rpx; bottom: 28rpx;
+  width: 60rpx; height: 60rpx;
+}
+.startrow .start--rev .start__fr { color: var(--c-ink-2); }
+.startrow .start--rev .start__ring { border-color: rgba(23,57,107,.18); }
+.startrow .start--rev .start__arrow { color: var(--c-blue-mid); }

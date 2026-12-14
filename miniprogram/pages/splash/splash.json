@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "login-loading": "/components/login-loading/login-loading"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#FAF8F3",
+  "backgroundTextStyle": "dark"
+}

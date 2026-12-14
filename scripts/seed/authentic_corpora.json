@@ -1,0 +1,1379 @@
+[
+  {
+    "_id": "c001",
+    "title": "在咖啡馆点一杯咖啡",
+    "original_text": "Bonjour, je voudrais un café, s'il vous plaît.",
+    "translation": "你好，我想要一杯咖啡，谢谢。",
+    "source_type": "real_life",
+    "source_name": "巴黎街角咖啡馆 · 教师采编",
+    "source_url": "",
+    "context_scene": "早上进咖啡馆，站在吧台前点单",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "餐饮",
+      "礼貌用语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "je voudrais",
+          "t": "我想要 —— 条件式，比 je veux 委婉得多，几乎是点单标配"
+        },
+        {
+          "w": "s'il vous plaît",
+          "t": "请 —— 对陌生人用 vous 版；熟人用 s'il te plaît"
+        }
+      ],
+      "grammar": "je voudrais 是 vouloir 的条件式现在时。法国人点单几乎不用 je veux，那听起来像命令。",
+      "culture": "进店先说 Bonjour 是硬规矩，不说会被认为没教养。坐下后叫服务员用 \"S'il vous plaît !\" 而不是挥手。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-12",
+    "collected_at": "2026-09-10",
+    "created_at": "2026-11-27T07:51:50.566Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c002",
+    "title": "吃完要结账怎么说",
+    "original_text": "L'addition, s'il vous plaît.",
+    "translation": "请结账。",
+    "source_type": "real_life",
+    "source_name": "里昂小餐馆 · 教师采编",
+    "source_url": "",
+    "context_scene": "餐厅吃完，想付钱离开",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "餐饮",
+      "结账"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "l'addition",
+          "t": "账单（餐厅专用）；超市小票是 le ticket de caisse"
+        }
+      ],
+      "grammar": "省略主谓，只留名词短语 + 礼貌语，是餐厅、商店里最自然的说法。",
+      "culture": "法国餐厅账单不含服务费（service compris 已含 15%），但通常还会留 5% 左右零钱。服务员不会主动送账单，要你叫。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-12",
+    "collected_at": "2026-09-10",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c003",
+    "title": "面包店要一根烤透的法棍",
+    "original_text": "Une baguette, bien cuite, s'il vous plaît.",
+    "translation": "一根法棍，烤透一点，谢谢。",
+    "source_type": "real_life",
+    "source_name": "巴黎 11 区面包店 · 教师采编",
+    "source_url": "",
+    "context_scene": "傍晚面包店排队，前面的人都这么说",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "餐饮",
+      "日常采购"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.9,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "bien cuite",
+          "t": "烤透的 —— 形容面包外壳更脆；相反是 pas trop cuite（别烤太老）"
+        }
+      ],
+      "grammar": "bien + 过去分词表示程度，bien cuite 的 cuite 要与 baguette 阴性单数一致。",
+      "culture": "法棍有明确口感偏好：bien cuite（外脆）、pas trop cuite（偏软）。说出这一句，老板会立刻把你当行家。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-13",
+    "collected_at": "2026-09-11",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c004",
+    "title": "在地铁站找出口",
+    "original_text": "Excusez-moi, où est la sortie ?",
+    "translation": "打扰一下，请问出口在哪？",
+    "source_type": "real_life",
+    "source_name": "巴黎地铁 Châtelet 站 · 教师采编",
+    "source_url": "",
+    "context_scene": "换乘通道里迷路，拦住路人问",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "出行",
+      "问路"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "Excusez-moi",
+          "t": "打扰一下 —— 开口问人前必说，直接说 où est... 会显得唐突"
+        },
+        {
+          "w": "la sortie",
+          "t": "出口；反义 l'entrée 入口"
+        }
+      ],
+      "grammar": "疑问词 où 放句首 + 主谓不倒装，是口语里最常见的问法；书面才用 Où se trouve la sortie ?",
+      "culture": "Châtelet-Les Halles 是欧洲最大地铁站，本地人也常迷路。问路时对方常回 \"Tout droit puis à gauche\"（直走再左转）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-13",
+    "collected_at": "2026-09-11",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c005",
+    "title": "火车站买一张去里昂的票",
+    "original_text": "Je voudrais un billet pour Lyon, demain matin.",
+    "translation": "我想要一张明天早上到里昂的票。",
+    "source_type": "real_life",
+    "source_name": "巴黎里昂车站 SNCF 窗口 · 教师采编",
+    "source_url": "",
+    "context_scene": "火车站人工窗口买票",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "出行",
+      "购票"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "un billet",
+          "t": "车票（火车/飞机/演出）；地铁单程票是 un ticket"
+        },
+        {
+          "w": "demain matin",
+          "t": "明天早上 —— 时间状语直接放句尾，无需介词"
+        }
+      ],
+      "grammar": "billet 与 ticket 的区别是法国人心里的常识，用错会被立刻纠正。",
+      "culture": "SNCF 窗口买票比自助机贵（约 5 欧手续费）。会说 \"un aller simple\"（单程）/\"un aller-retour\"（往返）更省事。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-14",
+    "collected_at": "2026-09-12",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c006",
+    "title": "市场问价",
+    "original_text": "C'est combien, les tomates ?",
+    "translation": "西红柿多少钱？",
+    "source_type": "real_life",
+    "source_name": "普罗旺斯集市 · 教师采编",
+    "source_url": "",
+    "context_scene": "露天市场摊位前问价",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "购物",
+      "数字"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "C'est combien ?",
+          "t": "多少钱 —— 口语万能问价句，比 Quel est le prix 自然得多"
+        }
+      ],
+      "grammar": "口语里 combien 后面不加 de，直接 C'est combien ?；完整说法是 Combien ça coûte ?",
+      "culture": "市场报价常按公斤（le kilo）。回答可能是 \"Trois euros cinquante\"（3 欧 50），不会说小数点。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-14",
+    "collected_at": "2026-09-12",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c007",
+    "title": "邮局买邮票",
+    "original_text": "Bonjour, vous avez des timbres ?",
+    "translation": "你好，你们有邮票吗？",
+    "source_type": "real_life",
+    "source_name": "波尔多邮局 La Poste · 教师采编",
+    "source_url": "",
+    "context_scene": "邮局柜台，想寄明信片",
+    "language_variety": "FR",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "日常办事"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.4,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "un timbre",
+          "t": "邮票；集邮 timbre-poste 的简称"
+        }
+      ],
+      "grammar": "Vous avez...? 是最省力的存在句问法，不需要倒装。",
+      "culture": "法国邮局常排长队，可先在自助机买邮票。寄中国明信片约 1.65 欧（国际优先信函）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-15",
+    "collected_at": "2026-09-13",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c008",
+    "title": "找最近的药房",
+    "original_text": "Je cherche la pharmacie la plus proche.",
+    "translation": "我在找最近的药房。",
+    "source_type": "real_life",
+    "source_name": "尼斯街头 · 教师采编",
+    "source_url": "",
+    "context_scene": "头疼，向路人打听药房",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "问路",
+      "医疗"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "la plus proche",
+          "t": "最近的 —— 最高级，proche 阴性单数配合 pharmacie"
+        }
+      ],
+      "grammar": "定冠词 + plus + 形容词 = 最高级。注意 proche 的阴性是 proche，不加 e。",
+      "culture": "法国药房门口有绿色十字灯，夜间值班药房（pharmacie de garde）信息贴在门上。小病先找药剂师，不用去医院。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-15",
+    "collected_at": "2026-09-13",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c009",
+    "title": "能不能刷卡",
+    "original_text": "Je peux payer par carte ?",
+    "translation": "我可以刷卡吗？",
+    "source_type": "real_life",
+    "source_name": "巴黎面包店收银台 · 教师采编",
+    "source_url": "",
+    "context_scene": "结账时掏出银行卡",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "支付",
+      "日常办事"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "payer par carte",
+          "t": "刷卡支付；现金 payer en espèces，手机支付 payer par téléphone"
+        }
+      ],
+      "grammar": "Je peux + 动词原形 = 我可以……吗，最轻的请求句式。",
+      "culture": "法国很多小店设最低刷卡额（通常 5–10 欧），常见告示 \"CB à partir de 10€\"。CB = carte bleue。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-16",
+    "collected_at": "2026-09-14",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c010",
+    "title": "餐厅问有没有两人的位子",
+    "original_text": "Bonsoir, vous avez une table pour deux ?",
+    "translation": "晚上好，有两人桌吗？",
+    "source_type": "real_life",
+    "source_name": "马赛海边餐厅 · 教师采编",
+    "source_url": "",
+    "context_scene": "晚上七点半，没订位直接进餐厅",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "餐饮",
+      "订位"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "une table pour deux",
+          "t": "两人桌 —— pour + 人数，是全法通用的订位表达"
+        }
+      ],
+      "grammar": "晚上见面用 Bonsoir，下午六点后基本都换 bonsoir；只有告别才用 bonne soirée。",
+      "culture": "法国餐厅七点半前几乎不用订位，八点后没订位很难有座。被拒时对方会说 \"Complet\"（满座）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-16",
+    "collected_at": "2026-09-14",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c011",
+    "title": "地铁停运迟到了怎么道歉",
+    "original_text": "Désolé pour le retard, le métro était bloqué.",
+    "translation": "抱歉迟到了，地铁停运了。",
+    "source_type": "real_life",
+    "source_name": "巴黎某公司前台 · 教师采编",
+    "source_url": "",
+    "context_scene": "上班/上课迟到，进门先解释",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "职场",
+      "道歉"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "le retard",
+          "t": "迟到；être en retard 迟到"
+        },
+        {
+          "w": "bloqué",
+          "t": "被卡住、停运 —— 巴黎人对这个词高度共鸣"
+        }
+      ],
+      "grammar": "Désolé pour + 名词，是最快的道歉；pour le retard 不用 de。",
+      "culture": "巴黎地铁故障（incident technique）是日常，法国人对这个理由接受度极高，几乎不用额外解释。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-17",
+    "collected_at": "2026-09-15",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c012",
+    "title": "打电话预约医生",
+    "original_text": "Bonjour, je voudrais prendre rendez-vous avec le docteur Martin.",
+    "translation": "你好，我想预约马丁医生。",
+    "source_type": "real_life",
+    "source_name": "里昂全科诊所电话 · 教师采编",
+    "source_url": "",
+    "context_scene": "打电话到诊所前台预约",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "医疗",
+      "电话"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "prendre rendez-vous",
+          "t": "预约 —— 固定搭配，prendre un rendez-vous 也对，但口语常省略冠词"
+        }
+      ],
+      "grammar": "rendez-vous 是名词化的 \"rendez vous\"（你们去见），连字符不可省。",
+      "culture": "法国看全科医生必须先预约，直接去医院会被拒。急诊才去 urgences。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-17",
+    "collected_at": "2026-09-15",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c013",
+    "title": "试衣服怎么问",
+    "original_text": "Est-ce que je peux essayer cette veste ?",
+    "translation": "我可以试穿这件外套吗？",
+    "source_type": "real_life",
+    "source_name": "巴黎百货商场 · 教师采编",
+    "source_url": "",
+    "context_scene": "在服装店拿起一件外套",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "购物"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "essayer",
+          "t": "试穿/试用 —— 注意 é 变 è：j'essaie"
+        },
+        {
+          "w": "cette veste",
+          "t": "这件外套 —— veste 阴性，用 cette"
+        }
+      ],
+      "grammar": "Est-ce que 引导一般疑问句，是最安全的口语问法，不用倒装也不会错。",
+      "culture": "试衣间叫 la cabine d'essayage。法国退换货通常 30 天内凭小票，打折商品可能不退。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-18",
+    "collected_at": "2026-09-16",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c014",
+    "title": "超市结账问总价",
+    "original_text": "Ça fait combien en tout ?",
+    "translation": "一共多少钱？",
+    "source_type": "real_life",
+    "source_name": "家乐福收银台 · 教师采编",
+    "source_url": "",
+    "context_scene": "购物车里一堆东西，问收银员总价",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "购物",
+      "数字"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "en tout",
+          "t": "总共 —— 也可说 au total，en tout 更口语"
+        }
+      ],
+      "grammar": "Ça fait... 是结账场景的固定说法，字面是「这做出……（多少钱）」。",
+      "culture": "法国超市收银员会快速问 \"Vous avez la carte ?\"（有会员卡吗），没卡直接说 Non merci。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-18",
+    "collected_at": "2026-09-16",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c015",
+    "title": "工作里说「出了点意外」",
+    "original_text": "Je suis navré, mais il y a eu un contretemps.",
+    "translation": "非常抱歉，中间出了点意外状况。",
+    "source_type": "real_life",
+    "source_name": "巴黎某公司内部邮件 · 教师采编",
+    "source_url": "",
+    "context_scene": "项目延期，向同事/客户说明",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "职场",
+      "书面语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "navré",
+          "t": "非常抱歉 —— 比 désolé 正式、程度更重，职场邮件高频"
+        },
+        {
+          "w": "un contretemps",
+          "t": "意外阻碍、临时变故 —— 委婉说法，暗示「不是我的错」"
+        }
+      ],
+      "grammar": "il y a eu 是 il y a 的复合过去时，强调「已经发生了」。",
+      "culture": "法国职场邮件极少直接说 \"Je n'ai pas fini\"（我没做完），常用 contretemps / imprévu 缓冲。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-19",
+    "collected_at": "2026-09-17",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c016",
+    "title": "请对方明天回电",
+    "original_text": "Pourriez-vous me rappeler demain matin ?",
+    "translation": "您明天上午能给我回个电话吗？",
+    "source_type": "real_life",
+    "source_name": "电话留言 · 教师采编",
+    "source_url": "",
+    "context_scene": "对方没接，留语音或发消息",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "电话",
+      "职场"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "rappeler",
+          "t": "回电 —— 注意 rappeler 是「再叫/回电」，不是「记得」"
+        }
+      ],
+      "grammar": "Pourriez-vous + 动词原形，是条件式礼貌请求，比 Pouvez-vous 更客气。",
+      "culture": "法国职场午休 12:30–14:00，约回电避开这个时段会显得懂行。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-19",
+    "collected_at": "2026-09-17",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c017",
+    "title": "会议里说「原则同意，细节待定」",
+    "original_text": "On est d'accord sur le principe, il reste des détails à régler.",
+    "translation": "原则上我们是一致的，还有些细节要敲定。",
+    "source_type": "real_life",
+    "source_name": "巴黎创业公司周会 · 教师采编",
+    "source_url": "",
+    "context_scene": "会议中表态，既不拒绝也不全盘答应",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "职场",
+      "会议"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "il reste ... à + 动词",
+          "t": "还剩……要做 —— il reste des détails à régler"
+        }
+      ],
+      "grammar": "On 在口语中替代 nous，动词用第三人称单数：On est d'accord（不是 On sommes）。",
+      "culture": "法国会议里 \"sur le principe\" 常是委婉的保留意见，听懂这句等于听懂了一半博弈。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-20",
+    "collected_at": "2026-09-18",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c018",
+    "title": "年轻人说「这也太疯了吧」",
+    "original_text": "C'est ouf, ce truc !",
+    "translation": "这东西也太夸张了吧！",
+    "source_type": "slang",
+    "source_name": "巴黎大学生课间对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "朋友展示一个新东西，表示惊叹",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "俚语",
+      "口语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.9,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "ouf",
+          "t": "疯了、太夸张 —— verlan（音节倒置俚语），由 fou 倒过来"
+        }
+      ],
+      "grammar": "C'est + 形容词 + , ce truc ! 是口语强调结构，把评价前置更带情绪。",
+      "culture": "verlan 起源于巴黎郊区移民社区，把词音节倒过来说：fou→ouf、lourd→relou、femme→meuf。正式场合禁用。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-20",
+    "collected_at": "2026-09-18",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c019",
+    "title": "「我懒得动」",
+    "original_text": "J'ai la flemme.",
+    "translation": "我懒得动。",
+    "source_type": "slang",
+    "source_name": "里昂合租公寓对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "室友叫你出门，你想躺着",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "俚语",
+      "日常"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "avoir la flemme",
+          "t": "犯懒、懒得做 —— 固定搭配，只能说 avoir，不能说 être"
+        }
+      ],
+      "grammar": "avoir la flemme (de faire qch)：J'ai la flemme de sortir. 中文没有完全对应的词。",
+      "culture": "这是法国年轻人最高频的口头词之一，教科书里几乎不出现，但日常一天能听到三次。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-21",
+    "collected_at": "2026-09-19",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c020",
+    "title": "催人「你到底来不来」",
+    "original_text": "Tu viens ou quoi ?",
+    "translation": "你到底来不来？",
+    "source_type": "slang",
+    "source_name": "巴黎地铁站短信 · 教师采编",
+    "source_url": "",
+    "context_scene": "朋友说马上到，等了二十分钟",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "俚语",
+      "短信"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "ou quoi",
+          "t": "还是怎样 —— 句尾附加，表达不耐烦，不译出具体意思"
+        }
+      ],
+      "grammar": "疑问句 + ou quoi 是口语催促句式，语气介于抱怨和玩笑之间。",
+      "culture": "法国人约会普遍迟到 10–15 分钟（quart d'heure de politesse），发这句代表已经等急了。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-21",
+    "collected_at": "2026-09-19",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c021",
+    "title": "「行，回头见」",
+    "original_text": "Ça marche, à plus !",
+    "translation": "行，回头见！",
+    "source_type": "slang",
+    "source_name": "校园走廊告别 · 教师采编",
+    "source_url": "",
+    "context_scene": "答应对方提议后告别",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "口语",
+      "告别"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "Ça marche",
+          "t": "行/可以 —— 表示同意，比 D'accord 更轻松"
+        },
+        {
+          "w": "à plus",
+          "t": "回头见 —— à plus tard 的截断，年轻人日常"
+        }
+      ],
+      "grammar": "省略是口语核心特征：à plus tard → à plus → à +；t'as → tu as。",
+      "culture": "正式场合说 Au revoir，朋友间说 Salut / À plus / Ciao（法国南部尤其爱用 Ciao）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-22",
+    "collected_at": "2026-09-20",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c022",
+    "title": "「他太招人烦了」",
+    "original_text": "Il est trop relou.",
+    "translation": "他太烦人了。",
+    "source_type": "slang",
+    "source_name": "巴黎咖啡店朋友吐槽 · 教师采编",
+    "source_url": "",
+    "context_scene": "跟朋友抱怨某个共同认识的人",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "俚语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "relou",
+          "t": "烦人、黏人 —— verlan，由 lourd（沉重的）倒序而来"
+        }
+      ],
+      "grammar": "trop 在口语里等于「太/非常」，trop bien（太好了）、trop cool。",
+      "culture": "relou 特指「让人有压迫感地烦」，比 énervant 更口语、更带情绪。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-22",
+    "collected_at": "2026-09-20",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c023",
+    "title": "「我累垮了」",
+    "original_text": "Je suis crevé, je vais me coucher.",
+    "translation": "我累垮了，去睡了。",
+    "source_type": "slang",
+    "source_name": "合租公寓晚间对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "晚上十一点，跟室友道晚安",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "俚语",
+      "日常"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "crevé",
+          "t": "累垮的 —— 阴性 crevée；比 fatigué 强烈得多"
+        }
+      ],
+      "grammar": "se coucher 代动词，「上床睡觉」；aller + 不定式表示即将发生的动作。",
+      "culture": "分级：fatigué（有点累）< crevé（很累）< mort（累死了）。说 crevé 时法国人常配一声长叹。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-23",
+    "collected_at": "2026-09-21",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c024",
+    "title": "「明天联系？」",
+    "original_text": "On se capte demain ?",
+    "translation": "明天联系一下？",
+    "source_type": "slang",
+    "source_name": "巴黎朋友群聊 · 教师采编",
+    "source_url": "",
+    "context_scene": "聊完天，约定明天再沟通",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "俚语",
+      "短信"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "se capter",
+          "t": "联系上、碰头 —— 年轻人语，源自 capter 信号「接收到」"
+        }
+      ],
+      "grammar": "代动词 se capter：On se capte = 我们互相联系。同义 On se tient au courant（更正式）。",
+      "culture": "这句几乎不会出现在教材，但在 20–30 岁法国人的微信（WhatsApp）里天天出现。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-23",
+    "collected_at": "2026-09-21",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c025",
+    "title": "「这事有点棘手」",
+    "original_text": "C'est chaud, cette histoire.",
+    "translation": "这事儿有点棘手。",
+    "source_type": "slang",
+    "source_name": "巴黎街头朋友对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "听到一个麻烦的消息",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "俚语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "chaud",
+          "t": "棘手的/刺激的 —— 语境决定褒贬：C'est chaud 可指麻烦，也可指很燃"
+        }
+      ],
+      "grammar": "形容词后置强调：cette histoire 放句尾，形成口语倒装节奏。",
+      "culture": "同一个词在 \"C'est chaud !\"（太燃了）和 \"C'est chaud...\"（麻烦了）语气完全不同，靠语调区分。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-24",
+    "collected_at": "2026-09-22",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c026",
+    "title": "「总之就这样吧」",
+    "original_text": "Bref, voilà quoi.",
+    "translation": "总之，就这样吧。",
+    "source_type": "slang",
+    "source_name": "巴黎朋友聊天 · 教师采编",
+    "source_url": "",
+    "context_scene": "说了一大段，收尾",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "俚语",
+      "口语"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "bref",
+          "t": "总之、简言之 —— 口语里也用来结束一段絮叨"
+        },
+        {
+          "w": "voilà quoi",
+          "t": "大概就这样 —— 句尾填充语，无实义但极高频"
+        }
+      ],
+      "grammar": "voilà quoi 是口语填充结构，书面绝对不写，但口语里是「话说到这」的信号。",
+      "culture": "法国人讲话爱用 bref 切断自己，这是他们自嘲「我们说话绕」的经典标志。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-24",
+    "collected_at": "2026-09-22",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c027",
+    "title": "口语省略：「你看到那玩意儿了吗」",
+    "original_text": "T'as vu le truc ?",
+    "translation": "你看到那玩意儿了吗？",
+    "source_type": "slang",
+    "source_name": "巴黎办公室走廊 · 教师采编",
+    "source_url": "",
+    "context_scene": "同事之间随口一问",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "口语",
+      "省略"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "un truc",
+          "t": "东西/那事儿 —— 想不起名字时的万能词"
+        }
+      ],
+      "grammar": "Tu as → T'as，口语必缩。类似：Je suis → Chuis，Il y a → Y a。",
+      "culture": "法国人说话吞音极重：Je ne sais pas → Chais pas。听力考试的噩梦，但真实对话就是这样。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-25",
+    "collected_at": "2026-09-23",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c028",
+    "title": "短信缩写 mdr",
+    "original_text": "Mdr, j'y crois pas !",
+    "translation": "笑死，我不敢相信！",
+    "source_type": "slang",
+    "source_name": "法国朋友 WhatsApp · 教师采编",
+    "source_url": "",
+    "context_scene": "收到一条离谱的消息",
+    "language_variety": "FR",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "网络用语",
+      "短信"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "mdr",
+          "t": "mort de rire（笑死）的首字母缩写，相当于中文「哈哈哈」"
+        }
+      ],
+      "grammar": "j'y crois pas 省略了 ne：Je n'y crois pas 的口语形式。",
+      "culture": "法国短信缩写体系：mdr（笑死）、ptdr（笑到打滚）、slt（salut）、bcp（beaucoup）、tkt（t'inquiète 别担心）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-25",
+    "collected_at": "2026-09-23",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c029",
+    "title": "一条真实的法国工作短信",
+    "original_text": "Slt ! Bcp de taf today, on se voit demain ?",
+    "translation": "嗨！今天活儿超多，明天见？",
+    "source_type": "slang",
+    "source_name": "巴黎同事短信 · 教师采编",
+    "source_url": "",
+    "context_scene": "同事之间发消息改约",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "短信",
+      "职场"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.7,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "slt",
+          "t": "salut 的缩写，熟人打招呼"
+        },
+        {
+          "w": "bcp",
+          "t": "beaucoup 的缩写，很多"
+        },
+        {
+          "w": "taf",
+          "t": "travail 的 verlan（工作）"
+        }
+      ],
+      "grammar": "这句话同时用了缩写、verlan 和英语借词 today，是法国年轻人短信的典型混搭。",
+      "culture": "短信里法国人反而更爱夹英文（today、sorry、deal），口语里倒不常说。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-26",
+    "collected_at": "2026-09-24",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c030",
+    "title": "魁北克：在便利店等你",
+    "original_text": "T'es où là ? Je t'attends au dépanneur.",
+    "translation": "你现在在哪？我在便利店等你。",
+    "source_type": "real_life",
+    "source_name": "蒙特利尔街角便利店 · 教师采编",
+    "source_url": "",
+    "context_scene": "蒙特利尔，朋友约在便利店门口",
+    "language_variety": "QC",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "地区变体",
+      "日常"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.9,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "le dépanneur",
+          "t": "便利店 —— 魁北克特有说法，简称 le dép，法国说 l'épicerie / la supérette"
+        }
+      ],
+      "grammar": "T'es où là ? 把 là 加在句尾表「此刻」，魁北克口语尤其爱加 là。",
+      "culture": "魁北克法语保留了大量古法语词：dépanneur、char（车）、blonde（女友）。当地人被称为 Québécois。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-26",
+    "collected_at": "2026-09-24",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c031",
+    "title": "魁北克：我女朋友去逛街了",
+    "original_text": "Ma blonde est allée magasiner.",
+    "translation": "我女朋友去逛街了。",
+    "source_type": "real_life",
+    "source_name": "蒙特利尔家庭对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "魁北克人聊家常",
+    "language_variety": "QC",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "地区变体"
+    ],
+    "media_urls": [],
+    "authenticity_score": 5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "ma blonde",
+          "t": "我的女朋友 —— 魁北克特有，法国人说 ma copine；注意不是「金发女郎」"
+        },
+        {
+          "w": "magasiner",
+          "t": "逛街购物 —— 魁北克动词，法国说 faire du shopping"
+        }
+      ],
+      "grammar": "être allé + 动词不定式（省略 pour）：est allée magasiner，魁北克口语常见。",
+      "culture": "这是区分「法国法语」和「魁北克法语」的经典例句，两个词在法国都不这么说。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-27",
+    "collected_at": "2026-09-25",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c032",
+    "title": "比利时：七十欧",
+    "original_text": "Ça coûte septante euros.",
+    "translation": "这个要七十欧。",
+    "source_type": "real_life",
+    "source_name": "布鲁塞尔电器店 · 教师采编",
+    "source_url": "",
+    "context_scene": "比利时商店问价",
+    "language_variety": "BE",
+    "cefr_level": "A1",
+    "topic_tags": [
+      "地区变体",
+      "数字"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.9,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "septante",
+          "t": "七十 —— 比利时/瑞士用法，法国说 soixante-dix（60+10）"
+        }
+      ],
+      "grammar": "比利时数字体系更规整：septante(70)、nonante(90)；瑞士还多一个 huitante(80)。",
+      "culture": "法国人算 70 = 60+10、80 = 4×20、90 = 4×20+10，比利时人觉得这很不合理，这是两国人经典互怼话题。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-27",
+    "collected_at": "2026-09-25",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c033",
+    "title": "比利时：下大雨了",
+    "original_text": "Il tombe une drache, prends ton parapluie.",
+    "translation": "下大雨了，带上伞。",
+    "source_type": "slang",
+    "source_name": "布鲁塞尔街头对话 · 教师采编",
+    "source_url": "",
+    "context_scene": "出门前家人提醒",
+    "language_variety": "BE",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "地区变体",
+      "天气"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "une drache",
+          "t": "倾盆大雨 —— 比利时瓦隆区方言词，法国人基本听不懂"
+        }
+      ],
+      "grammar": "Il tombe + 名词（雨），比 Il pleut 更有画面感；法国也说 il tombe des cordes。",
+      "culture": "布鲁塞尔天气以阴雨著称，drache 是当地人日常必备词，也是识别「比利时人」的暗号。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-28",
+    "collected_at": "2026-09-26",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c034",
+    "title": "瑞士：八十法郎",
+    "original_text": "Le fromage est à huitante francs.",
+    "translation": "这奶酪八十法郎。",
+    "source_type": "real_life",
+    "source_name": "洛桑集市 · 教师采编",
+    "source_url": "",
+    "context_scene": "瑞士法语区市场问价",
+    "language_variety": "CH",
+    "cefr_level": "A2",
+    "topic_tags": [
+      "地区变体",
+      "数字"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.8,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "huitante",
+          "t": "八十 —— 瑞士法语区用法，法国说 quatre-vingts"
+        }
+      ],
+      "grammar": "être à + 价格 = 卖多少钱：C'est à combien ? / C'est à 5 euros.",
+      "culture": "瑞士法语区：huitante(80)、nonante(90)、septante(70)。注意日内瓦周边有些地区仍说 quatre-vingts。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-28",
+    "collected_at": "2026-09-26",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c035",
+    "title": "新闻：「交通罢工影响大巴黎地区通行」",
+    "original_text": "La grève des transports perturbe la circulation en Île-de-France.",
+    "translation": "交通罢工扰乱了大巴黎地区的通行。",
+    "source_type": "news",
+    "source_name": "France Info 标题 · 合规引用",
+    "source_url": "https://www.francetvinfo.fr/",
+    "context_scene": "早上刷新闻 App 看到的标题",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "时事",
+      "交通"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.3,
+    "review_status": "published",
+    "copyright_status": "quoted",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "la grève",
+          "t": "罢工 —— faire grève 罢工"
+        },
+        {
+          "w": "perturber",
+          "t": "扰乱、打乱 —— 新闻高频动词"
+        }
+      ],
+      "grammar": "新闻标题常用现在时（实际是刚发生的事），这叫 présent de narration。",
+      "culture": "Île-de-France 是大巴黎大区（含巴黎市及周边），不是「法兰西岛」这个字面意思。法国罢工文化深厚，这是日常新闻。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-10-08",
+    "collected_at": "2026-10-08",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c036",
+    "title": "新闻：「奥赛博物馆办印象派特展」",
+    "original_text": "Le musée d'Orsay accueille une exposition consacrée à l'impressionnisme.",
+    "translation": "奥赛博物馆正在举办一场印象派特展。",
+    "source_type": "news",
+    "source_name": "Le Monde 文化版 · 合规引用",
+    "source_url": "https://www.lemonde.fr/",
+    "context_scene": "文化版新闻",
+    "language_variety": "FR",
+    "cefr_level": "B2",
+    "topic_tags": [
+      "时事",
+      "文化"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.4,
+    "review_status": "published",
+    "copyright_status": "quoted",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "consacré à",
+          "t": "专注于、关于 —— 展览/文章常用，阴性 consacrée"
+        },
+        {
+          "w": "accueillir",
+          "t": "接待、举办 —— 博物馆 accueille une exposition"
+        }
+      ],
+      "grammar": "过去分词 consacrée 修饰 exposition（阴性单数），这是法语新闻最典型的后置定语结构。",
+      "culture": "奥赛博物馆由火车站改建，藏有全球最集中的印象派作品。法国人逛博物馆有「免费日」（每月第一个周日）。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-10-15",
+    "collected_at": "2026-10-15",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c037",
+    "title": "「话虽如此，问题还在」",
+    "original_text": "Il n'empêche que la question reste entière.",
+    "translation": "话虽如此，问题依然没有解决。",
+    "source_type": "real_life",
+    "source_name": "法国电台辩论节目 · 教师采编",
+    "source_url": "",
+    "context_scene": "辩论中承接对方观点再反驳",
+    "language_variety": "FR",
+    "cefr_level": "B2",
+    "topic_tags": [
+      "书面语",
+      "辩论"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.5,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "il n'empêche que",
+          "t": "尽管如此、话虽如此 —— 书面/正式表达"
+        }
+      ],
+      "grammar": "这是 il n'empêche que 引导的让步从句，语气比 cependant 更书面。",
+      "culture": "法国辩论文化极重「先承认再反驳」（certes... mais），这是正式场合的思维礼节。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-09-30",
+    "collected_at": "2026-09-28",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  },
+  {
+    "_id": "c038",
+    "title": "「换句话说，我们在原地打转」",
+    "original_text": "Autrement dit, on tourne en rond.",
+    "translation": "换句话说，我们在原地打转。",
+    "source_type": "real_life",
+    "source_name": "巴黎项目复盘会 · 教师采编",
+    "source_url": "",
+    "context_scene": "讨论陷入重复",
+    "language_variety": "FR",
+    "cefr_level": "B1",
+    "topic_tags": [
+      "职场",
+      "表达"
+    ],
+    "media_urls": [],
+    "authenticity_score": 4.6,
+    "review_status": "published",
+    "copyright_status": "original",
+    "annotation": {
+      "vocab": [
+        {
+          "w": "tourner en rond",
+          "t": "原地打转、绕圈子 —— 比喻讨论没进展"
+        }
+      ],
+      "grammar": "Autrement dit = 换言之，用于自我澄清，后面常接一个更直白的说法。",
+      "culture": "法国会议里说这句等于礼貌地说「我们刚才半小时白讨论了」，需要一定勇气。"
+    },
+    "is_sensitive": false,
+    "publish_date": "2026-10-02",
+    "collected_at": "2026-09-30",
+    "created_at": "2026-11-27T07:51:50.567Z",
+    "updated_at": "2026-11-27T07:51:50.567Z"
+  }
+]

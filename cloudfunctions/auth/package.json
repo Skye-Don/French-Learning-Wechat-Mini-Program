@@ -1,0 +1,9 @@
+{
+  "name": "auth",
+  "version": "1.0.0",
+  "description": "FrancEtude 法语小站 - 认证与用户偏好",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.7.2"
+  }
+}

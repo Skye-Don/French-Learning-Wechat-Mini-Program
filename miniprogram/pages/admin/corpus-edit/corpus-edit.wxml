@@ -1,0 +1,269 @@
+<nav-bar title="{{isEdit ? 'Modifier la fiche' : 'Nouveau corpus'}}" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px">
+    <view class="tip {{isEdit ? 'tip--edit' : ''}}">
+      <view class="tip__dot"></view>
+      <view class="tip__text">
+        {{isEdit ? 'Vous modifiez une fiche existante.' : 'Toute fiche doit être traçable : source, scène et date.'}}
+        <text class="tip__zh">{{isEdit ? 'Modification d&#39;un corpus existant, pré-rempli depuis la base. Validez avec « Soumettre ».' : 'Un corpus authentique doit être traçable : source, contexte et date sont vérifiés.'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 一、内容主体 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">1 · Le texte</view>
+      <view class="group__zh">Contenu</view>
+
+      <view class="field">
+        <view class="field__label">Texte en français <text class="req">obligatoire</text></view>
+        <textarea
+          class="field__textarea serif"
+          data-key="original_text"
+          value="{{form.original_text}}"
+          placeholder="Ex. : Je voudrais un café.&#10;Transcrivez la phrase entendue telle quelle."
+          placeholder-class="field__ph"
+          maxlength="300"
+          auto-height
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Traduction en chinois <text class="req">obligatoire</text></view>
+        <textarea
+          class="field__textarea"
+          data-key="translation"
+          value="{{form.translation}}"
+          placeholder="Ex. : 你好，我想要一杯咖啡。&#10;Traduction chinoise pour les élèves."
+          placeholder-class="field__ph"
+          maxlength="300"
+          auto-height
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Titre court</view>
+        <input
+          class="field__input"
+          data-key="title"
+          value="{{form.title}}"
+          placeholder="Ex. : Commande au café ｜ Laissez vide pour générer depuis le texte"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Scène d'usage <text class="req">obligatoire</text></view>
+        <input
+          class="field__input"
+          data-key="context_scene"
+          value="{{form.context_scene}}"
+          placeholder="Ex. : Commander un café le matin au comptoir"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+        <view class="field__hint">Décrivez précisément la situation pour que l'élève se l'imagine.</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 二、溯源与分级 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">2 · Source et niveau</view>
+      <view class="group__zh">Provenance et niveau</view>
+
+      <view class="field">
+        <view class="field__label">Source <text class="req">obligatoire</text></view>
+        <input
+          class="field__input"
+          data-key="source_name"
+          value="{{form.source_name}}"
+          placeholder="Ex. : Boulangerie Paris 11e · Collecté par l'enseignant"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+        <view class="field__hint">Précisez où, par qui et quand : ce point est vérifié.</view>
+      </view>
+
+      <view class="field">
+        <view class="field__label">Type de source</view>
+        <view class="chips">
+          <view
+            wx:for="{{types}}"
+            wx:key="code"
+            class="chip {{form.source_type === item.code ? 'chip--on' : ''}}"
+            data-code="{{item.code}}"
+            bindtap="onPickType"
+          >{{item.fr}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field__label">Niveau CECR</view>
+        <view class="chips">
+          <view
+            wx:for="{{levels}}"
+            wx:key="*this"
+            class="chip chip--sq {{form.cefr_level === item ? 'chip--on' : ''}}"
+            data-code="{{item}}"
+            bindtap="onPickLevel"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field__label">Variété de français</view>
+        <view class="chips">
+          <view
+            wx:for="{{varieties}}"
+            wx:key="code"
+            class="chip {{form.language_variety === item.code ? 'chip--on' : ''}}"
+            data-code="{{item.code}}"
+            bindtap="onPickVariety"
+          ><flag-dot code="{{item.code}}" label="{{item.label}}" size="sm" /></view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field__label">Mots-clés</view>
+        <input
+          class="field__input"
+          data-key="topic_input"
+          value="{{form.topic_input}}"
+          placeholder="Séparez par des virgules, ex. : Restauration, Politesse, Achats"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field field--row">
+        <view class="grow">
+          <view class="field__label">Statut des droits</view>
+          <view class="field__hint">Statut des droits</view>
+        </view>
+        <picker range="{{copyrights}}" range-key="label" value="{{copyrightIndex}}" bindchange="onPickCopyright">
+          <view class="picker">{{copyrightsFr[copyrightIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field field--row">
+        <view class="grow">
+          <view class="field__label">Expression sensible</view>
+          <view class="field__hint">Contenu sensible · Masqué aux élèves n'ayant pas activé l'option.</view>
+        </view>
+        <switch checked="{{form.is_sensitive}}" color="#D8483A" bindchange="onSensitive" />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Score d'authenticité · {{form.authenticity_score}}</view>
+        <view class="field__hint">Note d'authenticité, 5 = entièrement authentique</view>
+        <slider
+          min="1"
+          max="5"
+          step="0.1"
+          value="{{form.authenticity_score}}"
+          activeColor="#17396B"
+          backgroundColor="#EDE8DF"
+          block-size="20"
+          bindchange="onScore"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 三、注解 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">3 · Les annotations</view>
+      <view class="group__zh">Annotations · La partie la plus précieuse</view>
+
+      <view class="field">
+        <view class="field__label">Vocabulaire</view>
+        <view class="field__hint">Une par ligne, format : <text class="mono">mot | explication</text></view>
+        <textarea
+          class="field__textarea field__textarea--mono"
+          data-key="vocab_input"
+          value="{{form.vocab_input}}"
+          placeholder="je voudrais | conditionnel, plus poli que je veux&#10;s'il vous plaît | forme avec vous pour un inconnu"
+          placeholder-class="field__ph"
+          maxlength="1000"
+          auto-height
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Point de grammaire</view>
+        <textarea
+          class="field__textarea"
+          data-key="grammar"
+          value="{{form.grammar}}"
+          placeholder="Expliquez pourquoi cette tournure est utilisée, pas seulement la règle."
+          placeholder-class="field__ph"
+          maxlength="500"
+          auto-height
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Contexte culturel</view>
+        <textarea
+          class="field__textarea"
+          data-key="culture"
+          value="{{form.culture}}"
+          placeholder="Pourquoi les Français disent cela, quand l'éviter, et les variantes régionales."
+          placeholder-class="field__ph"
+          maxlength="500"
+          auto-height
+          bindinput="onField"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 四、媒体 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">4 · Médias</view>
+      <view class="group__zh">Audio / Vidéo / Image (facultatif)</view>
+
+      <view class="media">
+        <view wx:for="{{mediaUrls}}" wx:key="*this" class="media__item">
+          <view class="media__name">{{item}}</view>
+          <view class="media__del" data-index="{{index}}" bindtap="removeMedia">×</view>
+        </view>
+
+        <view class="media__add" bindtap="chooseMedia" hover-class="media__add--press">
+          <view class="media__plus">＋</view>
+          <view class="media__hint">Image / vidéo</view>
+          <view class="media__hint2">Image / Vidéo</view>
+        </view>
+      </view>
+
+      <view wx:if="{{isMock}}" class="field__hint mt-2">
+        演示模式下媒体仅记录文件名，不上传。接入云开发后会自动上传到云存储 corpora/media/。
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="actions">
+    <view class="btn btn--ghost actions__btn" bindtap="saveDraft">
+      <text class="actions__fr">{{saving ? '…' : 'Brouillon'}}</text>
+      <text class="actions__zh">Brouillon</text>
+    </view>
+    <view class="btn btn--primary actions__btn" bindtap="submitReview">
+      <text class="actions__fr">{{saving ? 'Envoi…' : 'Soumettre'}}</text>
+      <text class="actions__zh">Soumettre</text>
+    </view>
+  </view>
+
+  <view style="height:80rpx;"></view>
+</view>

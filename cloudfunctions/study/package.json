@@ -1,0 +1,9 @@
+{
+  "name": "study",
+  "version": "1.0.0",
+  "description": "FrancEtude 法语小站 - 等级/课程/闪卡/打卡",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.7.2"
+  }
+}

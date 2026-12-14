@@ -1,0 +1,40 @@
+# ============================================================
+# FrancEtude 法语小站 —— Git 忽略规则
+# ============================================================
+
+# ---- 依赖（体积大，用 npm install 还原）----
+node_modules/
+**/node_modules/
+
+# ---- 环境变量与密钥（绝不入库）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+private.key
+.francetude-cloudbase.json
+
+# ---- 本地 TTS 临时音频（云端已有正式音频，本地缓存不入库）----
+assets/audio-temp/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 临时预览 / 历史草稿 ----
+.tmp/
+*.tmp
+*.log
+
+# ---- 微信开发者工具本地配置 ----
+project.private.config.json
+*.local.json
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db
+
+# ---- 构建残留的空 hash 目录（git 本身不跟踪空目录）----
+3a68b741792eb4d52f8ef56adaca2e3c/

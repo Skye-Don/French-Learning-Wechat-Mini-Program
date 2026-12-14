@@ -1,0 +1,105 @@
+<nav-bar title="{{title}}" back="{{true}}" />
+
+<view class="page">
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="px">
+    <view class="skeleton" style="height:700rpx;border-radius:40rpx;"></view>
+  </view>
+
+  <!-- 空态 -->
+  <empty-state
+    wx:elif="{{!loading && cards.length === 0}}"
+    icon="◻"
+    text="这一课还没有卡片"
+    hint="在后台添加闪卡后即可开始学习"
+    actionText="去看看语料"
+    bind:action="goCorpus"
+  />
+
+  <!-- 完成 -->
+  <view wx:elif="{{finished}}" class="done fade-up">
+    <view class="done__ring"><text class="done__check">✓</text></view>
+    <view class="done__title serif">这一课走完了</view>
+    <view class="done__sub">{{cards.length}} 张卡都过了一遍，明天再来会更牢。</view>
+
+    <view class="done__stats">
+      <view class="done__stat">
+        <view class="done__statNum blue">{{knownCount}}</view>
+        <view class="done__statLabel">认识</view>
+      </view>
+      <view class="done__stat">
+        <view class="done__statNum red">{{unknownCount}}</view>
+        <view class="done__statLabel">还不熟</view>
+      </view>
+      <view class="done__stat">
+        <view class="done__statNum">{{streak}}</view>
+        <view class="done__statLabel">连续天数</view>
+      </view>
+    </view>
+
+    <view wx:if="{{checkedIn}}" class="done__checkin">✓ 今日已自动打卡</view>
+
+    <!-- V1：学完引导做一组配套练习 -->
+    <view class="donetest">
+      <view class="donetest__t serif">Un test pour voir si vous comprenez ?</view>
+      <view class="donetest__s">5 questions, obtenir 100% !</view>
+      <view class="btn btn--primary btn--block" bindtap="goExercise">开始测试</view>
+    </view>
+
+    <view class="done__actions">
+      <view class="btn btn--yes btn--block" bindtap="restart">再过一遍不熟的</view>
+      <view class="btn btn--ghost btn--block mt-2" bindtap="goBack">返回课程列表</view>
+    </view>
+  </view>
+
+  <!-- 卡片 -->
+  <block wx:else>
+    <view class="progressWrap">
+      <view class="progressWrap__x" bindtap="confirmQuit">×</view>
+      <view class="progressWrap__text">{{index + 1}} / {{cards.length}}</view>
+      <view class="progressWrap__bar">
+        <view class="progressWrap__fill" style="width:{{(index + 1) / cards.length * 100}}%;"></view>
+      </view>
+      <view class="progressWrap__quit" bindtap="confirmQuit">退出</view>
+    </view>
+
+    <view class="stage">
+      <view class="card3d {{flipped ? 'card3d--flipped' : ''}}" bindtap="flip">
+        <!-- 正面 -->
+        <view class="face face--front">
+          <!-- 单词显示词性，短语显示类型徽标 -->
+          <view wx:if="{{isPhrase}}" class="face__pos face__pos--phrase">Phrase · 短语</view>
+          <view wx:else class="face__pos">{{card.pos}}</view>
+          <view class="face__lemma serif">{{card.lemma}}</view>
+          <view wx:if="{{card.ipa}}" class="face__ipa">{{card.ipa}}</view>
+          <!-- 音频按钮：catchtap 阻止冒泡，点喇叭不翻面 -->
+          <view class="face__audio" catchtap="audioStub" aria-label="播放读音">
+            <view class="spk">
+              <view class="spk__cone"></view>
+              <view class="spk__body"></view>
+              <view class="spk__arc spk__arc--1"></view>
+              <view class="spk__arc spk__arc--2"></view>
+            </view>
+            <text class="face__audioLabel">Écouter</text>
+          </view>
+          <view class="face__hint">轻触翻面</view>
+        </view>
+        <!-- 背面 -->
+        <view class="face face--back">
+          <view class="face__zh">{{card.zh}}</view>
+          <view wx:if="{{card.corpus}}" class="face__ex">
+            <view class="face__exLabel">真实例句</view>
+            <view class="face__exText serif">{{card.corpus.original_text}}</view>
+            <view class="face__exZh">{{card.corpus.translation}}</view>
+          </view>
+          <view class="face__hint">轻触翻回</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn--no actions__btn" data-known="{{false}}" bindtap="mark">还不认识</view>
+      <view class="btn btn--yes actions__btn" data-known="{{true}}" bindtap="mark">认识</view>
+    </view>
+  </block>
+</view>

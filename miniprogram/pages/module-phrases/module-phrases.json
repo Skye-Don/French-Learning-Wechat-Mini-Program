@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#FAF7F2",
+  "backgroundTextStyle": "dark"
+}

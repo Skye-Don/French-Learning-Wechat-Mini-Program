@@ -1,0 +1,88 @@
+<nav-bar title="Grammaire" back="{{true}}" customBack="{{true}}" bind:back="onNavBack" />
+
+<view class="page">
+  <!-- ============ 语法点详情 ============ -->
+  <block wx:if="{{grammarItem}}">
+    <view class="px mt-4">
+      <view class="gdetail fade-up">
+        <view class="gdetail__t serif">{{grammarItem.t}}</view>
+        <view class="gdetail__zh">{{grammarItem.zh}}</view>
+
+        <view wx:if="{{grammarItem.f}}" class="gformula">
+          <view class="gformula__label">Structure</view>
+          <view class="gformula__t serif">{{grammarItem.f}}</view>
+        </view>
+
+        <view class="gdetail__p" wx:for="{{grammarItem.p}}" wx:key="*this">{{item}}</view>
+        <view class="gex" wx:for="{{grammarItem.ex}}" wx:key="*this" wx:for-index="exIdx">
+          <view class="gex__main">
+            <view class="gex__fr serif">{{item[0]}}</view>
+            <view class="gex__zh">{{item[1]}}</view>
+          </view>
+          <!-- V1.1.4：每条例句一个喇叭，点击播放对应音频；无音频时置灰 -->
+          <view
+            class="gex__spk {{grammarItem.exAudio[exIdx] ? '' : 'gex__spk--off'}} {{playingEx === exIdx ? 'gex__spk--on' : ''}}"
+            data-idx="{{exIdx}}"
+            catchtap="playExample"
+          >
+            <view class="prule__spkico"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="px mt-4">
+      <view class="gexcard" bindtap="goExercise">
+        <view class="gexcard__t">配套练习 · 5 题</view>
+        <view class="gexcard__zh">填空和选择混合 · 学完趁热做一组</view>
+        <view class="gexcard__go">去练习 ›</view>
+      </view>
+    </view>
+
+    <view class="px mt-3">
+      <view class="btn btn--ghost btn--block" bindtap="backToList">Retour · 返回列表</view>
+    </view>
+  </block>
+
+  <!-- ============ 语法点列表 ============ -->
+  <block wx:else>
+    <view class="px mt-4">
+      <view class="mhead">
+        <view class="mhead__fr serif">La grammaire</view>
+        <view class="mhead__zh">学语法 · {{level}} · {{grammarList.length}} 个语法点</view>
+        <view class="mhead__desc">每个语法点都有讲解、例句和配套练习。点开看详情。</view>
+      </view>
+    </view>
+
+    <view class="px mt-4">
+      <view wx:if="{{loading}}" class="skeleton" style="height:180rpx;margin-bottom:16rpx;"></view>
+
+      <view wx:elif="{{!grammarList.length}}" class="empty">
+        <view class="empty__text">这个等级暂未收录语法点</view>
+        <view class="empty__hint">在教师后台「Grammaire 语法」里添加</view>
+      </view>
+
+      <view wx:else class="glist">
+        <view
+          wx:for="{{grammarList}}"
+          wx:key="t"
+          class="gitem"
+          data-i="{{item.i}}"
+          bindtap="openGrammar"
+          hover-class="gitem--press"
+          hover-stay-time="60"
+        >
+          <view class="gitem__lv">·</view>
+          <view class="grow">
+            <view class="gitem__t">{{item.t}}</view>
+            <view class="gitem__zh">{{item.zh}}</view>
+            <view wx:if="{{item.f}}" class="gitem__f">{{item.f}}</view>
+          </view>
+          <view class="gitem__go">›</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view style="height:60rpx;"></view>
+</view>

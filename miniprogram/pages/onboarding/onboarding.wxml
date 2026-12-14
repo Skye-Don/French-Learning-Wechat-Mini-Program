@@ -1,0 +1,48 @@
+<view class="page ob">
+  <view class="ob__brand">
+    <view class="ob__mark serif">fr</view>
+    <view class="ob__name">FrancEtude 法语小站</view>
+  </view>
+
+  <view class="ob__title serif">先说清楚一件事</view>
+  <view class="ob__desc">
+    这里的语料来自真实生活 —— 街头的、菜单上的、短信里的。真实意味着它不总是课本那么规矩：
+    会有俚语、会被省略、偶尔带脏话。
+  </view>
+
+  <view class="ob__q">你想学到哪一层？</view>
+
+  <view
+    class="opt {{choice === false ? 'opt--on' : ''}}"
+    data-value="no"
+    bindtap="onPick"
+  >
+    <view class="opt__head">
+      <view class="opt__title">先学日常表达</view>
+      <view class="opt__radio"></view>
+    </view>
+    <view class="opt__desc">菜单、问路、结账、寒暄。不含脏话与歧视用语。随时可以改。</view>
+  </view>
+
+  <view
+    class="opt {{choice === true ? 'opt--on' : ''}}"
+    data-value="yes"
+    bindtap="onPick"
+  >
+    <view class="opt__head">
+      <view class="opt__title">连俚语一起学</view>
+      <view class="opt__radio"></view>
+    </view>
+    <view class="opt__desc">包含 verlan（ouf、relou）、口语缩写、带情绪的粗话。看得懂，但别随便对老师说。</view>
+  </view>
+
+  <view class="ob__note">
+    默认选「先学日常表达」。这个设置随时能在「我的」里改，不影响已经学过的内容。
+  </view>
+
+  <view class="ob__actions">
+    <view class="btn btn--primary btn--block" bindtap="confirm">
+      {{submitting ? '保存中…' : '开始学习'}}
+    </view>
+  </view>
+</view>

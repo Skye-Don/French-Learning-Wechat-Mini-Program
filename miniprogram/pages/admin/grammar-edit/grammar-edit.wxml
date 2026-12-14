@@ -1,0 +1,145 @@
+<nav-bar title="{{isEdit ? 'Modifier la grammaire' : 'Nouvelle grammaire'}}" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px">
+    <view class="tip {{isEdit ? 'tip--edit' : ''}}">
+      <view class="tip__dot"></view>
+      <view class="tip__text">
+        {{isEdit ? 'Vous modifiez un point existant.' : 'Un point de grammaire = structure + explication + exemples.'}}
+        <text class="tip__zh">{{isEdit ? 'Modification d&#39;un point de grammaire. Enregistrez pour appliquer.' : 'Un point = formule + paragraphes + au moins un exemple.'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 1 等级 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">1 · Niveau</view>
+      <view class="group__zh">Niveau</view>
+      <view class="lvrow">
+        <view
+          wx:for="{{levels}}"
+          wx:key="*this"
+          class="lvbtn lvbtn--{{item}} {{form.lv === item ? 'lvbtn--on' : ''}}"
+          data-lv="{{item}}"
+          bindtap="onPickLv"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2 标题 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">2 · Titres</view>
+      <view class="group__zh">Titre</view>
+
+      <view class="field">
+        <view class="field__label">Titre chinois <text class="req">obligatoire</text></view>
+        <input
+          class="field__input"
+          data-key="t"
+          value="{{form.t}}"
+          placeholder="Ex. : 近将来时"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field__label">Titre français <text class="req">obligatoire</text></view>
+        <input
+          class="field__input serif"
+          data-key="zh"
+          value="{{form.zh}}"
+          placeholder="Ex. : Le futur proche"
+          placeholder-class="field__ph"
+          bindinput="onField"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 3 结构公式 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">3 · Structure</view>
+      <view class="group__zh">Formule structurelle — décomposez avec « + »</view>
+      <view class="field">
+        <textarea
+          class="field__textarea serif"
+          data-key="f"
+          value="{{form.f}}"
+          placeholder="Ex. : futur proche = Ob. + aller (conjugué) + v.inf."
+          placeholder-class="field__ph"
+          maxlength="200"
+          auto-height
+          bindinput="onField"
+        />
+        <view class="field__note">Laissez vide pour masquer cette section aux élèves</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4 讲解段落 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">4 · Explication</view>
+      <view class="group__zh">Paragraphes — un par ligne</view>
+
+      <view wx:for="{{form.p}}" wx:key="index" class="para">
+        <textarea
+          class="field__textarea"
+          data-i="{{index}}"
+          value="{{item}}"
+          placeholder="De quoi parle ce paragraphe ?"
+          placeholder-class="field__ph"
+          maxlength="300"
+          auto-height
+          bindinput="onPara"
+        />
+        <view class="para__del" data-i="{{index}}" catchtap="delPara">Supprimer</view>
+      </view>
+
+      <view class="btn btn--ghost btn--block mt-3" bindtap="addPara">＋ Ajouter un paragraphe</view>
+    </view>
+  </view>
+
+  <!-- 5 例句 -->
+  <view class="px mt-4">
+    <view class="group">
+      <view class="group__title">5 · Exemples</view>
+      <view class="group__zh">Exemples — phrase française + traduction</view>
+
+      <view wx:for="{{form.ex}}" wx:key="index" class="exrow">
+        <view class="exrow__head">
+          <text class="exrow__n">Exemple {{index + 1}}</text>
+          <text class="exrow__del" data-i="{{index}}" catchtap="delEx">Supprimer</text>
+        </view>
+        <input
+          class="field__input serif"
+          data-i="{{index}}"
+          value="{{item[0]}}"
+          placeholder="Je vais partir dans cinq minutes."
+          placeholder-class="field__ph"
+          bindinput="onExFr"
+        />
+        <input
+          class="field__input"
+          data-i="{{index}}"
+          value="{{item[1]}}"
+          placeholder="Je pars dans cinq minutes."
+          placeholder-class="field__ph"
+          bindinput="onExZh"
+        />
+      </view>
+
+      <view class="btn btn--ghost btn--block mt-3" bindtap="addEx">＋ Ajouter un exemple</view>
+    </view>
+  </view>
+
+  <view class="px mt-5">
+    <view class="btn btn--primary btn--block" bindtap="save">{{saving ? 'Enregistrement…' : 'Enregistrer'}}</view>
+    <view class="hint-line">Enregistrez pour appliquer immédiatement</view>
+  </view>
+</view>

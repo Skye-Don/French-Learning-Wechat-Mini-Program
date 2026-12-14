@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/login/login",
+    "pages/index/index",
+    "pages/study/study",
+    "pages/level-content/level-content",
+    "pages/module-pronunciation/module-pronunciation",
+    "pages/module-words/module-words",
+    "pages/module-phrases/module-phrases",
+    "pages/module-grammar/module-grammar",
+    "pages/flashcard/flashcard",
+    "pages/v1/v1",
+    "pages/corpus/corpus",
+    "pages/corpus-detail/corpus-detail",
+    "pages/profile/profile",
+    "pages/calendar/calendar",
+    "pages/onboarding/onboarding",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/admin/login/login",
+    "pages/admin/dashboard/dashboard",
+    "pages/admin/corpus-list/corpus-list",
+    "pages/admin/corpus-edit/corpus-edit",
+    "pages/admin/grammar-list/grammar-list",
+    "pages/admin/grammar-edit/grammar-edit",
+    "pages/admin/audio/audio",
+    "pages/admin/flashcard-list/flashcard-list",
+    "pages/admin/flashcard-edit/flashcard-edit"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "FrancEtude 法语小站",
+    "backgroundColor": "#FAF7F2",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9AA0AB",
+    "selectedColor": "#17396B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/corpus/corpus",
+        "text": "语料"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

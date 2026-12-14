@@ -1,0 +1,327 @@
+/* 教师端闪卡编辑 —— 复用全局令牌，风格与语料/语法编辑页一致 */
+
+/* 表单字段 */
+.fld { margin-bottom: 8rpx; }
+.fld__lbl {
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  font-weight: 600;
+  letter-spacing: .5rpx;
+  margin-bottom: 12rpx;
+}
+.fld__inp {
+  height: 88rpx;
+  border-radius: var(--r-md);
+  border: 1rpx solid var(--c-line);
+  background: #fff;
+  padding: 0 26rpx;
+  font-size: 28rpx;
+  color: var(--c-ink);
+}
+.fld__ta {
+  min-height: 140rpx;
+  border-radius: var(--r-md);
+  border: 1rpx solid var(--c-line);
+  background: #fff;
+  padding: 22rpx 26rpx;
+  font-size: 27rpx;
+  color: var(--c-ink);
+  line-height: 1.6;
+}
+.fld__ph { color: var(--c-ink-3); }
+.fld__tip {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+
+/* column 分段选择器 */
+.seg {
+  display: flex;
+  gap: 8rpx;
+  background: #F2EEE7;
+  border-radius: var(--r-md);
+  padding: 6rpx;
+}
+.seg__s {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  color: var(--c-ink-2);
+  transition: background .15s ease, color .15s ease;
+}
+.seg__s--on {
+  background: #fff;
+  color: var(--c-blue);
+  font-weight: 600;
+  box-shadow: var(--sh-sm);
+}
+.seg__s--onp { color: var(--c-red); }
+
+/* 词性快选 */
+.poss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.poss__i {
+  height: 60rpx;
+  padding: 0 24rpx;
+  border-radius: var(--r-pill);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: var(--c-ink-2);
+}
+.poss__i--on {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 课程选择 */
+.lpick {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  max-height: 520rpx;
+  overflow-y: auto;
+}
+.lpick__i {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 20rpx 24rpx;
+  border-radius: var(--r-md);
+  border: 1rpx solid var(--c-line);
+  background: #fff;
+}
+.lpick__i--on {
+  border-color: var(--c-blue);
+  background: var(--c-blue-soft);
+}
+.lpick__t {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lpick__l {
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  font-weight: 700;
+  padding: 4rpx 12rpx;
+  border-radius: var(--r-pill);
+  border: 1rpx solid;
+}
+
+/* 录音按钮 */
+.recl {
+  display: flex;
+  gap: 14rpx;
+}
+.recl__b {
+  flex: 1;
+  height: 88rpx;
+  border-radius: var(--r-md);
+  background: var(--c-blue-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  transition: transform .1s ease, background .1s ease;
+}
+.recl__b:active { transform: scale(.97); }
+.recl__b--on { background: var(--c-red-soft); }
+.recl__b--off { opacity: .5; }
+.recl__t {
+  font-size: 26rpx;
+  color: var(--c-blue);
+  font-weight: 500;
+}
+.recl__b--on .recl__t { color: var(--c-red); }
+
+/* 麦克风 / 停止 / 播放 图标 */
+.recl__ico--mic {
+  width: 18rpx; height: 26rpx;
+  border-radius: 9rpx 9rpx 4rpx 4rpx;
+  background: var(--c-blue);
+  position: relative;
+}
+.recl__ico--mic::after {
+  content: '';
+  position: absolute;
+  left: -5rpx; bottom: -10rpx;
+  width: 28rpx; height: 14rpx;
+  border: 3rpx solid var(--c-blue);
+  border-top: none;
+  border-radius: 0 0 14rpx 14rpx;
+}
+.recl__ico--stop {
+  width: 22rpx; height: 22rpx;
+  border-radius: 5rpx;
+  background: var(--c-red);
+}
+.recl__ico--play {
+  width: 0; height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 16rpx solid var(--c-blue);
+}
+
+/* 危险按钮 */
+.btn--danger {
+  color: var(--c-red);
+  border-color: var(--c-red-soft);
+}
+
+/* 顶部提示条 */
+.hintbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 22rpx 24rpx;
+  border-radius: var(--r-md);
+  background: rgba(23, 57, 107, .05);
+}
+.hintbox__dot {
+  flex: 0 0 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--c-blue);
+  margin-top: 12rpx;
+}
+.hintbox text:last-child {
+  flex: 1;
+  font-size: 22rpx;
+  color: var(--c-ink-2);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   V1.1.3 下拉选择器（级别必选 / 课程可选）
+   ============================================================ */
+.fld__req {
+  margin-left: 10rpx;
+  font-size: 18rpx;
+  font-weight: 500;
+  color: var(--c-red);
+  background: var(--c-red-soft);
+  padding: 3rpx 10rpx;
+  border-radius: var(--r-pill);
+}
+.fld__opt {
+  margin-left: 10rpx;
+  font-size: 18rpx;
+  font-weight: 500;
+  color: var(--c-ink-3);
+  background: #F2EEE7;
+  padding: 3rpx 10rpx;
+  border-radius: var(--r-pill);
+}
+
+.dp { position: relative; }
+.dp__b {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: var(--r-md);
+  border: 1rpx solid var(--c-line);
+  background: #fff;
+}
+.dp__b--on {
+  border-color: var(--c-blue);
+  background: var(--c-blue-soft);
+}
+.dp__v {
+  flex: 0 0 auto;
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 5rpx 14rpx;
+  border-radius: var(--r-pill);
+  border: 1rpx solid;
+}
+.dp__t {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp__chev {
+  flex: 0 0 auto;
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid var(--c-ink-3);
+  border-bottom: 3rpx solid var(--c-ink-3);
+  transform: rotate(45deg) translateY(-3rpx);
+  transition: transform .15s ease;
+}
+.dp__chev--up {
+  transform: rotate(-135deg) translateY(-3rpx);
+}
+
+.dp__panel {
+  margin-top: 10rpx;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+  max-height: 460rpx;
+  overflow-y: auto;
+}
+.dp__panel--tall { max-height: 560rpx; }
+.dp__opt {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.dp__opt:last-child { border-bottom: none; }
+.dp__opt:active { background: var(--c-blue-soft); }
+.dp__opt--on { background: rgba(23, 57, 107, .05); }
+.dp__ov {
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  font-weight: 700;
+  padding: 4rpx 12rpx;
+  border-radius: var(--r-pill);
+  border: 1rpx solid;
+}
+.dp__ot {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp__oz {
+  flex: 1;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+.dp__tick {
+  flex: 0 0 auto;
+  font-size: 26rpx;
+  color: var(--c-blue);
+  font-weight: 700;
+}
+.dp__opt--clear .dp__ot { color: var(--c-ink-2); }

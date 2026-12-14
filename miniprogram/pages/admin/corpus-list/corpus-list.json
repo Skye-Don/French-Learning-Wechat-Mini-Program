@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "flag-dot": "/components/flag-dot/flag-dot"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#FAF7F2"
+}

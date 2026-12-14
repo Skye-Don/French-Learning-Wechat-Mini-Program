@@ -1,0 +1,272 @@
+/* 教师端闪卡列表 —— 复用语料列表的 row / tabs 基础样式 */
+@import "../corpus-list/corpus-list.wxss";
+
+/* ============================================================
+   V1.1.3 修订：闪卡卡片重排
+   旧版把主词 + 两个 tag 塞进一行（row__top flex space-between），
+   lemma 一长就被挤成省略号、tag 变形、中文贴太紧。
+   新版按「徽章行 / 主词 / 音标词性 / 中文 / 课程 / 操作」六层纵向排列，
+   每层各占其位，互不挤压。
+   ============================================================ */
+.fc {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 24rpx 28rpx 0;
+  margin-bottom: 16rpx;
+  box-shadow: var(--sh-sm);
+  border: 1rpx solid rgba(237, 232, 223, 0.8);
+}
+.fc--open { border-color: var(--c-blue-mid); }
+.fc__head { padding-bottom: 18rpx; }
+
+/* 第一行：等级 + 类型 + 录音状态 */
+.fc__badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.fc__rec {
+  margin-left: auto;
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+.fc__rec--yes { color: #2E7D4F; }
+
+/* 法语主词：视觉主角 */
+.fc__lemma {
+  margin-top: 16rpx;
+  font-size: 36rpx;
+  line-height: 1.28;
+  font-weight: 600;
+  color: var(--c-ink);
+  word-break: break-word;
+}
+
+/* 音标 + 词性 */
+.fc__phon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 8rpx;
+}
+.fc__ipa {
+  font-size: 24rpx;
+  color: var(--c-blue-mid);
+  letter-spacing: .5rpx;
+}
+.fc__pos {
+  font-size: 20rpx;
+  color: var(--c-blue-mid);
+  background: var(--c-blue-soft);
+  padding: 3rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+/* 中文释义 */
+.fc__zh {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: var(--c-ink-2);
+}
+
+/* 所属课程：页脚小字 */
+.fc__lesson {
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+}
+
+/* 展开提示条 */
+.fc__hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8rpx;
+  margin-top: 14rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.fc__hint-t {
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+}
+.fc__chev {
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid var(--c-ink-3);
+  border-bottom: 3rpx solid var(--c-ink-3);
+  transform: rotate(45deg) translateY(-3rpx);
+  transition: transform 0.2s ease;
+}
+.fc__chev--up { transform: rotate(225deg) translateY(-2rpx); }
+
+/* 词性 / 音标 / 课程名（旧版遗留，保留兼容） */
+.row__pos {
+  font-size: 19rpx;
+  color: var(--c-blue-mid);
+  background: var(--c-blue-soft);
+  padding: 2rpx 8rpx;
+  border-radius: 5rpx;
+}
+.row__ipa {
+  font-size: 19rpx;
+  color: var(--c-blue-mid);
+}
+.row__lesson {
+  margin-left: auto;
+  font-size: 18rpx;
+  color: var(--c-ink-3);
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag--gray { background: #F2EEE7; color: #9AA0AB; }
+
+/* 新建悬浮按钮 */
+.fabnew {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 84rpx;
+  padding: 0 32rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-blue);
+  color: #fff;
+  font-size: 25rpx;
+  font-weight: 500;
+  box-shadow: 0 10rpx 26rpx rgba(23, 57, 107, .3);
+  transition: transform .12s ease;
+}
+.fabnew--press {
+  transform: scale(.95);
+}
+.fabnew__plus {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+/* ============================================================
+   V1.1.3 下拉多选筛选器
+   ============================================================ */
+.flt {
+  position: relative;
+}
+.flt__row {
+  display: flex;
+  gap: 14rpx;
+}
+.flt__b {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 76rpx;
+  padding: 0 20rpx;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  box-shadow: var(--sh-sm);
+}
+.flt__b--on {
+  border-color: var(--c-blue);
+  background: var(--c-blue-soft);
+}
+.flt__k {
+  flex: 0 0 auto;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: .5rpx;
+}
+.flt__v {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flt__chev {
+  flex: 0 0 auto;
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid var(--c-ink-3);
+  border-bottom: 3rpx solid var(--c-ink-3);
+  transform: rotate(45deg) translateY(-3rpx);
+  transition: transform .15s ease;
+}
+.flt__chev--up {
+  transform: rotate(-135deg) translateY(-3rpx);
+}
+
+/* 弹层 */
+.flt__panel {
+  margin-top: 12rpx;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+}
+.flt__opt {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.flt__opt:active {
+  background: var(--c-blue-soft);
+}
+.flt__box {
+  flex: 0 0 32rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid var(--c-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #fff;
+}
+.flt__box--on {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+}
+.flt__ot {
+  flex: 0 0 auto;
+  font-size: 25rpx;
+  color: var(--c-ink);
+}
+.flt__opt--on .flt__ot {
+  color: var(--c-blue);
+  font-weight: 600;
+}
+.flt__oz {
+  flex: 1;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  text-align: right;
+}
+.flt__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 20rpx 24rpx;
+  font-size: 22rpx;
+  color: var(--c-blue);
+}
+.flt__foot text:active {
+  opacity: .6;
+}

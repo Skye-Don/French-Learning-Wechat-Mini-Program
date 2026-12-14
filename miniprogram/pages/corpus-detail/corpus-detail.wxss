@@ -1,0 +1,215 @@
+.main {
+  background: #fff;
+  border-radius: var(--r-xl);
+  padding: 36rpx 36rpx 32rpx;
+  box-shadow: var(--sh-md);
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+}
+.main__top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 30rpx;
+}
+.main__flag {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+}
+.main__text {
+  font-size: 44rpx;
+  line-height: 1.55;
+  color: var(--c-ink);
+  letter-spacing: 0.2rpx;
+}
+
+.main__tools {
+  display: flex;
+  gap: 44rpx;
+  margin: 34rpx 0 6rpx;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.tool__icon {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tool__icon--on { background: var(--c-blue); color: #fff; }
+.tool__label { font-size: 22rpx; color: var(--c-ink-2); }
+
+.main__zh {
+  margin-top: 26rpx;
+  padding-top: 26rpx;
+  border-top: 1rpx solid var(--c-line);
+  font-size: 27rpx;
+  color: var(--c-ink-2);
+  line-height: 1.7;
+}
+
+.main__images {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+.main__img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: var(--r-md);
+  background: #F1EDE6;
+}
+
+/* 通用块 */
+.block {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 30rpx 32rpx;
+  box-shadow: var(--sh-sm);
+}
+.block__label {
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  margin-bottom: 12rpx;
+}
+.block__text {
+  font-size: 26rpx;
+  color: var(--c-ink);
+  line-height: 1.65;
+}
+
+/* 注解 */
+.annot {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 34rpx 32rpx 14rpx;
+  box-shadow: var(--sh-sm);
+}
+.annot__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 26rpx;
+}
+.annot__title { font-size: 36rpx; color: var(--c-blue); }
+.annot__note { font-size: 20rpx; color: var(--c-ink-3); }
+
+.annot__section { margin-bottom: 30rpx; }
+.annot__tag {
+  display: inline-flex;
+  height: 36rpx;
+  align-items: center;
+  padding: 0 14rpx;
+  border-radius: 6rpx;
+  background: var(--c-red-soft);
+  color: var(--c-red);
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+  margin-bottom: 16rpx;
+}
+.annot__para {
+  font-size: 25rpx;
+  color: var(--c-ink-2);
+  line-height: 1.75;
+}
+
+.vocab {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.vocab:last-child { border-bottom: none; }
+.vocab__w {
+  font-size: 28rpx;
+  color: var(--c-blue);
+  font-weight: 500;
+}
+.vocab__t {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--c-ink-2);
+  line-height: 1.65;
+}
+
+/* 出处 */
+.source {
+  background: rgba(23, 57, 107, 0.035);
+  border-radius: var(--r-lg);
+  padding: 10rpx 28rpx;
+}
+.source__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(237, 232, 223, 0.7);
+}
+.source__row:last-child { border-bottom: none; }
+.source__k { font-size: 23rpx; color: var(--c-ink-3); }
+.source__v {
+  font-size: 23rpx;
+  color: var(--c-ink);
+  max-width: 420rpx;
+  text-align: right;
+}
+.source__score { color: var(--c-blue); font-weight: 600; }
+
+/* 相关 */
+.section__title { font-size: 32rpx; font-weight: 600; color: var(--c-ink); }
+.rel {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 24rpx 28rpx;
+  margin-bottom: 14rpx;
+  border: 1rpx solid var(--c-line);
+}
+.rel__text {
+  font-size: 27rpx;
+  color: var(--c-ink);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.rel__meta {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+}
+
+.foot {
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  padding: 60rpx 0 40rpx;
+  opacity: 0.65;
+}
+
+/* 等级提示（V1.1.2.1：不再锁内容，只提示难度） */
+.hardtip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: var(--r-md);
+  background: rgba(184, 137, 74, 0.09);
+  font-size: 21rpx;
+  color: #8A6428;
+  line-height: 1.55;
+}
+.hardtip__ico {
+  flex-shrink: 0;
+  font-size: 16rpx;
+  color: var(--c-gold);
+  margin-top: 3rpx;
+}

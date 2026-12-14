@@ -1,0 +1,15 @@
+<!--
+  启动页 = 真正的冷启动第一站（app.json pages[0]）。
+  用户自制的 login-loading 动画在这里全屏播放，进度由组件按 duration 自行推进，
+  走完淡出后触发 finish，再由 JS 决定进首页还是登录页 —— 用户第一眼就看到动画，
+  不会再出现"先看到首页、动画才在背景冒出来"的问题。
+-->
+<login-loading
+  wx:if="{{showLoader}}"
+  playing="{{true}}"
+  duration="{{2500}}"
+  auto-fade-out="{{true}}"
+  title="FrançÉtude"
+  slogan="Apprendre le français comme un natif."
+  bind:finish="onLoaderFinish"
+/>

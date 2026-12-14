@@ -1,0 +1,310 @@
+.progressWrap {
+  padding: 24rpx 40rpx 0;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.progressWrap__text {
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+  flex-shrink: 0;
+}
+/* 退出入口：左侧圆× + 右侧文字按钮，两个都能点 */
+.progressWrap__x {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--c-line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  line-height: 1;
+  color: var(--c-ink-2);
+  flex-shrink: 0;
+}
+.progressWrap__x:active { background: var(--c-cream); }
+.progressWrap__quit {
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  padding: 8rpx 18rpx;
+  border-radius: var(--r-pill);
+  border: 1rpx solid var(--c-line);
+  flex-shrink: 0;
+}
+.progressWrap__quit:active { background: #fff; color: var(--c-ink-2); }
+.progressWrap__bar {
+  flex: 1;
+  height: 6rpx;
+  border-radius: 6rpx;
+  background: #EFEAE2;
+  overflow: hidden;
+}
+.progressWrap__fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: var(--c-blue);
+  transition: width 0.3s ease;
+}
+
+/* 3D 卡片 */
+.stage {
+  perspective: 1600rpx;
+  padding: 40rpx 40rpx 0;
+}
+.card3d {
+  position: relative;
+  width: 100%;
+  height: 720rpx;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card3d--flipped { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--r-xl);
+  padding: 56rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  box-shadow: var(--sh-lg);
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+}
+
+.face--front {
+  background: linear-gradient(168deg, #FFFFFF 0%, #FCFAF6 100%);
+}
+.face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(168deg, #F9FBFF 0%, #FFFFFF 100%);
+  border-color: rgba(23, 57, 107, 0.14);
+  justify-content: center;
+}
+
+.face__pos {
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  margin-bottom: 24rpx;
+  font-style: italic;
+}
+.face__lemma {
+  font-size: 68rpx;
+  color: var(--c-blue);
+  text-align: center;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.face__ipa {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+}
+/* 音频按钮：居中、ins 风圆形、点它不翻面 */
+/* 音频按钮（重设计）
+   原来是用 border 拼的三角形喇叭 + 两道弧线，在真机上边缘会糊、形状不稳，
+   且是个孤零零的圆圈。改成「浅色胶囊 + 规整喇叭图形 + Écouter 文字」，
+   尺寸和留白都放大，放在音标下方作为第二视觉层级。 */
+.face__audio {
+  position: relative;
+  margin-top: 30rpx;
+  display: inline-flex;
+  align-items: center;
+  height: 68rpx;
+  padding: 0 28rpx 0 22rpx;
+  border-radius: 34rpx;
+  background: rgba(231, 239, 249, 0.75);
+  border: 1rpx solid rgba(23, 57, 107, 0.10);
+  transition: transform .14s ease, background .14s ease;
+}
+.face__audio:active { transform: scale(.95); background: var(--c-blue-soft); }
+.face__audioLabel {
+  margin-left: 14rpx;
+  font-size: 22rpx;
+  color: var(--c-blue-mid);
+  letter-spacing: .8rpx;
+}
+
+/* 喇叭图形：底块 + 锥形 + 两道圆弧，全部用块元素画，边界清晰 */
+.spk {
+  position: relative;
+  width: 34rpx;
+  height: 30rpx;
+  flex: 0 0 34rpx;
+}
+.spk__body {
+  position: absolute;
+  left: 0; top: 10rpx;
+  width: 10rpx; height: 10rpx;
+  background: var(--c-blue-mid);
+  border-radius: 2rpx;
+}
+.spk__cone {
+  position: absolute;
+  left: 7rpx; top: 3rpx;
+  width: 0; height: 0;
+  border-top: 12rpx solid transparent;
+  border-bottom: 12rpx solid transparent;
+  border-right: 15rpx solid var(--c-blue-mid);
+}
+.spk__arc {
+  position: absolute;
+  border: 3rpx solid var(--c-blue-mid);
+  border-left: none;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 0 50% 50% 0;
+}
+.spk__arc--1 { left: 23rpx; top: 8rpx; width: 7rpx; height: 15rpx; }
+.spk__arc--2 { left: 26rpx; top: 3rpx; width: 12rpx; height: 24rpx; opacity: .62; }
+.face__hint {
+  position: absolute;
+  bottom: 44rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  opacity: 0.65;
+  letter-spacing: 1rpx;
+}
+
+.face__zh {
+  font-size: 44rpx;
+  color: var(--c-ink);
+  text-align: center;
+  line-height: 1.45;
+}
+.face__ex {
+  margin-top: 48rpx;
+  padding: 28rpx 30rpx;
+  background: rgba(23, 57, 107, 0.045);
+  border-radius: var(--r-md);
+  width: 100%;
+}
+.face__exLabel {
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  margin-bottom: 14rpx;
+}
+.face__exText {
+  font-size: 30rpx;
+  color: var(--c-ink);
+  line-height: 1.5;
+}
+.face__exZh {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--c-ink-3);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 44rpx 40rpx 0;
+}
+.actions__btn { flex: 1; }
+
+/* 完成页 */
+.done {
+  padding: 60rpx 48rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* 结束页不再显示分数，换成轻量的对勾徽章 */
+.done__ring {
+  position: relative;
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  background: #EDF4F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.done__ring::after {
+  content: '';
+  position: absolute;
+  inset: -14rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(110, 158, 134, 0.26);
+}
+.done__check {
+  font-size: 68rpx;
+  color: #4F7F68;
+  line-height: 1;
+}
+.done__title {
+  margin-top: 40rpx;
+  font-size: 46rpx;
+  color: var(--c-ink);
+}
+.done__sub {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: var(--c-ink-3);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.done__stats {
+  display: flex;
+  width: 100%;
+  margin-top: 52rpx;
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 34rpx 0;
+  box-shadow: var(--sh-sm);
+}
+.done__stat { flex: 1; text-align: center; }
+.done__statNum {
+  font-size: 42rpx;
+  font-weight: 600;
+  color: var(--c-blue);
+  font-family: "Songti SC", serif;
+}
+.done__statNum.red { color: #A9625A; }
+.done__statLabel { font-size: 21rpx; color: var(--c-ink-3); margin-top: 4rpx; }
+
+.done__checkin {
+  margin-top: 28rpx;
+  font-size: 23rpx;
+  color: #4F7F68;
+  background: #EDF4F0;
+  padding: 12rpx 28rpx;
+  border-radius: var(--r-pill);
+}
+
+.done__actions {
+  width: 100%;
+  margin-top: 56rpx;
+}
+
+/* 学完 → 配套练习引导 */
+.donetest {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 36rpx;
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: 32rpx 30rpx 30rpx;
+}
+.donetest__t { font-size: 28rpx; color: var(--c-ink); font-weight: 600; line-height: 1.5; }
+.donetest__s { margin-top: 8rpx; margin-bottom: 22rpx; font-size: 22rpx; color: var(--c-ink-3); }
+
+/* 短语卡的类型徽标：与单词的词性区分开 */
+.face__pos--phrase {
+  color: var(--c-red);
+  background: var(--c-red-soft);
+  font-weight: 600;
+}

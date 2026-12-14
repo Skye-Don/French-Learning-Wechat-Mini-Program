@@ -1,0 +1,71 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--c-cream, #FAF7F2);
+}
+.nav--transparent { background: transparent; }
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  position: relative;
+}
+
+/* 左右两段：内容少时自适应，但至少留出返回键 / 右侧操作的空间 */
+.nav__left,
+.nav__right {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 120rpx;
+}
+/* 右侧永远靠右 */
+.nav__right {
+  margin-left: auto;
+  justify-content: flex-end;
+  max-width: 46%;
+  overflow: hidden;
+}
+
+/* 中间标题段：flex:1 让标题在自己的可用空间里居中，
+   左右两段再宽也挤不到它（窄屏时标题自身会省略号截断）。 */
+.nav__mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 12rpx;
+}
+
+.nav__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--c-ink, #17181C);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nav__title--light { color: #fff; }
+
+.nav__back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -18rpx;
+  flex: 0 0 auto;
+}
+.nav__chevron {
+  width: 24rpx;
+  height: 24rpx;
+  border-left: 4rpx solid var(--c-ink, #17181C);
+  border-bottom: 4rpx solid var(--c-ink, #17181C);
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}

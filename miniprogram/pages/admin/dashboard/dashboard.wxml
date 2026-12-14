@@ -1,0 +1,137 @@
+<nav-bar title="Tableau de bord" back="{{true}}" />
+
+<view class="page">
+  <view class="px">
+    <view class="row-between">
+      <view>
+        <view class="title serif">Aujourd'hui</view>
+        <view class="sub">Console · Vue d'ensemble du contenu et des apprentissages</view>
+      </view>
+      <view class="headactions">
+        <view class="studentbtn" bindtap="goStudent" hover-class="studentbtn--press" hover-stay-time="60">
+          <text class="studentbtn__t">Voir côté élève</text>
+          <text class="studentbtn__go">→</text>
+        </view>
+        <view class="rolechip">{{roleLabel}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- KPI -->
+  <view class="px mt-4">
+    <view class="kpis">
+      <view class="kpi kpi--main">
+        <view class="kpi__num serif">{{kpi.published}}</view>
+        <view class="kpi__label">Publiés</view>
+        <view class="kpi__zh">Publiés</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi__num serif">{{kpi.corpusTotal}}</view>
+        <view class="kpi__label">Corpus</view>
+        <view class="kpi__zh">Corpus</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi__num serif red">{{kpi.pendingReview}}</view>
+        <view class="kpi__label">À réviser</view>
+        <view class="kpi__zh">À réviser</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi__num serif">{{kpi.learners}}</view>
+        <view class="kpi__label">Élèves</view>
+        <view class="kpi__zh">Élèves</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="px mt-4">
+    <view class="quick">
+      <view class="quick__btn quick__btn--primary" bindtap="goNew">
+        <view class="quick__plus">＋</view>
+        <view class="quick__text">Nouveau corpus</view>
+        <view class="quick__zh">Nouveau corpus</view>
+      </view>
+      <view class="quick__btn" bindtap="goList">
+        <view class="quick__plus">☰</view>
+        <view class="quick__text">Corpus</view>
+        <view class="quick__zh">Corpus & révision</view>
+      </view>
+      <view class="quick__btn" bindtap="goGrammar">
+        <view class="quick__plus">§</view>
+        <view class="quick__text">Grammaire</view>
+        <view class="quick__zh">Grammaire</view>
+      </view>
+      <view class="quick__btn" bindtap="goAudio">
+        <view class="quick__plus">🎙</view>
+        <view class="quick__text">Audio</view>
+        <view class="quick__zh">Enregistrer la voix</view>
+      </view>
+      <view class="quick__btn" bindtap="goCards">
+        <view class="quick__plus">▤</view>
+        <view class="quick__text">Cartes</view>
+        <view class="quick__zh">Cartes & expressions</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近7天 -->
+  <view class="px mt-4">
+    <view class="card">
+      <view class="row-between">
+        <view class="card__title">Activité · 7 derniers jours</view>
+        <view class="card__sub">{{kpi.activeToday}} actifs</view>
+      </view>
+      <view class="bars">
+        <view wx:for="{{week}}" wx:key="date" class="bars__col">
+          <view class="bars__barWrap">
+            <view class="bars__bar" style="height:{{item.count / weekMax * 100}}%;"></view>
+          </view>
+          <view class="bars__label">{{item.date[8]}}{{item.date[9]}}</view>
+        </view>
+      </view>
+      <view class="card__zh">Activité des 7 derniers jours</view>
+    </view>
+  </view>
+
+  <!-- 来源分布 -->
+  <view class="px mt-4">
+    <view class="card">
+      <view class="card__title">Sources</view>
+      <view class="card__zh">Répartition des sources</view>
+      <view class="dist mt-3">
+        <view wx:for="{{types}}" wx:key="code" class="dist__row">
+          <view class="dist__label">{{item.fr}}</view>
+          <view class="dist__track">
+            <view class="dist__fill dist__fill--{{item.code}}" style="width:{{item.pct}}%;"></view>
+          </view>
+          <view class="dist__num">{{item.count}}</view>
+        </view>
+        <view wx:if="{{types.length === 0}}" class="dist__empty">Aucune donnée</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近更新 -->
+  <view class="px mt-4">
+    <view class="row-between">
+      <view class="card__title">Mises à jour</view>
+      <view class="card__sub" bindtap="goList">Tout ›</view>
+    </view>
+    <view class="card__zh">Dernières mises à jour</view>
+    <view class="mt-2">
+      <view wx:for="{{recent}}" wx:key="_id" class="recent" data-id="{{item._id}}" bindtap="goEdit">
+        <view class="recent__body">
+          <view class="recent__title">{{item.title}}</view>
+          <view class="recent__text serif">{{item.text}}</view>
+        </view>
+        <view class="recent__tags">
+          <view class="tag tag--mini tag--line">{{item.level}}</view>
+          <view class="recent__status">{{item.status}}</view>
+        </view>
+      </view>
+      <view wx:if="{{recent.length === 0}}" class="dist__empty">Aucun corpus. Cliquez sur « Nouveau corpus » pour commencer.</view>
+    </view>
+  </view>
+
+  <view class="pad"></view>
+</view>

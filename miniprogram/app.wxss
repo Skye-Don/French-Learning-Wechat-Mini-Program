@@ -1,0 +1,906 @@
+/**
+ * 全局设计系统 —— 法蓝 / 白 / 法红，ins 风
+ * 所有页面只允许使用这里的 token，禁止写死颜色与圆角
+ */
+
+page {
+  /* 主色 */
+  --c-blue: #17396B;
+  --c-blue-mid: #2A5AA0;
+  --c-blue-soft: #E7EFF9;
+  --c-red: #D8483A;
+  --c-red-soft: #FBEBE8;
+  --c-gold: #B8894A;
+
+  /* 中性 */
+  --c-cream: #FAF7F2;
+  --c-card: #FFFFFF;
+  --c-ink: #17181C;
+  --c-ink-2: #565B66;
+  --c-ink-3: #9AA0AB;
+  --c-line: #EDE8DF;
+
+  /* CEFR 四级色阶：同一支低饱和蓝灰，A1 最浅 → B2 最深。
+     全局唯一定义源。所有等级徽标 / 筛选 chip / 标签都走这组变量，
+     保证任何页面的等级 icon 颜色一致（改这里 = 全站改）。 */
+  --lv-a1-bg: #EAF0F7; --lv-a1-fg: #6E85A3; --lv-a1-bd: rgba(110, 133, 163, 0.22);
+  --lv-a2-bg: #DAE4F0; --lv-a2-fg: #55708F; --lv-a2-bd: rgba(85, 112, 143, 0.28);
+  --lv-b1-bg: #C3D3E6; --lv-b1-fg: #3E5C7E; --lv-b1-bd: rgba(62, 92, 126, 0.32);
+  --lv-b2-bg: #A7BDD6; --lv-b2-fg: #27456B; --lv-b2-bd: rgba(39, 69, 107, 0.38);
+  /* 选中态：同色系整体压深，不跳到另一个色系 */
+  --lv-a1-on-bg: #C3D3E6; --lv-a1-on-fg: #1E3A5F; --lv-a1-on-bd: #7E97B5;
+  --lv-a2-on-bg: #A7BDD6; --lv-a2-on-fg: #16324F; --lv-a2-on-bd: #5E7EA0;
+  --lv-b1-on-bg: #7E9BBC; --lv-b1-on-fg: #FFFFFF; --lv-b1-on-bd: #3E5C7E;
+  --lv-b2-on-bg: #3E5C7E; --lv-b2-on-fg: #FFFFFF; --lv-b2-on-bd: #27456B;
+
+  /* 圆角 */
+  --r-sm: 12rpx;
+  --r-md: 20rpx;
+  --r-lg: 28rpx;
+  --r-xl: 40rpx;
+  --r-pill: 999rpx;
+
+  /* 阴影 */
+  --sh-sm: 0 2rpx 10rpx rgba(23, 57, 107, 0.05);
+  --sh-md: 0 8rpx 28rpx rgba(23, 57, 107, 0.07);
+  --sh-lg: 0 16rpx 48rpx rgba(23, 57, 107, 0.1);
+
+  /* 间距 */
+  --sp-1: 8rpx;
+  --sp-2: 16rpx;
+  --sp-3: 24rpx;
+  --sp-4: 32rpx;
+  --sp-5: 48rpx;
+  --sp-6: 64rpx;
+
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, swiper { box-sizing: border-box; }
+
+/* ---------- 排版 ---------- */
+.serif {
+  font-family: "Songti SC", "Times New Roman", Georgia, serif;
+}
+
+.display {
+  font-family: "Songti SC", "Times New Roman", Georgia, serif;
+  font-size: 56rpx;
+  line-height: 1.25;
+  letter-spacing: 0.5rpx;
+  color: var(--c-blue);
+}
+
+.h1 {
+  font-family: "Songti SC", "Times New Roman", Georgia, serif;
+  font-size: 42rpx;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+
+.h2 {
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+
+.body { font-size: 28rpx; color: var(--c-ink-2); }
+.caption { font-size: 24rpx; color: var(--c-ink-3); }
+.micro { font-size: 20rpx; color: var(--c-ink-3); letter-spacing: 1rpx; }
+
+.muted { color: var(--c-ink-3); }
+.ink { color: var(--c-ink); }
+.blue { color: var(--c-blue); }
+.red { color: var(--c-red); }
+
+/* ---------- 布局 ---------- */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.page--tabbar {
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.px { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+.mt-1 { margin-top: var(--sp-1); }
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+.mt-5 { margin-top: var(--sp-5); }
+.mt-6 { margin-top: var(--sp-6); }
+
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; min-width: 0; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+  padding: var(--sp-4);
+}
+
+.card--flat {
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  border: 1rpx solid var(--c-line);
+}
+
+.card--blue {
+  background: linear-gradient(155deg, #1D4580 0%, #17396B 55%, #102A52 100%);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  padding: var(--sp-4);
+  color: #fff;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: var(--r-pill);
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.975); opacity: 0.9; }
+
+.btn--primary {
+  background: var(--c-blue);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(23, 57, 107, 0.28);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-blue);
+  border: 1.5rpx solid rgba(23, 57, 107, 0.28);
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--c-blue);
+}
+
+/* 语义按钮：认识 / 还不认识。
+   低饱和 ins 风，绿压灰、红压粉，不用大红大绿，避免像考试对错 */
+.btn--yes {
+  background: #6E9E86;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(79, 127, 104, 0.22);
+}
+.btn--no {
+  background: #FBF0EE;
+  color: #A9625A;
+  border: 1.5rpx solid rgba(201, 127, 116, 0.36);
+}
+
+.btn--sm { height: 64rpx; font-size: 26rpx; padding: 0 28rpx; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: 0.45; }
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: var(--r-pill);
+  font-size: 22rpx;
+  line-height: 1;
+  background: var(--c-blue-soft);
+  color: var(--c-blue-mid);
+}
+.tag--red { background: var(--c-red-soft); color: var(--c-red); }
+.tag--line { background: transparent; border: 1rpx solid var(--c-line); color: var(--c-ink-3); }
+.tag--gold { background: #F6EFE3; color: var(--c-gold); }
+/* 小号标签：列表行里的分类 / 等级 / 状态标记 */
+.tag--mini {
+  height: 34rpx;
+  padding: 0 12rpx;
+  font-size: 19rpx;
+}
+.tag--green { background: #E6F0E9; color: #2E7D4F; }
+
+/* ---------- 分割线 ---------- */
+.hr { height: 1rpx; background: var(--c-line); }
+
+/* ---------- 空态 / 加载 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+.empty__icon { font-size: 64rpx; opacity: 0.35; margin-bottom: var(--sp-3); }
+.empty__text { font-size: 26rpx; color: var(--c-ink-3); }
+
+.skeleton {
+  background: linear-gradient(90deg, #F1EDE6 25%, #F7F4EE 37%, #F1EDE6 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--r-md);
+}
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- 淡入 ---------- */
+.fade-up {
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- CEFR 等级色阶（A1 浅 → B2 深） ---------- */
+.lvchip {
+  background: transparent;
+  border: 1rpx solid;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+.lvchip--A1 { background: var(--lv-a1-bg); color: var(--lv-a1-fg); border-color: var(--lv-a1-bd); }
+.lvchip--A2 { background: var(--lv-a2-bg); color: var(--lv-a2-fg); border-color: var(--lv-a2-bd); }
+.lvchip--B1 { background: var(--lv-b1-bg); color: var(--lv-b1-fg); border-color: var(--lv-b1-bd); }
+.lvchip--B2 { background: var(--lv-b2-bg); color: var(--lv-b2-fg); border-color: var(--lv-b2-bd); }
+
+/* 等级方形徽标：浅底 + 同色系深字，四级逐级加深 */
+.lvcode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid;
+  font-family: "Songti SC", "Times New Roman", Georgia, serif;
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.lvcode--A1 { background: var(--lv-a1-bg); color: var(--lv-a1-fg); border-color: var(--lv-a1-bd); }
+.lvcode--A2 { background: var(--lv-a2-bg); color: var(--lv-a2-fg); border-color: var(--lv-a2-bd); }
+.lvcode--B1 { background: var(--lv-b1-bg); color: var(--lv-b1-fg); border-color: var(--lv-b1-bd); }
+.lvcode--B2 { background: var(--lv-b2-bg); color: var(--lv-b2-fg); border-color: var(--lv-b2-bd); }
+
+/* ---------- 筛选 chips（全局，语料页与教师端录音页共用） ---------- */
+.chips {
+  display: flex;
+  white-space: nowrap;
+  padding: 26rpx 40rpx 0;
+}
+.chips--sm { padding-top: 14rpx; }
+/* 放在 .px 容器里时去掉左右内边距，避免二次缩进 */
+.chips--flush { padding-left: 0; padding-right: 0; }
+
+/* 筛选区块小标题 */
+.filterlbl {
+  margin-bottom: 14rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 58rpx;
+  padding: 0 28rpx;
+  margin-right: 14rpx;
+  border-radius: var(--r-pill);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  font-size: 24rpx;
+  color: var(--c-ink-2);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.chip--on {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+  font-weight: 500;
+}
+/* "Tous 全部"：带图标的胶囊，与 A1-B2 色阶 chip 明显区分 */
+.chip--all {
+  height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  color: var(--c-ink-2);
+  font-weight: 600;
+}
+.chip__ico {
+  font-size: 22rpx;
+  margin-right: 8rpx;
+  color: var(--c-blue-mid);
+}
+.chip--all.chip--lvOn {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+}
+.chip--all.chip--lvOn .chip__ico { color: #fff; }
+
+/* chip 上的条数（小字灰色） */
+.chip__n {
+  margin-left: 8rpx;
+  font-size: 19rpx;
+  opacity: .55;
+}
+
+/* 筛选条配色：全部走全局 --lv-* 变量（app.wxss 是唯一定义源）。
+   A1→B2 由浅蓝灰逐级加深，与页面主色（--c-blue）同一支色相。 */
+.chip.lvchip { border: 1rpx solid; font-weight: 600; }
+.chip.lvchip--A1 { background: var(--lv-a1-bg); color: var(--lv-a1-fg); border-color: var(--lv-a1-bd); }
+.chip.lvchip--A2 { background: var(--lv-a2-bg); color: var(--lv-a2-fg); border-color: var(--lv-a2-bd); }
+.chip.lvchip--B1 { background: var(--lv-b1-bg); color: var(--lv-b1-fg); border-color: var(--lv-b1-bd); }
+.chip.lvchip--B2 { background: var(--lv-b2-bg); color: var(--lv-b2-fg); border-color: var(--lv-b2-bd); }
+
+/* 选中态：同色系整体压深，不跳到另一个色系 */
+.chip.lvchip.chip--lvOn { box-shadow: 0 0 0 3rpx rgba(23, 57, 107, 0.10); font-weight: 700; }
+.chip.lvchip--A1.chip--lvOn { background: var(--lv-a1-on-bg); color: var(--lv-a1-on-fg); border-color: var(--lv-a1-on-bd); }
+.chip.lvchip--A2.chip--lvOn { background: var(--lv-a2-on-bg); color: var(--lv-a2-on-fg); border-color: var(--lv-a2-on-bd); }
+.chip.lvchip--B1.chip--lvOn { background: var(--lv-b1-on-bg); color: var(--lv-b1-on-fg); border-color: var(--lv-b1-on-bd); }
+.chip.lvchip--B2.chip--lvOn { background: var(--lv-b2-on-bg); color: var(--lv-b2-on-fg); border-color: var(--lv-b2-on-bd); }
+
+/* ---------- 全局提示条（语法/语料/录音页共用） ---------- */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  background: rgba(23, 57, 107, 0.045);
+  border-radius: var(--r-md);
+  padding: 22rpx 26rpx;
+}
+.tip__dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--c-red);
+  margin-top: 12rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.tip__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 21rpx;
+  color: var(--c-ink-2);
+  line-height: 1.6;
+  word-break: break-word;
+}
+/* 中文说明独立成行，不再和法文挤在一行 */
+.tip__zh {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+  line-height: 1.6;
+  word-break: break-word;
+}
+.tip--edit {
+  background: rgba(23, 57, 107, 0.06);
+}
+.tip--edit .tip__dot {
+  background: var(--c-blue);
+}
+
+
+/* ============================================================
+   全局共享：发音模块（v1 与独立发音页共用）
+   ============================================================ */
+.alpha { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.alpha__i {
+  width: calc((100% - 72rpx) / 7); box-sizing: border-box; min-height: 92rpx;
+  background: #fff; border: 1rpx solid var(--c-line); border-radius: 14rpx;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: all .15s ease;
+}
+/* V1.1.3：字母不再做「已学会」标记，改为「点一下就发音」。
+   播放中的字母高亮 + 底部声波提示。 */
+.alpha__i { position: relative; overflow: hidden; }
+.alpha__i--press { transform: scale(.94); }
+.alpha__i--playing {
+  background: var(--c-blue-soft);
+  border-color: var(--c-blue);
+}
+.alpha__l { font-family: "Songti SC", serif; font-size: 30rpx; color: var(--c-blue); font-weight: 600; }
+.alpha__ipa { margin-top: 4rpx; font-size: 18rpx; color: var(--c-ink-3); }
+
+/* 播放中的声波：底部一条跳动的白条 */
+.alpha__wave {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: var(--c-blue);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.alpha__wave--on {
+  width: 26rpx;
+  opacity: 1;
+  animation: alphaWave .8s ease-in-out infinite;
+}
+@keyframes alphaWave {
+  0%, 100% { transform: translateX(-50%) scaleX(.4); }
+  50% { transform: translateX(-50%) scaleX(1); }
+}
+
+.pgroup {
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: 26rpx 24rpx 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--sh-sm);
+}
+.pgroup__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+}
+.pgroup__fr {
+  font-size: 34rpx;
+  color: var(--c-blue);
+  font-weight: 600;
+}
+.pgroup__zh {
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+.pgroup__desc {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  line-height: 1.6;
+}
+
+.prule {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.prule:last-child { border-bottom: none; }
+.prule__main { flex: 1; min-width: 0; }
+.prule__g {
+  font-size: 27rpx;
+  color: var(--c-ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.prule__ipa {
+  margin-top: 4rpx;
+  display: inline-block;
+  padding: 3rpx 14rpx;
+  background: var(--c-blue-soft);
+  border-radius: var(--r-pill);
+  font-size: 21rpx;
+  color: var(--c-blue-mid);
+}
+.prule__ex {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  line-height: 1.5;
+}
+.prule__note {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: var(--c-gold);
+  line-height: 1.5;
+}
+
+.prule__spk {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--c-blue-soft);
+  border: 1rpx solid rgba(23, 57, 107, .14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform .12s ease, background .12s ease;
+}
+.prule__spk:active {
+  transform: scale(.9);
+  background: #D7E3F3;
+}
+.prule__spk--off {
+  background: #F4F2EE;
+  border-color: var(--c-line);
+}
+.prule__spk--off .prule__spkico { opacity: .3; }
+.prule__spkico {
+  position: relative;
+  width: 0; height: 0;
+  border-top: 9rpx solid transparent;
+  border-bottom: 9rpx solid transparent;
+  border-right: 14rpx solid var(--c-blue);
+  margin-right: 4rpx;
+}
+.prule__spkico::after {
+  content: '';
+  position: absolute;
+  left: 15rpx; top: -8rpx;
+  width: 12rpx; height: 16rpx;
+  border: 2rpx solid var(--c-blue);
+  border-left: none;
+  border-radius: 0 12rpx 12rpx 0;
+}
+
+/* ---------- 全局共享：模块页通用头部 ---------- */
+.mhead__fr {
+  font-family: "Songti SC", "Times New Roman", Georgia, serif;
+  font-size: 40rpx;
+  color: var(--c-blue);
+  line-height: 1.25;
+}
+.mhead__zh {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+}
+.mhead__desc {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--c-ink-2);
+  line-height: 1.6;
+}
+.a1note {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 18rpx 22rpx;
+  border-radius: var(--r-md);
+  background: var(--c-red-soft);
+}
+.a1note__tag {
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #fff;
+  background: var(--c-red);
+  padding: 4rpx 12rpx;
+  border-radius: var(--r-pill);
+}
+.a1note__txt {
+  flex: 1;
+  font-size: 21rpx;
+  color: #8A4034;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   全局共享：语法模块（v1 与独立语法页共用）
+   ============================================================ */
+.glist { display: flex; flex-direction: column; gap: 14rpx; }
+.gitem { display: flex; align-items: center; background: #fff; border: 1rpx solid var(--c-line); border-radius: 16rpx; padding: 26rpx 24rpx; }
+.gitem--press { background: #F8F5EF; }
+.gitem__lv { color: var(--lv-a2-fg); font-size: 40rpx; margin-right: 16rpx; }
+.gitem__t { font-size: 27rpx; color: var(--c-ink); font-weight: 600; }
+.gitem__zh { margin-top: 4rpx; font-size: 21rpx; color: var(--c-ink-3); font-style: italic; }
+.gitem__f {
+  margin-top: 10rpx; padding: 10rpx 16rpx;
+  background: var(--c-blue-soft); border-radius: 8rpx;
+  font-size: 19rpx; color: var(--c-blue-mid); line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word;
+}
+.gitem__go { color: var(--c-ink-3); font-size: 30rpx; }
+
+.gdetail { background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg); padding: 36rpx 30rpx; }
+.gdetail__t { font-size: 36rpx; color: var(--c-ink); font-weight: 600; }
+.gdetail__zh { margin-top: 6rpx; font-size: 22rpx; color: var(--c-ink-3); font-style: italic; }
+.gformula {
+  margin-top: 24rpx; padding: 20rpx 22rpx;
+  background: var(--c-blue-soft); border-radius: 12rpx;
+}
+.gformula__label {
+  font-size: 17rpx; color: var(--c-ink-3);
+  letter-spacing: 2rpx; text-transform: uppercase; font-weight: 600;
+}
+.gformula__t {
+  margin-top: 8rpx; font-size: 24rpx; color: var(--c-blue-mid); line-height: 1.6;
+  white-space: pre-wrap; word-break: break-word;
+}
+.gdetail__p { margin-top: 24rpx; font-size: 25rpx; color: var(--c-ink-2); line-height: 1.75; }
+.gex { display: flex; align-items: center; gap: 16rpx; margin-top: 20rpx; padding: 20rpx 22rpx; background: rgba(23,57,107,.045); border-left: 5rpx solid var(--c-gold); border-radius: 0 12rpx 12rpx 0; }
+.gex__main { flex: 1; min-width: 0; }
+.gex__fr { font-size: 26rpx; color: var(--c-ink); }
+.gex__zh { margin-top: 6rpx; font-size: 21rpx; color: var(--c-ink-3); }
+/* V1.1.4：例句喇叭按钮（复用发音模块的喇叭图标造型） */
+.gex__spk {
+  width: 60rpx; height: 60rpx; border-radius: 50%;
+  background: var(--c-blue-soft); border: 1rpx solid rgba(23,57,107,.14);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform .12s ease, background .12s ease;
+}
+.gex__spk:active { transform: scale(.9); background: #D7E3F3; }
+.gex__spk--off { background: #F4F2EE; border-color: var(--c-line); }
+.gex__spk--off .prule__spkico { opacity: .3; }
+.gex__spk--on { background: #D7E3F3; border-color: var(--c-blue); }
+.gexcard { display: flex; flex-direction: column; background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg); padding: 28rpx 30rpx; }
+.gexcard__t { font-size: 27rpx; color: var(--c-ink); font-weight: 600; }
+
+/* ============================================================
+   全局共享：模块列表行（单词 / 短语模块）
+   ============================================================ */
+.lrow {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: 26rpx 26rpx;
+  margin-bottom: 14rpx;
+  box-shadow: var(--sh-sm);
+}
+.lrow--press { background: #F8F5EF; }
+.lrow__lv {
+  flex: 0 0 68rpx;
+  height: 68rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  background: var(--c-blue-soft);
+  color: var(--c-blue-mid);
+}
+.lrow__main { flex: 1; min-width: 0; }
+.lrow__title {
+  font-size: 27rpx;
+  color: var(--c-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lrow__sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lrow__right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.lrow__n { font-size: 21rpx; color: var(--c-ink-3); }
+.lrow__go { font-size: 30rpx; color: var(--c-ink-3); }
+.gexcard__zh { margin-top: 6rpx; font-size: 21rpx; color: var(--c-ink-3); }
+.gexcard__go { margin-top: 14rpx; font-size: 23rpx; color: var(--c-blue); font-weight: 500; }
+
+/* ============================================================
+   全局共享：区块标题（学习模块页 / 首页 / 教师端共用）
+   ============================================================ */
+.section__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.25;
+}
+.section__zh {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+}
+
+/* ============================================================
+   全局共享：四模块卡（内容选择页 / 旧版 Hub 共用）
+   ============================================================ */
+/* 四模块卡：左侧一条 tint 色竖线 + 圆角图标，ins 风的干净卡片 */
+.mods {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+.mod {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx 30rpx;
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.mod::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6rpx;
+  background: var(--tint, var(--c-blue));
+}
+.mod--press {
+  transform: scale(.985);
+  box-shadow: var(--sh-md);
+}
+.mod__i {
+  flex: 0 0 80rpx;
+  height: 80rpx;
+  border-radius: 22rpx;
+  background: var(--tint, var(--c-blue));
+  color: #fff;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(23, 57, 107, .16);
+}
+.mod__m {
+  flex: 1;
+  min-width: 0;
+}
+.mod__t {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.mod__badge {
+  flex: 0 0 auto;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #fff;
+  background: var(--c-red);
+  padding: 3rpx 12rpx;
+  border-radius: var(--r-pill);
+  letter-spacing: .5rpx;
+}
+.mod__z {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mod__go {
+  flex: 0 0 auto;
+  font-size: 40rpx;
+  color: var(--c-ink-3);
+  line-height: 1;
+}
+
+
+/* ============================================================
+   V1.1.3 内容选择页（level-content）—— 等级封面 + 四模块
+   ============================================================ */
+
+/* 等级封面 */
+.lcvhead {
+  display: flex;
+  align-items: flex-start;
+  gap: 22rpx;
+  padding: 28rpx 26rpx;
+  border-radius: var(--r-lg);
+  background: #fff;
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+  box-shadow: var(--sh-sm);
+}
+.lcvhead__code {
+  flex: 0 0 auto;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+.lcvhead__main {
+  flex: 1;
+  min-width: 0;
+}
+.lcvhead__fr {
+  font-size: 30rpx;
+  color: var(--c-ink);
+  line-height: 1.35;
+}
+.lcvhead__desc {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+
+
+/* ============================================================
+   V1.1.4 补充：学习模块 5 页缺失的样式类
+   这 5 页（level-content / module-*）原先没有自己的 .wxss，
+   依赖下列全局类，但全局里其实没定义 —— 导致标题区与模块卡塌陷，
+   页面看上去一片空白。补齐后模块页正常显示。
+   ============================================================ */
+
+/* 模块页通用头部：法语大标题 + 中文副标题 + 说明 */
+.mhead { margin-bottom: 6rpx; }
+.mhead__fr {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.2;
+}
+.mhead__zh {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  letter-spacing: .6rpx;
+}
+.mhead__desc {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  line-height: 1.5;
+}
+
+/* 区块容器（配合 .section__title / .section__zh） */
+.section { flex: 1; min-width: 0; }
+
+/* 空状态补充说明 */
+.empty__hint {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  text-align: center;
+}
+
+/* 内容选择页：进入四模块前的引导语 */
+.hubintro { margin-top: 26rpx; }
+.hubintro__fr {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.25;
+}
+.hubintro__zh {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  letter-spacing: .8rpx;
+}
+
+/* 四模块卡右侧：数量 + 箭头 */
+.mod__right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.mod__n {
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}

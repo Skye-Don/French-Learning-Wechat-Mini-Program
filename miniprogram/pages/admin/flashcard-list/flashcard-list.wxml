@@ -1,0 +1,153 @@
+<nav-bar title="Cartes" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px mt-4">
+    <view class="mhead">
+      <view class="mhead__fr serif">Les cartes</view>
+      <view class="mhead__zh">Gestion des cartes · {{counts.all}}</view>
+      <view class="mhead__desc">Mots et expressions dans la même table, distinction par « Type ». Pas de nature grammaticale pour une expression.</view>
+    </view>
+  </view>
+
+  <!-- 两个下拉筛选器：各自可多选 -->
+  <view class="px mt-4">
+    <view class="flt">
+      <view class="flt__row">
+        <view class="flt__b {{openPanel === 'cat' ? 'flt__b--on' : ''}}" data-panel="cat" bindtap="togglePanel">
+          <text class="flt__k">Type</text>
+          <text class="flt__v">{{catSel.length ? catSel.length + ' sélectionné' : 'Tous'}}</text>
+          <view class="flt__chev {{openPanel === 'cat' ? 'flt__chev--up' : ''}}"></view>
+        </view>
+        <view class="flt__b {{openPanel === 'level' ? 'flt__b--on' : ''}}" data-panel="level" bindtap="togglePanel">
+          <text class="flt__k">Niveau</text>
+          <text class="flt__v">{{levelSel.length ? levelSel.join(' · ') : 'Tous'}}</text>
+          <view class="flt__chev {{openPanel === 'level' ? 'flt__chev--up' : ''}}"></view>
+        </view>
+      </view>
+
+      <!-- 分类下拉 -->
+      <view wx:if="{{openPanel === 'cat'}}" class="flt__panel">
+        <view class="flt__opt {{catSelMap[item.code] ? 'flt__opt--on' : ''}}"
+              wx:for="{{cats}}" wx:key="code" data-code="{{item.code}}" bindtap="toggleCat">
+          <view class="flt__box {{catSelMap[item.code] ? 'flt__box--on' : ''}}">
+            <text wx:if="{{catSelMap[item.code]}}">✓</text>
+          </view>
+          <text class="flt__ot">{{item.label}}</text>
+          <text class="flt__oz">{{item.zh}} · {{counts[item.code]}}</text>
+        </view>
+        <view class="flt__foot" bindtap="clearCat">Tout effacer</view>
+      </view>
+
+      <!-- 等级下拉 -->
+      <view wx:if="{{openPanel === 'level'}}" class="flt__panel">
+        <view class="flt__opt {{levelSelMap[item] ? 'flt__opt--on' : ''}}"
+              wx:for="{{levels}}" wx:key="*this" data-code="{{item}}" bindtap="toggleLevel">
+          <view class="flt__box {{levelSelMap[item] ? 'flt__box--on' : ''}}">
+            <text wx:if="{{levelSelMap[item]}}">✓</text>
+          </view>
+          <text class="flt__ot lvchip lvchip--{{item}}">{{item}}</text>
+          <text class="flt__oz">{{levelCounts[item] || 0}} cartes</text>
+        </view>
+        <view class="flt__foot">
+          <text bindtap="selectAllLevels">Tout sélectionner</text>
+          <text bindtap="clearLevel">Effacer</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果计数 -->
+  <view class="px mt-3">
+    <view class="row-between">
+      <view class="section">
+        <view class="section__title serif">Résultats</view>
+        <view class="section__zh">{{list.length}} cartes</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="px mt-3">
+    <view wx:if="{{loading}}" class="skeleton" style="height:180rpx;margin-bottom:16rpx;"></view>
+
+    <view wx:elif="{{!list.length}}" class="empty">
+      <view class="empty__text">Aucune carte pour ce filtre</view>
+      <view class="empty__hint">Créez-en une avec le bouton en bas à droite</view>
+    </view>
+
+    <view wx:else>
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="fc {{openId === item.id ? 'fc--open' : ''}}"
+      >
+        <!-- 卡片主体：点整块展开操作 -->
+        <view class="fc__head" data-id="{{item.id}}" bindtap="toggleOps">
+          <!-- 第一行：等级 / 类型 / 录音状态，各占其位不互相挤 -->
+          <view class="fc__badges">
+            <text class="tag tag--mini tag--line lvchip lvchip--{{item.level}}">{{item.level}}</text>
+            <text class="tag tag--mini {{item.column === 'phrase' ? 'tag--red' : ''}}">
+              {{item.column === 'phrase' ? 'Expression' : 'Mot'}}
+            </text>
+            <text wx:if="{{item.audio}}" class="fc__rec fc__rec--yes">● Enregistré</text>
+            <text wx:else class="fc__rec">○ À enregistrer</text>
+          </view>
+
+          <!-- 法语主词：视觉主角，独立成行 -->
+          <view class="fc__lemma serif">{{item.lemma}}</view>
+
+          <!-- 音标 + 词性：小字灰色辅助信息 -->
+          <view wx:if="{{item.ipa || item.pos}}" class="fc__phon">
+            <text wx:if="{{item.ipa}}" class="fc__ipa">{{item.ipa}}</text>
+            <text wx:if="{{item.column === 'word' && item.pos}}" class="fc__pos">{{item.pos}}</text>
+          </view>
+
+          <!-- 中文释义：法语在上、中文在下，层级清楚 -->
+          <view class="fc__zh">{{item.zh}}</view>
+
+          <!-- 所属课程：页脚小字 -->
+          <view class="fc__lesson">{{item.lessonTitle || 'Ajout libre'}}</view>
+
+          <!-- 展开提示条 -->
+          <view class="fc__hint">
+            <text class="fc__hint-t">{{openId === item.id ? 'Masquer' : 'Actions'}}</text>
+            <view class="fc__chev {{openId === item.id ? 'fc__chev--up' : ''}}"></view>
+          </view>
+        </view>
+
+        <!-- 展开后的操作按钮 -->
+        <view wx:if="{{openId === item.id}}" class="row__ops">
+          <view
+            class="op"
+            data-id="{{item.id}}"
+            catchtap="goEdit"
+            hover-class="op--press"
+            hover-stay-time="60"
+          >
+            <text class="op__fr">Modifier</text>
+            <text class="op__zh">Modifier</text>
+          </view>
+          <view
+            class="op op--danger"
+            data-id="{{item.id}}"
+            data-lemma="{{item.lemma}}"
+            catchtap="onDelete"
+            hover-class="op--press"
+            hover-stay-time="60"
+          >
+            <text class="op__fr">Supprimer</text>
+            <text class="op__zh">Supprimer</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:140rpx;"></view>
+
+  <!-- 新建入口 -->
+  <view class="fabnew" bindtap="goNew" hover-class="fabnew--press" hover-stay-time="60">
+    <text class="fabnew__plus">＋</text>
+    <text>Nouvelle carte</text>
+  </view>
+</view>
