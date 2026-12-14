@@ -1,0 +1,252 @@
+<view class="page">
+  <!-- ============ 等级选择 ============ -->
+  <block wx:if="{{view === 'levelSelect'}}">
+    <view class="head px">
+      <view class="head__fr serif">Choisissez votre niveau</view>
+      <view class="head__zh">你在哪个水平？</view>
+      <view class="head__hint">A2 及以上需先通过 10 道语法测试 · 答对 8 道解锁</view>
+    </view>
+
+    <view class="px mt-4">
+      <view class="lvgrid">
+        <view
+          wx:for="{{levelCards}}"
+          wx:key="code"
+          class="lvcard {{item.unlocked ? '' : 'lvcard--locked'}}"
+          data-code="{{item.code}}"
+          bindtap="pickLevel"
+          hover-class="lvcard--press"
+          hover-stay-time="80"
+        >
+          <view class="lvcard__top">
+            <text class="lvcode lvcode--{{item.code}}">{{item.code}}</text>
+            <view wx:if="{{!item.unlocked}}" class="pixlock" aria-label="未解锁">
+              <view class="pixlock__body">
+                <view class="pixlock__shackle"></view>
+                <view class="pixlock__hole"></view>
+              </view>
+            </view>
+          </view>
+          <view class="lvcard__fr serif">{{item.line}}</view>
+          <view class="lvcard__zh">{{item.desc}}</view>
+          <view class="lvcard__foot">{{item.statusText}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="foot px">当前已解锁：{{level}} {{lvTitles[level]}}</view>
+  </block>
+
+  <!-- ============ 测试说明 ============ -->
+  <block wx:elif="{{view === 'levelIntro'}}">
+    <nav-bar title="Test de niveau" back="{{true}}" />
+    <view class="px mt-4">
+      <view class="intro">
+        <view class="intro__fr serif">Test de niveau {{targetLevel}}</view>
+        <view class="intro__zh">{{targetLevel}} 等级准入测试</view>
+      </view>
+    </view>
+    <view class="px mt-4">
+      <view class="big serif">Dix questions, huit bonnes réponses</view>
+      <view class="big__zh">10 道语法题，答对 8 道通过 · 选完即判定，不能回改</view>
+    </view>
+    <view class="px mt-4">
+      <view class="rule">
+        <view class="rule__row"><text class="rule__n">1</text><text>10 道语法单选题，覆盖该等级核心语法点</text></view>
+        <view class="rule__row"><text class="rule__n">2</text><text>答对 8 道解锁本级及以下所有内容</text></view>
+        <view class="rule__row"><text class="rule__n">3</text><text>提交后统一判分，中途不能查看正确答案</text></view>
+      </view>
+    </view>
+    <view class="px mt-5">
+      <view class="btn btn--primary btn--block" bindtap="startQuizTarget">Commencer le test · 开始测试</view>
+      <view class="btn btn--ghost btn--block mt-3" bindtap="skipToA1">Plus tard, commencer en A1 · 先不测</view>
+    </view>
+  </block>
+
+  <!-- ============ 答题 ============ -->
+  <block wx:elif="{{view === 'levelQuiz'}}">
+    <nav-bar title="Test {{targetLevel}}" back="{{true}}" />
+    <view class="px mt-4">
+      <view class="progress">
+        <view class="progress__t">{{qIndex + 1}} / {{bank.length}}</view>
+        <view class="progress__bar"><view class="progress__fill" style="width:{{(qIndex + 1) / bank.length * 100}}%"></view></view>
+      </view>
+    </view>
+
+    <view class="px mt-5">
+      <view class="quiz">
+        <view class="quiz__q serif">{{bank[qIndex].q}}</view>
+        <view class="quiz__zh">{{bank[qIndex].zh}}</view>
+        <view class="quiz__opts">
+          <view
+            wx:for="{{bank[qIndex].options}}"
+            wx:key="*this"
+            class="opt {{picked === item ? 'opt--on' : ''}}"
+            data-opt="{{item}}"
+            bindtap="chooseOption"
+            hover-class="opt--press"
+            hover-stay-time="80"
+          >
+            <text class="opt__k">{{keys[index]}}</text>
+            <text class="opt__t">{{item}}</text>
+          </view>
+        </view>
+        <view class="quiz__hint">Choisissez une réponse pour continuer · 选一个答案才能继续</view>
+      </view>
+    </view>
+
+    <view class="px mt-4 bar-acts">
+      <view wx:if="{{qIndex > 0}}" class="btn btn--ghost" bindtap="prevQuestion">Précédent</view>
+      <view class="btn btn--primary grow" bindtap="nextQuestion">
+        {{qIndex === bank.length - 1 ? 'Voir le résultat · 看结果' : 'Question suivante · 下一题'}}
+      </view>
+    </view>
+  </block>
+
+  <!-- ============ 测试结果 ============ -->
+  <block wx:elif="{{view === 'levelResult'}}">
+    <nav-bar title="Résultat" back="{{false}}" />
+    <view class="px mt-4 result fade-up">
+      <view class="badge {{result.passed ? 'badge--ok' : 'badge--no'}}">{{result.passed ? 'RÉUSSI' : 'RATÉ'}}</view>
+      <view class="result__t serif">{{result.passed ? 'Niveau ' + result.level + ' débloqué' : 'Presque !'}}</view>
+      <view class="result__zh">{{result.passed ? '已解锁 ' + result.level + ' 及以下所有内容' : '还差一点，先复习低一级再来'}}</view>
+
+      <view class="nums">
+        <view class="nums__i"><view class="nums__n">{{result.correct}}</view><view class="nums__l">答对</view></view>
+        <view class="nums__i"><view class="nums__n r">{{result.wrong}}</view><view class="nums__l">答错</view></view>
+        <view class="nums__i"><view class="nums__n">{{result.pct}}%</view><view class="nums__l">正确率</view></view>
+      </view>
+    </view>
+
+    <view class="px mt-4">
+      <view class="qlist__title">Vos réponses · 答题清单 <text class="muted">（点开看解析）</text></view>
+      <view class="qlist">
+        <view wx:for="{{result.list}}" wx:key="idx" class="qitem" data-idx="{{item.idx}}" bindtap="toggleExplain">
+          <view class="qitem__top">
+            <text class="qitem__mark {{item.ok ? 'qitem__mark--ok' : 'qitem__mark--no'}}">{{item.ok ? '✓' : '✕'}}</text>
+            <text class="qitem__q">{{item.q}}</text>
+          </view>
+          <view wx:if="{{item.open}}" class="qitem__detail">
+            <view>你的答案：<text class="{{item.ok ? 'ok' : 'no'}}">{{item.mine || '未作答'}}</text></view>
+            <view>正确答案：<text class="ok">{{item.answer}}</text></view>
+            <view class="qitem__ex">{{item.ex}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="px mt-5 bar-acts">
+      <view wx:if="{{result.passed}}" class="btn btn--primary grow" bindtap="startLearning">Commencer à apprendre · 开始学习</view>
+      <view wx:else class="btn btn--primary grow" bindtap="retryQuiz">Réessayer · 再试一次</view>
+      <view class="btn btn--ghost" bindtap="backToSelect">选等级</view>
+    </view>
+  </block>
+
+  <!-- ============ 及时复习 ============ -->
+  <block wx:elif="{{view === 'review'}}">
+    <nav-bar title="Révision" back="{{true}}" />
+    <view class="px mt-4">
+      <view class="revhead">
+        <view class="revhead__fr serif">Révision</view>
+        <view class="revhead__zh">及时复习 · {{revIndex + 1}} / {{reviewCards.length}}</view>
+      </view>
+    </view>
+    <view class="px mt-4" wx:if="{{reviewCards.length}}">
+      <view class="revcard fade-up {{revFlipped ? 'revcard--flipped' : ''}}" bindtap="flipReview" hover-class="revcard--press" hover-stay-time="60">
+        <view class="revcard__tag {{reviewCards[revIndex].weak ? 'revcard__tag--weak' : ''}}">{{reviewCards[revIndex].tag}}</view>
+        <block wx:if="{{!revFlipped}}">
+          <view class="revcard__fr serif">{{reviewCards[revIndex].fr}}</view>
+          <view class="revcard__hint">想不起来？轻触卡片看释义</view>
+        </block>
+        <block wx:else>
+          <view class="revcard__backfr serif">{{reviewCards[revIndex].fr}}</view>
+          <view class="revcard__zh">{{reviewCards[revIndex].zh}}</view>
+          <view class="revcard__hint">轻触卡片回到正面</view>
+        </block>
+      </view>
+    </view>
+    <view class="px mt-5 bar-acts" wx:if="{{reviewCards.length}}">
+      <view class="btn btn--no grow" data-known="{{false}}" bindtap="reviewMark">{{revFlipped ? '还是没记住' : '还是没印象'}}</view>
+      <view class="btn btn--yes grow" data-known="{{true}}" bindtap="reviewMark">想起来了</view>
+    </view>
+    <view class="foot px">今天还剩 {{reviewCards.length - revIndex - 1}} 张待复习 · 按「上次答错 → 昨天学过」优先排序</view>
+  </block>
+
+  <!-- ============ 复习小结 ============ -->
+  <block wx:elif="{{view === 'reviewSummary'}}">
+    <nav-bar title="Révision terminée" back="{{false}}" />
+    <view class="px mt-5 summary fade-up">
+      <view class="badge badge--gold">{{reviewCards.length}}</view>
+      <view class="summary__t serif">今天过了一遍</view>
+      <view class="summary__zh">复习过的卡片下次出现的时间已经往后推了。明天首页的复习按钮还会给你留一批。</view>
+      <view class="nums">
+        <view class="nums__i"><view class="nums__n">{{reviewCards.length}}</view><view class="nums__l">复习卡片</view></view>
+        <view class="nums__i"><view class="nums__n">{{revKnown}}</view><view class="nums__l">记得</view></view>
+        <view class="nums__i"><view class="nums__n r">{{revAgain}}</view><view class="nums__l">要继续看</view></view>
+      </view>
+    </view>
+    <view class="px mt-5">
+      <view class="btn btn--primary btn--block" bindtap="backToSelect">回到等级</view>
+    </view>
+  </block>
+
+  <!-- ============ 发音入门 ============ -->
+
+  <!-- ============ 语法列表 ============ -->
+
+  <!-- ============ 语法详情 ============ -->
+
+  <!-- ============ 配套练习 ============ -->
+  <block wx:elif="{{view === 'exercise'}}">
+    <nav-bar title="Exercice" back="{{true}}" />
+    <view class="px mt-4">
+      <view class="progress">
+        <view class="progress__t">{{exIndex + 1}} / {{exercises.length}}</view>
+        <view class="progress__bar"><view class="progress__fill" style="width:{{(exIndex + 1) / exercises.length * 100}}%"></view></view>
+      </view>
+    </view>
+    <view class="px mt-5">
+      <view class="exbadge">{{exercises[exIndex].label}}</view>
+      <view class="quiz">
+        <view class="quiz__q serif">{{exercises[exIndex].q}}</view>
+        <view class="quiz__zh">{{exercises[exIndex].zh}}</view>
+
+        <!-- 选择题 -->
+        <view wx:if="{{exercises[exIndex].type === 'Choice'}}" class="quiz__opts">
+          <view wx:for="{{exercises[exIndex].options}}" wx:key="*this"
+            class="opt {{exAnswers[exIndex] === item ? 'opt--on' : ''}}"
+            data-opt="{{item}}" bindtap="chooseEx" hover-class="opt--press">
+            <text class="opt__k">{{keys[index]}}</text><text class="opt__t">{{item}}</text>
+          </view>
+        </view>
+        <!-- 填空题 -->
+        <input wx:else class="exinput" placeholder="在这里填入法语…" value="{{exDraft}}" bindinput="onExDraft" />
+
+        <view wx:if="{{exChecked}}" class="explain {{exAnswers[exIndex] === exercises[exIndex].answer ? 'explain--ok' : 'explain--no'}}">
+          <view class="explain__t">{{exAnswers[exIndex] === exercises[exIndex].answer ? '✓ Bravo !' : '✕ 再看一眼'}}</view>
+          <view wx:if="{{exAnswers[exIndex] !== exercises[exIndex].answer}}" class="explain__a">正确答案：{{exercises[exIndex].answer}}</view>
+          <view class="explain__ex">{{exercises[exIndex].ex}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="px mt-4 bar-acts">
+      <view wx:if="{{!exChecked}}" class="btn btn--primary grow" bindtap="checkEx">Vérifier · 验证答案</view>
+      <view wx:else class="btn btn--primary grow" bindtap="nextEx">{{exIndex === exercises.length - 1 ? 'Voir le résumé · 看小结' : 'Question suivante · 下一题'}}</view>
+    </view>
+  </block>
+
+  <!-- ============ 练习小结 ============ -->
+  <block wx:elif="{{view === 'exerciseSummary'}}">
+    <nav-bar title="Exercice terminé" back="{{false}}" />
+    <view class="px mt-5 summary fade-up">
+      <view class="badge badge--ok">{{exResult.correct}}/{{exResult.total}}</view>
+      <view class="summary__t serif">练习完成</view>
+      <view class="summary__zh">Excellente mémoire ! Continuez comme ça. · 这一组练习做完了，明天首页的复习会带上这几张</view>
+    </view>
+    <view class="px mt-5">
+      <view class="btn btn--primary btn--block" bindtap="backToDone">返回课程</view>
+    </view>
+  </block>
+
+  <!-- 轻提示 -->
+  <view wx:if="{{toastText}}" class="toast">{{toastText}}</view>
+</view>

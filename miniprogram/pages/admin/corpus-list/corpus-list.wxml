@@ -1,0 +1,177 @@
+<nav-bar title="Corpus" back="{{true}}" />
+
+<view class="page">
+  <!-- 搜索：确认后必有反馈 -->
+  <view class="px">
+    <view class="search">
+      <text class="search__icon">⌕</text>
+      <input
+        class="search__input"
+        placeholder="Rechercher un texte"
+        placeholder-class="search__ph"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearch"
+        bindconfirm="onSearchConfirm"
+      />
+      <view wx:if="{{keyword}}" class="search__clear" catchtap="clearSearch">×</view>
+    </view>
+    <view class="search__hint">Recherche dans le texte français et le titre · Rechercher dans le texte et le titre</view>
+  </view>
+
+  <!-- 类别筛选：口语 / 俚语 / 新闻 -->
+  <view class="px mt-3">
+    <view class="filterlbl">Catégorie · Catégorie</view>
+    <scroll-view class="chips chips--sm chips--flush" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip chip--all {{type === '' ? 'chip--lvOn' : ''}}" data-type="" bindtap="onPickType">
+        <text>Tous</text>
+        <text class="chip__n">{{baseTotal}}</text>
+      </view>
+      <view
+        wx:for="{{types}}"
+        wx:key="code"
+        class="chip {{type === item.code ? 'chip--lvOn' : ''}}"
+        data-type="{{item.code}}"
+        bindtap="onPickType"
+      >
+        <text>{{item.label}}</text>
+        <text class="chip__n">{{typeCount[item.code] || 0}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 等级筛选 -->
+  <view class="px mt-3">
+    <view class="filterlbl">Niveau · Niveau</view>
+    <scroll-view class="chips chips--sm chips--flush" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip chip--all {{level === '' ? 'chip--lvOn' : ''}}" data-level="" bindtap="onPickLevel">
+        <text>Tous</text>
+        <text class="chip__n">{{baseTotal}}</text>
+      </view>
+      <view
+        wx:for="{{levels}}"
+        wx:key="*this"
+        class="chip lvchip lvchip--{{item}} {{level === item ? 'chip--lvOn' : ''}}"
+        data-level="{{item}}"
+        bindtap="onPickLevel"
+      >
+        <text>{{item}}</text>
+        <text class="chip__n">{{levelCount[item] || 0}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 状态筛选：计数来自全量，不随筛选变化 -->
+  <scroll-view class="tabs" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="code"
+      class="tab {{status === item.code ? 'tab--on' : ''}}"
+      data-code="{{item.code}}"
+      bindtap="onPickTab"
+    >
+      <text>{{item.label}}</text>
+      <text class="tab__count">{{item.count}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="px mt-3">
+    <view wx:if="{{loading}}">
+      <view class="skeleton" style="height:180rpx;margin-bottom:16rpx;"></view>
+      <view class="skeleton" style="height:180rpx;"></view>
+    </view>
+
+    <block wx:elif="{{list.length > 0}}">
+      <!-- 结果摘要：让搜索一定"有反馈" -->
+      <view wx:if="{{keyword}}" class="sumbar">
+        <text class="sumbar__q serif">« {{keyword}} »</text>
+        <text class="sumbar__n">{{total}} résultat{{total > 1 ? 's' : ''}}</text>
+        <text class="sumbar__clear" catchtap="clearSearch">Effacer</text>
+      </view>
+
+      <!--
+        V1.1.4 重排：每条只保留「标题 + 标签」，操作按钮统一放底部一行（常驻）。
+        旧版把三个按钮折叠进「Actions」展开区，展开后按钮横排会溢出卡片，
+        且需要点两次才能操作。现在参考录音页样式，一眼看清是哪条、按钮直接可点。
+      -->
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        class="crow"
+      >
+        <view class="crow__main">
+          <view class="crow__title">{{item.title}}</view>
+          <view class="crow__meta">
+            <text class="tag tag--mini">{{item.typeLabel}}</text>
+            <text class="tag tag--mini tag--line lvchip lvchip--{{item.cefr_level}}">{{item.cefr_level}}</text>
+            <text wx:if="{{item.is_sensitive}}" class="crow__sens">sens.</text>
+            <text class="crow__status row__status row__status--{{item.review_status}}">{{item.statusLabel}}</text>
+          </view>
+        </view>
+
+        <!-- 底部操作栏：常驻，横向平分，绝不溢出 -->
+        <view class="crow__ops">
+          <view
+            class="cop"
+            data-id="{{item._id}}"
+            data-status="{{item.review_status}}"
+            data-title="{{item.title}}"
+            catchtap="onReview"
+            hover-class="cop--press"
+            hover-stay-time="60"
+          >
+            <text class="cop__t">Réviser</text>
+          </view>
+          <view
+            class="cop"
+            data-id="{{item._id}}"
+            catchtap="goEdit"
+            hover-class="cop--press"
+            hover-stay-time="60"
+          >
+            <text class="cop__t">Modifier</text>
+          </view>
+          <view
+            class="cop cop--danger"
+            data-id="{{item._id}}"
+            data-title="{{item.title}}"
+            catchtap="onDelete"
+            hover-class="cop--press"
+            hover-stay-time="60"
+          >
+            <text class="cop__t">Supprimer</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="total">{{total}} éléments au total</view>
+    </block>
+
+    <!-- 搜索无结果：明确的法语空状态，而不是静默 -->
+    <view wx:elif="{{keyword}}" class="nores">
+      <view class="nores__ring">⌕</view>
+      <view class="nores__fr serif">Aucun résultat</view>
+      <view class="nores__zh">Aucun corpus pour « {{keyword}} »</view>
+      <view class="nores__tip">Essayez un seul mot-clé ou le statut « Tous ».</view>
+      <view class="nores__btn" catchtap="clearSearch" hover-class="nores__btn--press">Effacer la recherche</view>
+    </view>
+
+    <view wx:else class="nores">
+      <view class="nores__ring">◻</view>
+      <view class="nores__fr serif">Aucun élément</view>
+      <view class="nores__zh">Aucun corpus pour ce statut</view>
+      <view class="nores__btn" catchtap="goNew" hover-class="nores__btn--press">Créer un corpus</view>
+    </view>
+  </view>
+
+  <!-- 新建入口：挪进流程末尾，不再悬浮遮挡操作按钮 -->
+  <view class="px mt-4">
+    <view class="newbtn" catchtap="goNew" hover-class="newbtn--press" hover-stay-time="60">
+      <text class="newbtn__plus">＋</text>
+      <text class="newbtn__fr">Nouveau corpus</text>
+      <text class="newbtn__zh">Nouveau corpus</text>
+    </view>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

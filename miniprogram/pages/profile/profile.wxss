@@ -1,0 +1,450 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 48rpx;
+}
+.avatar {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(150deg, #21477F, #17396B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(23, 57, 107, 0.24);
+}
+.avatar--photo { padding: 0; }
+/* 头像容器：可点击更换，右下角挂一个相机角标提示可点 */
+.head__avatarWrap {
+  position: relative;
+  border-radius: 50%;
+  transition: transform .12s ease;
+}
+.head__avatarWrap--press { transform: scale(.96); }
+.head__avatarBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: var(--c-blue);
+  border: 3rpx solid var(--c-cream, #FAF7F2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.head__avatarBadgeIco {
+  position: relative;
+  width: 20rpx;
+  height: 16rpx;
+  border: 3rpx solid #fff;
+  border-radius: 3rpx;
+}
+.head__avatarBadgeIco::after {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: 4rpx;
+  width: 8rpx;
+  height: 5rpx;
+  background: #fff;
+  border-radius: 1rpx;
+}
+.avatar__letter {
+  font-family: "Songti SC", serif;
+  font-size: 56rpx;
+  color: #fff;
+  text-transform: uppercase;
+}
+.head__name {
+  margin-top: 24rpx;
+  font-size: 48rpx;
+  color: var(--c-ink);
+  line-height: 1.3;
+}
+.head__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  margin-top: 12rpx;
+}
+.head__lvtitle {
+  font-family: "Songti SC", serif;
+  font-style: italic;
+  font-size: 26rpx;
+  color: var(--c-ink-2);
+}
+.lvcode--sm { width: 60rpx; height: 60rpx; font-size: 24rpx; border-radius: 14rpx; }
+
+/* V1 当前等级行 */
+.lvrow { display: flex; align-items: center; justify-content: space-between; }
+.lvrow--press { background: #F8F5EF; }
+.lvrow__fr { font-size: 30rpx; color: var(--c-ink); font-weight: 600; }
+.lvrow__zh { margin-top: 4rpx; font-size: 21rpx; color: var(--c-ink-3); }
+.lvrow__right { display: flex; align-items: center; gap: 12rpx; }
+.lvrow__go { font-size: 21rpx; color: var(--c-ink-3); }
+.lvrow__chev { font-size: 30rpx; color: var(--c-ink-3); }
+
+/* 统计 */
+.stats {
+  display: flex;
+  background: linear-gradient(150deg, #21477F, #17396B 60%, #0F2A52);
+  border-radius: var(--r-xl);
+  padding: 36rpx 0;
+  box-shadow: 0 16rpx 40rpx rgba(23, 57, 107, 0.22);
+}
+.stats__item { flex: 1; text-align: center; }
+.stats__num { font-size: 48rpx; color: #fff; line-height: 1.1; }
+.stats__label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 今日打卡：胶囊状态标签（不用勾叉，用颜色和圆点承载状态） */
+.stats__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: 30rpx;
+  justify-content: center;
+}
+.stats__pill--on {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.42);
+}
+.stats__pill--off {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+}
+.stats__dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.stats__pill--on .stats__dot { background: #7FD4A8; box-shadow: 0 0 0 4rpx rgba(127, 212, 168, 0.22); }
+.stats__pill--off .stats__dot { background: rgba(255, 255, 255, 0.3); }
+.stats__pillTxt {
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 1.5rpx;
+  color: #fff;
+}
+.stats__pill--off .stats__pillTxt { color: rgba(255, 255, 255, 0.55); font-weight: 500; }
+
+/* 通用卡片 */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 30rpx 32rpx;
+  box-shadow: var(--sh-sm);
+  border: 1rpx solid rgba(237, 232, 223, 0.8);
+}
+.card--nopad { padding: 0 32rpx; }
+.card__title { font-size: 30rpx; font-weight: 600; color: var(--c-ink); }
+.card__zh { font-size: 19rpx; color: var(--c-ink-3); margin-top: 2rpx; letter-spacing: 1rpx; }
+.card__sub { font-size: 21rpx; color: var(--c-ink-3); }
+
+/* ---------- 本周打卡 ---------- */
+.wk {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26rpx;
+}
+.wk__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wk__label {
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+  margin-bottom: 12rpx;
+}
+.wk__day {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23rpx;
+  color: var(--c-ink-2);
+  position: relative;
+}
+.wk__day--marked {
+  background: var(--c-blue);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(23, 57, 107, 0.2);
+}
+.wk__day--today::after {
+  content: '';
+  position: absolute;
+  inset: -8rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(23, 57, 107, 0.26);
+}
+.wk__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.wk__sum {
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+.wk__num {
+  color: var(--c-blue);
+  font-weight: 600;
+  font-size: 23rpx;
+}
+.wk__link {
+  font-size: 21rpx;
+  color: var(--c-blue-mid);
+}
+
+/* ---------- 折线图 ---------- */
+.chart {
+  position: relative;
+  height: 180rpx;
+  margin-top: 30rpx;
+  margin-bottom: 8rpx;
+}
+/* 圆点：绝对定位到 (x,y)，中心对齐锚点 */
+.chart__pt {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.chart__dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 3rpx solid var(--c-blue-mid);
+  box-sizing: border-box;
+}
+/* 数值标签：圆点正上方 */
+.chart__val {
+  position: absolute;
+  left: 50%;
+  bottom: 22rpx;
+  transform: translateX(-50%);
+  font-size: 18rpx;
+  color: var(--c-ink-2);
+  white-space: nowrap;
+}
+/* 线段：左端中心为旋转锚点 */
+.chart__seg {
+  position: absolute;
+  height: 3rpx;
+  background: var(--c-blue-mid);
+  border-radius: 3rpx;
+  transform-origin: 0 50%;
+  opacity: 0.75;
+}
+.chart__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1rpx;
+  background: var(--c-line);
+}
+.chart__labels {
+  display: flex;
+  margin-top: 14rpx;
+}
+.chart__label {
+  flex: 1;
+  text-align: center;
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+}
+
+/* 设置行 */
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+}
+.row:last-child { border-bottom: none; }
+.row__label { font-size: 27rpx; color: var(--c-ink); }
+.row__hint { font-size: 20rpx; color: var(--c-ink-3); margin-top: 4rpx; }
+.row__chev { font-size: 34rpx; color: var(--c-ink-3); }
+.linkBtn {
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  padding: 8rpx 20rpx;
+  border-radius: var(--r-pill);
+  border: 1rpx solid var(--c-line);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.stepper__btn {
+  width: 64rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: var(--c-blue);
+  background: #FBFAF7;
+}
+/* 每日目标：标签与选项之间留 ~15px（30rpx）间距 */
+.goal__label { margin-right: 30rpx; }
+.stepper__input {
+  width: 72rpx;
+  height: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  background: #fff;
+}
+.stepper__unit {
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  margin-right: 6rpx;
+}
+.goal__saved {
+  text-align: right;
+  font-size: 20rpx;
+  color: #6E9E86;
+  margin-top: 10rpx;
+  padding-right: 4rpx;
+}
+.picker {
+  font-size: 25rpx;
+  color: var(--c-blue);
+  padding: 6rpx 0;
+}
+
+/* 关于 */
+.about {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 32rpx;
+  border: 1rpx solid var(--c-line);
+}
+.about__title { font-size: 30rpx; color: var(--c-blue); margin-bottom: 16rpx; }
+.about__text {
+  font-size: 23rpx;
+  color: var(--c-ink-2);
+  line-height: 1.75;
+  margin-bottom: 12rpx;
+}
+
+/* 教师入口 */
+.teacher {
+  background: rgba(23, 57, 107, 0.05);
+  border: 1rpx dashed rgba(23, 57, 107, 0.25);
+  border-radius: var(--r-lg);
+  padding: 28rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.teacher__title { font-size: 25rpx; color: var(--c-blue); font-weight: 500; }
+.teacher__sub { font-size: 20rpx; color: var(--c-ink-3); }
+
+.foot {
+  text-align: center;
+  font-size: 19rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 1rpx;
+  padding: 56rpx 0 20rpx;
+  opacity: 0.6;
+}
+
+/* ---------------- 头像授权引导弹层 ---------------- */
+.ag-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(23, 32, 48, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 56rpx;
+}
+.ag-card {
+  width: 100%;
+  max-width: 620rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 48rpx 44rpx 36rpx;
+  box-shadow: 0 24rpx 70rpx rgba(23, 57, 107, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ag-emoji {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #17396B, #4A7BB7);
+  color: #F1E3CE;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -2rpx;
+}
+.ag-title {
+  margin-top: 26rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #17396B;
+}
+.ag-desc {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: #8A90A0;
+}
+.ag-btn {
+  margin-top: 34rpx;
+  width: 100%;
+  height: 84rpx;
+  border-radius: 16rpx;
+  background: #17396B;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.ag-btn::after { border: none; }
+.ag-btn--press { background: #122E58; }
+.ag-skip {
+  margin-top: 24rpx;
+  font-size: 23rpx;
+  color: #9AA0AB;
+  padding: 12rpx 24rpx;
+}

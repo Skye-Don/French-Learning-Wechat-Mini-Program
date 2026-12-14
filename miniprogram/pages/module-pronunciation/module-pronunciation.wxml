@@ -1,0 +1,88 @@
+<nav-bar title="Prononciation" back="{{true}}" />
+
+<view class="page">
+  <view class="px mt-4">
+    <view class="mhead">
+      <view class="mhead__fr serif">La prononciation</view>
+      <view class="mhead__zh">法语看到就会读</view>
+      <view class="mhead__desc">先把这 26 个字母和几条组合音规则记住。点字母或喇叭就能听到发音。</view>
+    </view>
+  </view>
+
+  <!-- A1 特殊说明：过了 A1 也能看，当复习 -->
+  <view class="px mt-3">
+    <view class="a1note">
+      <text class="a1note__tag">A1 基础</text>
+      <text class="a1note__txt">已过 A1 的同学可以把它当复习 —— 不设阻断，随时回来看</text>
+    </view>
+  </view>
+
+  <!-- 字母：点一下就发音 -->
+  <view class="px mt-5">
+    <view class="row-between">
+      <view class="section">
+        <view class="section__title serif">Alphabet</view>
+        <view class="section__zh">26 个字母 · 点一下听发音</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="px mt-3">
+    <view class="alpha">
+      <view
+        wx:for="{{alpha}}"
+        wx:key="letter"
+        class="alpha__i {{playingLetter === item.letter ? 'alpha__i--playing' : ''}}"
+        data-letter="{{item.letter}}"
+        bindtap="playLetter"
+        hover-class="alpha__i--press"
+        hover-stay-time="60"
+      >
+        <text class="alpha__l">{{item.letter}}</text>
+        <text class="alpha__ipa">{{item.ipa}}</text>
+        <view class="alpha__wave {{playingLetter === item.letter ? 'alpha__wave--on' : ''}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 组合音规则 -->
+  <view class="px mt-6">
+    <view class="row-between">
+      <view class="section">
+        <view class="section__title serif">Combinaisons</view>
+        <view class="section__zh">组合音规则 · {{pronGroups.length}} 组 · 真人录音</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="px mt-3">
+    <block wx:for="{{pronGroups}}" wx:key="key" wx:for-item="grp">
+      <view class="pgroup">
+        <view class="pgroup__head">
+          <view class="pgroup__fr serif">{{grp.fr}}</view>
+          <view class="pgroup__zh">{{grp.zh}}</view>
+        </view>
+        <view class="pgroup__desc">{{grp.desc}}</view>
+
+        <view class="prule" wx:for="{{grp.items}}" wx:key="key" wx:for-item="it">
+          <view class="prule__main">
+            <view class="prule__g serif">{{it.g}}</view>
+            <view class="prule__ipa">{{it.ipa}}</view>
+            <view class="prule__ex">{{it.ex}}</view>
+            <view wx:if="{{it.desc}}" class="prule__note">{{it.desc}}</view>
+          </view>
+          <view
+            class="prule__spk {{it.audio ? '' : 'prule__spk--off'}}"
+            data-key="{{it.key}}"
+            data-group="{{grp.key}}"
+            catchtap="playPron"
+          >
+            <view class="prule__spkico"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

@@ -1,0 +1,179 @@
+<nav-bar title="{{isEdit ? 'Modifier' : 'Nouvelle carte'}}" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px mt-4">
+    <view class="hintbox">
+      <text class="hintbox__dot"></text>
+      <text>« Expression » masque automatiquement la nature grammaticale. Niveau obligatoire, cours facultatif (sinon : « Ajout libre »).</text>
+    </view>
+  </view>
+
+  <!-- 分类（column 字段）—— 分段选择器，比下拉更直观，不会填错 -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Type</view>
+      <view class="seg">
+        <view class="seg__s {{form.column === 'word' ? 'seg__s--on' : ''}}" data-col="word" bindtap="onPickColumn">
+          <text>Mot</text>
+        </view>
+        <view class="seg__s seg__s--p {{form.column === 'phrase' ? 'seg__s--on seg__s--onp' : ''}}" data-col="phrase" bindtap="onPickColumn">
+          <text>Expression</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 法语内容 -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Français</view>
+      <input
+        class="fld__inp"
+        value="{{form.lemma}}"
+        data-key="lemma"
+        bindinput="onField"
+        placeholder="{{form.column === 'phrase' ? '整句表达，如 Vous parlez anglais ?' : '单词，如 bonjour'}}"
+        placeholder-class="fld__ph"
+      />
+    </view>
+  </view>
+
+  <!-- 词性：仅单词 -->
+  <view wx:if="{{form.column === 'word'}}" class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Nature grammaticale (mots uniquement)</view>
+      <view class="poss">
+        <view
+          wx:for="{{posOptions}}"
+          wx:key="*this"
+          class="poss__i {{form.pos === item ? 'poss__i--on' : ''}}"
+          data-pos="{{item}}"
+          bindtap="onPickPos"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 音标 -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">IPA · Prononciation</view>
+      <input
+        class="fld__inp"
+        value="{{form.ipa}}"
+        data-key="ipa"
+        bindinput="onField"
+        placeholder="[bɔ̃ʒuʁ]"
+        placeholder-class="fld__ph"
+      />
+    </view>
+  </view>
+
+  <!-- 中文释义 -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Traduction chinoise</view>
+      <textarea
+        class="fld__ta"
+        value="{{form.zh}}"
+        data-key="zh"
+        bindinput="onField"
+        placeholder="Ex. : 你好（白天）· Précisions sur la deuxième ligne"
+        placeholder-class="fld__ph"
+        auto-height
+        maxlength="-1"
+      />
+    </view>
+  </view>
+
+  <!-- 级别（必填，下拉） -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Niveau<text class="fld__req">obligatoire</text></view>
+      <view class="dp">
+        <view class="dp__b {{levelOpen ? 'dp__b--on' : ''}}" bindtap="toggleLevelPanel">
+          <text class="dp__v lvchip lvchip--{{form.level}}">{{form.level}}</text>
+          <text class="dp__t">{{form.level === 'A1' ? '入门 · 活下来' : (form.level === 'A2' ? '日常 · 聊得开' : (form.level === 'B1' ? '进阶 · 讲得清' : '高级 · 听得懂'))}}</text>
+          <view class="dp__chev {{levelOpen ? 'dp__chev--up' : ''}}"></view>
+        </view>
+        <view wx:if="{{levelOpen}}" class="dp__panel">
+          <view
+            wx:for="{{levels}}"
+            wx:key="*this"
+            class="dp__opt {{form.level === item ? 'dp__opt--on' : ''}}"
+            data-idx="{{index}}"
+            bindtap="onPickLevel"
+          >
+            <text class="dp__ov lvchip lvchip--{{item}}">{{item}}</text>
+            <text class="dp__ot">{{item === 'A1' ? '入门 · 活下来' : (item === 'A2' ? '日常 · 聊得开' : (item === 'B1' ? '进阶 · 讲得清' : '高级 · 听得懂'))}}</text>
+            <text wx:if="{{form.level === item}}" class="dp__tick">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 所属课程（可选，下拉） -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Cours<text class="fld__opt">facultatif</text></view>
+      <view class="dp">
+        <view class="dp__b {{lessonOpen ? 'dp__b--on' : ''}}" bindtap="toggleLessonPanel">
+          <text class="dp__t">{{form.lessonId ? (lessons[lessonPickerIdx] ? lessons[lessonPickerIdx].title : '已选课程') : '不指定课程'}}</text>
+          <view class="dp__chev {{lessonOpen ? 'dp__chev--up' : ''}}"></view>
+        </view>
+        <view wx:if="{{lessonOpen}}" class="dp__panel dp__panel--tall">
+          <view class="dp__opt dp__opt--clear" bindtap="clearLesson">
+            <text class="dp__ot">Aucun cours</text>
+            <text class="dp__oz">Classé dans « Ajout libre »</text>
+          </view>
+          <view
+            wx:for="{{lessons}}"
+            wx:key="id"
+            class="dp__opt {{form.lessonId === item.id ? 'dp__opt--on' : ''}}"
+            data-idx="{{index}}"
+            bindtap="onPickLesson"
+          >
+            <text class="dp__ov lvchip lvchip--{{item.level}}">{{item.level}}</text>
+            <text class="dp__ot">{{item.title}}</text>
+            <text wx:if="{{form.lessonId === item.id}}" class="dp__tick">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 录音 -->
+  <view class="px mt-4">
+    <view class="fld">
+      <view class="fld__lbl">Audio · Enregistrement</view>
+      <view class="recl">
+        <view
+          class="recl__b {{recording ? 'recl__b--on' : ''}}"
+          bindtap="onRecord"
+        >
+          <view class="recl__ico {{recording ? 'recl__ico--stop' : 'recl__ico--mic'}}"></view>
+          <text class="recl__t">{{recording ? 'Arrêter' : 'Enregistrer'}}</text>
+        </view>
+        <view
+          class="recl__b recl__b--play {{form.audio ? '' : 'recl__b--off'}}"
+          bindtap="onPreview"
+        >
+          <view class="recl__ico recl__ico--play"></view>
+          <text class="recl__t">Écouter</text>
+        </view>
+      </view>
+      <view class="fld__tip">{{form.audio ? '已录制 · 可重新录制' : '录完自动上传云存储'}}</view>
+    </view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="px mt-5">
+    <view class="btn btn--primary btn--block" bindtap="save">{{saving ? 'Enregistrement…' : 'Enregistrer · 保存'}}</view>
+    <view wx:if="{{isEdit}}" class="btn btn--ghost btn--block mt-3 btn--danger" bindtap="onDelete">Supprimer</view>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

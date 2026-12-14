@@ -1,0 +1,21 @@
+<view class="nav {{transparent ? 'nav--transparent' : ''}}" style="padding-top:{{statusBarHeight}}px;">
+  <view class="nav__inner" style="height:{{navBarHeight}}px;">
+    <view class="nav__left">
+      <view wx:if="{{back}}" class="nav__back" bindtap="onBack">
+        <view class="nav__chevron"></view>
+      </view>
+      <slot name="left"></slot>
+    </view>
+
+    <!-- 标题用 flex 三段布局居中：左右两段各占真实空间，
+         右侧插槽再宽也不会压住标题（绝对定位居中的做法会重叠）。 -->
+    <view class="nav__mid">
+      <view class="nav__title {{light ? 'nav__title--light' : ''}}">{{title}}</view>
+    </view>
+
+    <view class="nav__right">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>
+<view wx:if="{{!transparent}}" style="height:{{statusBarHeight + navBarHeight}}px;"></view>

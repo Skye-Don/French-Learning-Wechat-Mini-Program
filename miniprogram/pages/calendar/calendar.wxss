@@ -1,0 +1,98 @@
+.sum {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #21477F 0%, #17396B 100%);
+  border-radius: var(--r-lg);
+  padding: 34rpx 0;
+  box-shadow: var(--sh-lg);
+}
+.sum__item { flex: 1; text-align: center; }
+.sum__num { font-size: 46rpx; color: #fff; line-height: 1.1; }
+.sum__label { font-size: 21rpx; color: rgba(255, 255, 255, 0.55); margin-top: 6rpx; letter-spacing: 1rpx; }
+.sum__div { width: 1rpx; height: 56rpx; background: rgba(255, 255, 255, 0.16); }
+
+.mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+.mhead__t { font-size: 30rpx; color: var(--c-ink); }
+.mhead__btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--c-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: var(--c-ink-2);
+}
+.mhead__btn:active { background: var(--c-cream); }
+
+.cal {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+.cal__wk {
+  width: 14.2857%;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+  padding-bottom: 10rpx;
+}
+.cal--grid { margin-top: 0; }
+.cal__day {
+  width: 14.2857%;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: var(--c-ink-2);
+  position: relative;
+}
+.cal__day--empty { visibility: hidden; }
+.cal__day--marked { color: #fff; font-weight: 500; }
+.cal__day--marked::before {
+  content: '';
+  position: absolute;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: var(--c-blue);
+}
+.cal__day--marked text { position: relative; z-index: 1; }
+.cal__day--today::after {
+  content: '';
+  position: absolute;
+  bottom: 4rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--c-red);
+}
+
+.legend {
+  display: flex;
+  gap: 32rpx;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.legend__i {
+  display: flex;
+  align-items: center;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+}
+.legend__dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+.legend__dot--on { background: var(--c-blue); }
+.legend__dot--today { background: var(--c-red); }

@@ -1,0 +1,49 @@
+<nav-bar title="打卡日历" back="{{true}}" />
+
+<view class="page">
+  <!-- 概览 -->
+  <view class="px">
+    <view class="sum">
+      <view class="sum__item">
+        <view class="sum__num serif">{{monthCount}}</view>
+        <view class="sum__label">本月打卡</view>
+      </view>
+      <view class="sum__div"></view>
+      <view class="sum__item">
+        <view class="sum__num serif">{{totalCount}}</view>
+        <view class="sum__label">累计打卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 月历 -->
+  <view class="px mt-4">
+    <view class="card">
+      <view class="mhead">
+        <view class="mhead__btn" bindtap="prevMonth">‹</view>
+        <view class="mhead__t serif">{{calendarTitle}}</view>
+        <view class="mhead__btn" bindtap="nextMonth">›</view>
+      </view>
+
+      <view class="cal">
+        <view wx:for="{{weekLabels}}" wx:key="*this" class="cal__wk">{{item}}</view>
+      </view>
+      <view class="cal cal--grid">
+        <view
+          wx:for="{{cells}}"
+          wx:key="key"
+          class="cal__day {{item.empty ? 'cal__day--empty' : ''}} {{item.marked ? 'cal__day--marked' : ''}} {{item.isToday ? 'cal__day--today' : ''}}"
+        >
+          <text wx:if="{{!item.empty}}">{{item.day}}</text>
+        </view>
+      </view>
+
+      <view class="legend">
+        <view class="legend__i"><view class="legend__dot legend__dot--on"></view>已打卡</view>
+        <view class="legend__i"><view class="legend__dot legend__dot--today"></view>今天</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">打卡以北京时间 00:00 为界</view>
+</view>

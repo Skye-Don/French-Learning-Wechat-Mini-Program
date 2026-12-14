@@ -1,0 +1,86 @@
+<view class="page page--tabbar" style="padding-top:{{topPad}}px;">
+  <view class="head px">
+    <view class="head__title serif">Corpus</view>
+    <view class="head__sub">语料 · 真实语境里的法语，不是编出来的例句</view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="px mt-3">
+    <view class="search">
+      <view class="search__icon"></view>
+      <input
+        class="search__input"
+        placeholder="搜法语原文或中文"
+        placeholder-class="search__ph"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view wx:if="{{keyword}}" class="search__clear" bindtap="clearSearch">×</view>
+    </view>
+  </view>
+
+  <!-- 类型筛选 -->
+  <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{types}}"
+      wx:key="code"
+      class="chip {{sourceType === item.code ? 'chip--on' : ''}}"
+      data-code="{{item.code}}"
+      bindtap="onPickType"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 等级筛选：A1 浅 → B2 深 -->
+  <scroll-view class="chips chips--sm" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{levels}}"
+      wx:key="code"
+      class="chip lvchip {{item.code ? 'lvchip--' + item.code : 'chip--all'}} {{level === item.code ? 'chip--lvOn' : ''}}"
+      data-level="{{item.code}}"
+      bindtap="onPickLevel"
+    ><text wx:if="{{item.icon}}" class="chip__ico">◉</text>{{item.label}}</view>
+  </scroll-view>
+
+  <view class="px mt-3">
+    <view wx:if="{{loading}}">
+      <view class="skeleton" style="height:220rpx;margin-bottom:20rpx;"></view>
+      <view class="skeleton" style="height:220rpx;margin-bottom:20rpx;"></view>
+      <view class="skeleton" style="height:220rpx;"></view>
+    </view>
+
+    <block wx:elif="{{list.length > 0}}">
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        class="item fade-up"
+        data-id="{{item._id}}"
+        bindtap="goDetail"
+      >
+        <view class="item__accent item__accent--{{item.source_type}}"></view>
+
+        <view class="item__body">
+          <view class="item__top">
+            <view class="tag tag--mini">{{item.typeLabel}}</view>
+            <view class="tag tag--mini lvchip lvchip--{{item.cefr_level}}">{{item.cefr_level}}</view>
+            <view class="item__flag"><flag-dot code="{{item.variety.code}}" label="{{item.variety.label}}" size="sm" /></view>
+          </view>
+
+          <view class="item__text serif">{{item.original_text}}</view>
+          <view class="item__zh">{{item.translation}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{loadingMore}}" class="more">加载中…</view>
+      <view wx:elif="{{!hasMore}}" class="more">— 已经到底了 —</view>
+    </block>
+
+    <empty-state
+      wx:else
+      icon="⌕"
+      text="没有符合条件的语料"
+      hint="换个筛选条件，或去后台采编一条真实语料"
+    />
+  </view>
+</view>

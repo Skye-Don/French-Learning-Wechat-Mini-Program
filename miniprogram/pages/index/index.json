@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state",
+    "flag-dot": "/components/flag-dot/flag-dot"
+  },
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FAF8F3",
+  "backgroundTextStyle": "dark"
+}

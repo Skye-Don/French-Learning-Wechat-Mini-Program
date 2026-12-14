@@ -1,0 +1,86 @@
+<nav-bar title="Grammaire" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px">
+    <view class="tip tip--edit">
+      <view class="tip__dot"></view>
+      <view class="tip__text">
+        Vous modifiez le contenu pédagogique.
+        <text class="tip__zh">Modifiez les explications vues par les élèves. Enregistrez pour appliquer.</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 等级筛选 -->
+  <scroll-view class="tabs" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{levels}}"
+      wx:key="*this"
+      class="tab {{lv === item ? 'tab--on' : ''}}"
+      data-lv="{{item}}"
+      bindtap="onPickLv"
+    ><text>{{item}}</text></view>
+    <view class="tab {{lv === '' ? 'tab--on' : ''}}" data-lv="" bindtap="onPickLv">
+      <text>Tous</text>
+      <text class="tab__count">{{total}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="px mt-3">
+    <view wx:if="{{loading}}">
+      <view class="skeleton" style="height:150rpx;margin-bottom:16rpx;"></view>
+      <view class="skeleton" style="height:150rpx;"></view>
+    </view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty__text">Aucun point de grammaire</view>
+      <view class="empty__hint">Créez-en un avec le bouton en bas à droite</view>
+    </view>
+
+    <view wx:else>
+      <!--
+        V1.1.4 重排：每条只保留「语法点标题 + 等级」，操作按钮统一放底部一行（常驻）。
+        旧版「Supprimer」按钮浮在公式行上方（截图里的遮挡），且法语标题下直接堆公式与
+        例句/段落计数，信息太满。现在一眼看清是哪条语法点，按钮直接可点。
+      -->
+      <view wx:for="{{list}}" wx:key="_id" class="crow">
+        <view class="crow__main" data-id="{{item._id}}" bindtap="goEdit">
+          <view class="crow__title">{{item.t}}</view>
+          <view class="crow__meta">
+            <text class="tag tag--mini tag--line lvchip lvchip--{{item.lv}}">{{item.lv}}</text>
+            <text class="tag tag--mini">{{item.exCount}} ex.</text>
+            <text class="tag tag--mini">{{item.pCount}} parag.</text>
+          </view>
+        </view>
+
+        <!-- 底部操作栏：常驻，横向平分，绝不溢出 -->
+        <view class="crow__ops">
+          <view
+            class="cop"
+            data-id="{{item._id}}"
+            catchtap="goEdit"
+            hover-class="cop--press"
+            hover-stay-time="60"
+          >
+            <text class="cop__t">Modifier</text>
+          </view>
+          <view
+            class="cop cop--danger"
+            data-id="{{item._id}}"
+            data-t="{{item.t}}"
+            catchtap="onDelete"
+            hover-class="cop--press"
+            hover-stay-time="60"
+          >
+            <text class="cop__t">Supprimer</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="px mt-4">
+    <view class="btn btn--primary btn--block" bindtap="goNew">＋ Nouveau point de grammaire</view>
+    <view class="hint-line">Nouveau point · formule, paragraphes et exemples</view>
+  </view>
+</view>

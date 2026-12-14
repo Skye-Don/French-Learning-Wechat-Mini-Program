@@ -1,0 +1,170 @@
+/* ============ V1 多视图页面 ============ */
+.head { padding: 30rpx 40rpx 8rpx; }
+.head__fr { font-size: 48rpx; color: var(--c-blue); line-height: 1.2; }
+.head__zh { margin-top: 8rpx; font-size: 24rpx; color: var(--c-ink-3); letter-spacing: 1rpx; }
+.head__hint { margin-top: 14rpx; font-size: 22rpx; color: var(--c-ink-2); }
+.foot { margin-top: 40rpx; text-align: center; font-size: 22rpx; color: var(--c-ink-3); }
+
+/* ---------- 等级选择 ---------- */
+.lvgrid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.lvcard {
+  width: calc((100% - 20rpx) / 2);
+  box-sizing: border-box;
+  min-height: 300rpx;
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: 30rpx 26rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--sh-sm);
+  transition: transform .16s ease;
+}
+.lvcard--press { transform: scale(.97); }
+.lvcard--locked { background: rgba(250,247,242,.9); }
+.lvcard__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.lvcard__fr { margin-top: 24rpx; min-height: 76rpx; font-size: 28rpx; font-style: italic; line-height: 1.4; color: var(--c-ink); }
+.lvcard--locked .lvcard__fr { opacity: .34; }
+.lvcard__zh { margin-top: 8rpx; font-size: 21rpx; color: var(--c-ink-3); line-height: 1.4; }
+.lvcard--locked .lvcard__zh { opacity: 0; }
+.lvcard__foot {
+  margin-top: 24rpx; font-size: 20rpx; color: var(--c-blue);
+  border-top: 1rpx solid var(--c-line); padding-top: 16rpx;
+}
+.lvcard--locked .lvcard__foot { color: var(--c-ink-3); }
+
+/* 像素风锁：8bit 硬描边 + 方角 + 硬投影，不做圆滑渐变 */
+.pixlock { width: 46rpx; height: 46rpx; display: flex; align-items: flex-end; justify-content: center; }
+.pixlock__body {
+  position: relative; width: 34rpx; height: 27rpx;
+  background: #8FB3D9; border: 3rpx solid #17396B;
+  box-shadow: 4rpx 4rpx 0 rgba(23,57,107,.28);
+}
+.pixlock__shackle {
+  position: absolute; left: 6rpx; top: -15rpx; width: 16rpx; height: 16rpx;
+  border: 3rpx solid #17396B; border-bottom: none;
+  border-top-left-radius: 8rpx; border-top-right-radius: 8rpx;
+}
+.pixlock__hole {
+  position: absolute; left: 12rpx; top: 8rpx; width: 4rpx; height: 8rpx; background: #17396B;
+}
+
+/* ---------- 测试说明 ---------- */
+.intro__fr { font-size: 40rpx; color: var(--c-blue); line-height: 1.25; }
+.intro__zh { margin-top: 6rpx; font-size: 22rpx; color: var(--c-ink-3); }
+.intro__desc { margin-top: 12rpx; font-size: 23rpx; color: var(--c-ink-2); line-height: 1.6; }
+.intro__tip {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-3);
+}
+.big { font-size: 40rpx; color: var(--c-ink); line-height: 1.35; }
+.big__zh { margin-top: 10rpx; font-size: 23rpx; color: var(--c-ink-2); }
+.rule { background: #fff; border-radius: var(--r-lg); border: 1rpx solid var(--c-line); padding: 12rpx 28rpx; }
+.rule__row { display: flex; align-items: flex-start; padding: 20rpx 0; font-size: 25rpx; color: var(--c-ink-2); line-height: 1.5; border-bottom: 1rpx solid var(--c-line); }
+.rule__row:last-child { border-bottom: none; }
+.rule__n {
+  flex-shrink: 0; width: 40rpx; height: 40rpx; border-radius: 50%;
+  background: var(--c-blue-soft); color: var(--c-blue); font-size: 24rpx;
+  display: flex; align-items: center; justify-content: center; margin-right: 18rpx;
+}
+
+/* ---------- 进度条 ---------- */
+.progress { display: flex; align-items: center; gap: 20rpx; }
+.progress__t { font-size: 26rpx; color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.progress__bar { flex: 1; height: 8rpx; border-radius: 8rpx; background: #F1EDE6; overflow: hidden; }
+.progress__fill { height: 100%; background: var(--c-blue); border-radius: 8rpx; transition: width .3s ease; }
+
+/* ---------- 题目卡 ---------- */
+.quiz {
+  background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg);
+  padding: 36rpx 30rpx; box-shadow: var(--sh-sm);
+}
+.quiz__q { font-size: 34rpx; line-height: 1.45; color: var(--c-ink); }
+.quiz__zh { margin-top: 12rpx; font-size: 22rpx; color: var(--c-ink-3); }
+.quiz__opts { margin-top: 32rpx; display: flex; flex-direction: column; gap: 16rpx; }
+.opt {
+  display: flex; align-items: center; min-height: 88rpx;
+  border: 1.5rpx solid var(--c-line); border-radius: 16rpx;
+  padding: 18rpx 24rpx; background: #FCFBF8; transition: all .15s ease;
+}
+.opt--press { background: #F3F6FA; }
+.opt--on { border-color: var(--c-blue-mid); background: var(--c-blue-soft); }
+.opt__k {
+  flex-shrink: 0; width: 44rpx; height: 44rpx; border-radius: 10rpx;
+  background: #fff; border: 1rpx solid var(--c-line); color: var(--c-blue);
+  font-size: 24rpx; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-right: 20rpx;
+}
+.opt--on .opt__k { background: var(--c-blue); color: #fff; border-color: var(--c-blue); }
+.opt__t { font-size: 27rpx; color: var(--c-ink); }
+.quiz__hint { margin-top: 28rpx; font-size: 21rpx; color: var(--c-ink-3); text-align: center; }
+.bar-acts { display: flex; gap: 16rpx; align-items: center; }
+
+/* ---------- 测试结果 ---------- */
+.result { text-align: center; }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 220rpx; height: 72rpx; padding: 0 32rpx;
+  font-family: "Songti SC", serif; font-size: 34rpx; font-weight: 700; letter-spacing: 3rpx;
+  border: 4rpx solid; box-shadow: 6rpx 6rpx 0 rgba(0,0,0,.16); border-radius: 0;
+}
+.badge--ok { background: #EDF4F0; color: #4F7F68; border-color: #4F7F68; }
+.badge--no { background: #FBF0EE; color: #A9625A; border-color: #A9625A; }
+.badge--gold { background: var(--lv-a2-bg); color: var(--lv-a2-fg); border-color: var(--lv-a2-fg); }
+.result__t { margin-top: 28rpx; font-size: 40rpx; color: var(--c-ink); }
+.result__zh { margin-top: 8rpx; font-size: 22rpx; color: var(--c-ink-3); }
+.nums { display: flex; margin-top: 32rpx; background: #fff; border-radius: var(--r-lg); border: 1rpx solid var(--c-line); padding: 28rpx 0; }
+.nums__i { flex: 1; text-align: center; }
+.nums__n { font-family: "Songti SC", serif; font-size: 44rpx; color: var(--c-blue); line-height: 1.1; }
+.nums__n.r { color: var(--c-red); }
+.nums__l { margin-top: 8rpx; font-size: 21rpx; color: var(--c-ink-3); }
+
+.qlist__title { font-size: 26rpx; color: var(--c-ink); font-weight: 600; margin-bottom: 16rpx; }
+.qlist { display: flex; flex-direction: column; gap: 12rpx; }
+.qitem { background: #fff; border: 1rpx solid var(--c-line); border-radius: 16rpx; padding: 20rpx 22rpx; }
+.qitem__top { display: flex; align-items: flex-start; gap: 14rpx; }
+.qitem__mark { flex-shrink: 0; width: 36rpx; height: 36rpx; border-radius: 8rpx; color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; }
+.qitem__mark--ok { background: #6E9E86; }
+.qitem__mark--no { background: #C97F74; }
+.qitem__q { font-size: 24rpx; color: var(--c-ink); line-height: 1.45; }
+.qitem__detail { margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx dashed var(--c-line); font-size: 23rpx; color: var(--c-ink-2); line-height: 1.7; }
+.ok { color: #4F7F68; }
+.no { color: #A9625A; }
+.qitem__ex { margin-top: 8rpx; font-size: 22rpx; color: var(--c-ink-3); }
+
+/* ---------- 复习 ---------- */
+.revhead__fr { font-size: 44rpx; color: var(--c-blue); }
+.revhead__zh { margin-top: 6rpx; font-size: 22rpx; color: var(--c-ink-3); }
+.revcard { background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg); padding: 44rpx 30rpx; min-height: 360rpx; box-shadow: var(--sh-md); display: flex; flex-direction: column; transition: transform .16s ease; }
+.revcard--press { transform: scale(.985); }
+.revcard--flipped { background: linear-gradient(160deg, #FFFDF9 0%, #FBF7F0 100%); border-color: rgba(23,57,107,.14); }
+.revcard__tag { display: inline-block; align-self: flex-start; font-size: 20rpx; color: var(--c-blue-mid); background: var(--c-blue-soft); padding: 6rpx 18rpx; border-radius: var(--r-pill); }
+.revcard__tag--weak { color: #A9625A; background: #FBF0EE; }
+.revcard__fr { margin-top: 40rpx; font-size: 48rpx; color: var(--c-blue); text-align: center; }
+.revcard__backfr { margin-top: 28rpx; font-size: 32rpx; color: var(--c-blue); text-align: center; opacity: .55; }
+.revcard__zh { margin-top: 20rpx; font-size: 26rpx; color: var(--c-ink); text-align: center; line-height: 1.65; }
+.revcard__hint { margin-top: auto; padding-top: 28rpx; font-size: 20rpx; color: var(--c-ink-3); text-align: center; letter-spacing: .5rpx; }
+
+/* ---------- 小结 ---------- */
+.summary { text-align: center; }
+.summary__t { margin-top: 28rpx; font-size: 40rpx; color: var(--c-ink); }
+.summary__zh { margin-top: 12rpx; font-size: 23rpx; color: var(--c-ink-2); line-height: 1.7; }
+
+/* ---------- 练习 ---------- */
+.exbadge { display: inline-block; font-size: 20rpx; letter-spacing: 1rpx; color: var(--lv-b1-fg); background: var(--lv-b1-bg); padding: 6rpx 18rpx; border-radius: 10rpx; margin-bottom: 18rpx; }
+.exinput { width: 100%; height: 88rpx; margin-top: 28rpx; border: 1.5rpx solid rgba(23,57,107,.18); border-radius: 14rpx; padding: 0 24rpx; font-size: 28rpx; background: #FCFBF8; }
+.explain { margin-top: 28rpx; padding: 22rpx 24rpx; border-radius: 14rpx; border-left: 5rpx solid; }
+.explain--ok { background: #EDF4F0; border-color: #6E9E86; }
+.explain--no { background: #FBF0EE; border-color: #C97F74; }
+.explain__t { font-size: 26rpx; font-weight: 600; }
+.explain--ok .explain__t { color: #4F7F68; }
+.explain--no .explain__t { color: #A9625A; }
+.explain__a { margin-top: 8rpx; font-size: 23rpx; color: var(--c-ink-2); }
+.explain__ex { margin-top: 10rpx; font-size: 22rpx; color: var(--c-ink-2); line-height: 1.6; }
+
+/* ---------- 轻提示 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 120rpx; transform: translateX(-50%);
+  max-width: 76%; padding: 16rpx 30rpx; border-radius: var(--r-pill);
+  background: rgba(23,24,28,.9); color: #fff; font-size: 23rpx; line-height: 1.5;
+  text-align: center; z-index: 999;
+}

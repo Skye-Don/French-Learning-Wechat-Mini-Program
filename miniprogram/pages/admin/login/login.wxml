@@ -1,0 +1,47 @@
+<view class="page login" style="padding-top:{{topPad}}px;">
+  <view class="login__back" bindtap="goBack">‹ Retour</view>
+
+  <view class="login__brand">
+    <view class="login__mark serif">fr</view>
+    <view class="login__title serif">Console</view>
+    <view class="login__sub">Console d'administration · Réservé aux enseignants</view>
+  </view>
+
+  <view class="login__form">
+    <view class="field">
+      <view class="field__label">Accès enseignant</view>
+      <view class="field__zh">Mot de passe enseignant</view>
+      <input
+        class="field__input"
+        password
+        placeholder="输入管理员口令"
+        placeholder-class="field__ph"
+        value="{{password}}"
+        confirm-type="done"
+        bindinput="onInput"
+        bindconfirm="onLogin"
+      />
+    </view>
+
+    <view class="btn btn--primary btn--block mt-4" bindtap="onLogin">
+      {{loading ? 'Vérification…' : 'Entrer'}}
+    </view>
+
+    <view class="login__hint">
+      <view class="login__hint-t">Mode démonstration uniquement</view>
+      <view class="login__hint-d">Les vrais mots de passe ne sont pas inclus dans le dépôt.</view>
+      <view class="login__hint-r">
+        <text class="login__code">DEMO_SUPER_PW</text>
+        <text class="login__hint-d">super admin · Tous les droits (démo)</text>
+      </view>
+      <view class="login__hint-r">
+        <text class="login__code">DEMO_ADMIN_PW</text>
+        <text class="login__hint-d">admin · Corpus et grammaire (démo)</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login__foot">
+    Console enseignant · 采编真实语料、上传语音视频、走审核流、查看学习数据
+  </view>
+</view>

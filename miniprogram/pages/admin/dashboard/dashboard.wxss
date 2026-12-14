@@ -1,0 +1,214 @@
+
+.title { font-size: 52rpx; color: var(--c-blue); line-height: 1.2; }
+.sub { margin-top: 8rpx; font-size: 22rpx; color: var(--c-ink-3); }
+
+/* KPI */
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.kpi {
+  width: calc(50% - 8rpx);
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 30rpx 32rpx;
+  box-shadow: var(--sh-sm);
+  border: 1rpx solid rgba(237, 232, 223, 0.8);
+}
+.kpi--main {
+  background: linear-gradient(150deg, #21477F, #17396B);
+  border-color: transparent;
+  box-shadow: 0 14rpx 34rpx rgba(23, 57, 107, 0.22);
+}
+.kpi--main .kpi__num { color: #fff; }
+.kpi--main .kpi__label { color: rgba(255, 255, 255, 0.6); }
+
+.kpi__num { font-size: 56rpx; color: var(--c-blue); line-height: 1.1; }
+.kpi__num.red { color: var(--c-red); }
+.kpi__label { font-size: 21rpx; color: var(--c-ink-3); margin-top: 6rpx; }
+.kpi__zh { font-size: 17rpx; color: var(--c-ink-3); opacity: 0.6; margin-top: 2rpx; }
+.kpi--main .kpi__zh { color: rgba(255, 255, 255, 0.45); }
+
+/* 快捷 */
+/* 快捷操作：4 个按钮排两行 */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.quick__btn {
+  flex: 1;
+  min-width: calc(50% - 8rpx);
+  height: 132rpx;
+  border-radius: var(--r-lg);
+  background: #fff;
+  border: 1rpx solid var(--c-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+.quick__btn--primary {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  box-shadow: 0 10rpx 26rpx rgba(23, 57, 107, 0.2);
+}
+.quick__btn--primary .quick__plus,
+.quick__btn--primary .quick__text { color: #fff; }
+.quick__plus { font-size: 34rpx; color: var(--c-blue); line-height: 1; }
+.quick__text { font-size: 23rpx; color: var(--c-ink-2); }
+.quick__zh { font-size: 17rpx; color: var(--c-ink-3); margin-top: 2rpx; }
+.quick__btn--primary .quick__zh { color: rgba(255, 255, 255, 0.55); }
+
+/* 通用卡 */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 30rpx 32rpx;
+  box-shadow: var(--sh-sm);
+  border: 1rpx solid rgba(237, 232, 223, 0.8);
+}
+.card__title { font-size: 28rpx; font-weight: 600; color: var(--c-ink); }
+.card__zh { font-size: 19rpx; color: var(--c-ink-3); margin-top: 4rpx; }
+.card__sub { font-size: 21rpx; color: var(--c-ink-3); }
+
+/* 柱状图 */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 180rpx;
+  margin-top: 28rpx;
+  gap: 12rpx;
+}
+.bars__col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.bars__barWrap { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bars__bar {
+  width: 58%;
+  min-height: 4rpx;
+  border-radius: 6rpx 6rpx 3rpx 3rpx;
+  background: linear-gradient(180deg, var(--c-blue-mid), var(--c-blue));
+}
+.bars__label { font-size: 18rpx; color: var(--c-ink-3); margin-top: 10rpx; }
+
+/* 分布 */
+.dist__row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.dist__label {
+  width: 132rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-2);
+  flex-shrink: 0;
+}
+.dist__track {
+  flex: 1;
+  height: 14rpx;
+  border-radius: 14rpx;
+  background: #F2EEE7;
+  overflow: hidden;
+  margin-right: 16rpx;
+}
+.dist__fill { height: 100%; border-radius: 14rpx; background: var(--c-blue); }
+.dist__fill--real_life { background: #2A5AA0; }
+.dist__fill--slang { background: #D8483A; }
+.dist__fill--news { background: #B8894A; }
+.dist__fill--media { background: #8A8F98; }
+.dist__fill--ai_assisted { background: #C9CED6; }
+.dist__num { font-size: 21rpx; color: var(--c-ink-3); width: 50rpx; text-align: right; }
+.dist__empty {
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  padding: 30rpx 0;
+}
+
+/* 审核流 */
+.flows { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.flow {
+  background: #FBFAF7;
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--r-md);
+  padding: 16rpx 22rpx;
+  min-width: 140rpx;
+}
+.flow__count { font-size: 30rpx; color: var(--c-blue); font-weight: 600; }
+.flow__label { font-size: 19rpx; color: var(--c-ink-2); margin-top: 2rpx; }
+.flow__zh { font-size: 16rpx; color: var(--c-ink-3); margin-top: 1rpx; }
+
+/* 最近 */
+.recent {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 24rpx 26rpx;
+  margin-bottom: 14rpx;
+  border: 1rpx solid var(--c-line);
+}
+.recent__body { flex: 1; min-width: 0; }
+.recent__title { font-size: 25rpx; color: var(--c-ink); }
+.recent__text {
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+  margin-top: 6rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.recent__tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+  margin-left: 18rpx;
+  flex-shrink: 0;
+}
+.recent__status { font-size: 19rpx; color: var(--c-blue-mid); }
+
+.pad { height: 60rpx; }
+
+/* 当前角色徽标 */
+.rolechip {
+  padding: 8rpx 22rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+  flex-shrink: 0;
+}
+
+/* 头部操作区：角色徽章 + 学生视图入口（V1.1.3）
+   从导航栏右侧移到内容区，避开微信胶囊，全称不被压缩。 */
+.headactions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+.studentbtn {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-blue);
+  box-shadow: 0 4rpx 12rpx rgba(23, 57, 107, .18);
+  transition: transform .12s ease;
+}
+.studentbtn--press { transform: scale(.96); }
+.studentbtn__t {
+  font-size: 22rpx;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.studentbtn__go {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, .85);
+}
