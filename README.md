@@ -15,12 +15,9 @@
 | 云函数（4 个物理函数，覆盖 PRD 11 章全部接口） | ✅ 已完成 |
 | 种子语料 | ✅ 38 条（要求 ≥30），覆盖 FR/QC/BE/CH + A1–B2 |
 | 闪卡 | ✅ 136 张，15 课，4 个 CEFR 等级（每级 28–36 张） |
-| 云环境 | ✅ 已接入真实云 `skyeapp-d4g7ivrabe7822734`（15 集合 / 105 条种子 / 10 索引 / 4 云函数全部部署） |
+| 云环境 | ✅ 已接入真实云（15 集合 / 105 条种子 / 10 索引 / 4 云函数全部部署） |
 | HTML 可视化原型 | ✅ `prototype/index.html` |
 | 不装开发者工具的命令行方案 | ✅ `scripts/ci.js`（`miniprogram-ci` 预览/上传） |
-
-**当前是真云模式**：`config/env.js` 的 `cloudEnvId` 已填真实 ID，页面代码零改动即走 CloudBase。
-需要临时回退 Mock（本机 `wx.setStorageSync`，仅单设备有效）时，把该值改回 `''` 即可。
 
 ---
 
@@ -67,7 +64,7 @@ french-miniprogram/
 ### 方式 A：微信开发者工具（看真机效果，推荐）
 
 1. 打开微信开发者工具 → 导入项目 → 选择 `french-miniprogram/` 目录
-2. AppID 已填好（`wx290524b33830af1f`），点确定
+2. AppID 已填好，点确定
 3. 直接编译即可看到首页 —— **不需要云环境**，默认走 Mock
 
 Mock 模式下：
@@ -100,20 +97,20 @@ CI_KEY_PATH=/path/to/private.key node scripts/ci.js upload    # 上传开发版
 
 ---
 
-## 四、接 CloudBase 真云（已配置到 skyeapp-d4g7ivrabe7822734）
+## 四、接 CloudBase 真云
 
-当前 `config/env.js` 的 `cloudEnvId` 已填为 `skyeapp-d4g7ivrabe7822734`，
+当前 `config/env.js` 的 `cloudEnvId` 已填，
 所以**只要云函数部署完、数据导进去，打开小程序就是真云模式**；在那之前页面会因为云函数不存在而报错，
 需要临时回退 Mock 时把该值改回 `''` 即可。
 
 ### 1. 环境 ID
 
-已填好：`skyeapp-d4g7ivrabe7822734`
+已填好
 
 ### 2. 建库导数据
 
 > ✅ **已完成（2026-11-24）**：15 个集合已建、105 条种子数据已导入、10 个索引已创建。
-> 环境 `skyeapp-d4g7ivrabe7822734`（地域 `ap-shanghai`），全部校验通过。
+> 环境（地域 `ap-shanghai`），全部校验通过。
 
 如需在新环境重跑：
 
@@ -146,7 +143,7 @@ node create-indexes.js               # 建 10 个索引（走 HTTP API，node-sd
 ```bash
 npm install -g @cloudbase/cli
 tcb login --apiKeyId <SecretId> --apiKey <SecretKey>
-tcb env use skyeapp-d4g7ivrabe7822734
+tcb env use app_id
 bash scripts/deploy-functions.sh        # 一条命令部署 4 个函数
 tcb fn list                             # 确认全部 Active
 ```
