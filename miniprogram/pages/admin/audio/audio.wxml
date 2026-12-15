@@ -1,0 +1,169 @@
+<nav-bar title="Audio" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <view class="px">
+    <view class="tip tip--edit">
+      <view class="tip__dot"></view>
+      <view class="tip__text">
+        Enregistrez les voix françaises.
+        <text class="tip__zh">Voix réelles pour les mots, les combinaisons et les phrases. Enregistrez, puis validez : les élèves l'entendent aussitôt.</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度 -->
+  <view class="px mt-4">
+    <view class="prog">
+      <view class="prog__bar">
+        <view class="prog__fill" style="width:{{total ? (recorded * 100 / total) : 0}}%;"></view>
+      </view>
+      <view class="prog__txt">
+        <text class="prog__n">{{recorded}}</text> / {{total}} enregistrés
+      </view>
+    </view>
+  </view>
+
+  <!-- 三组下拉多选筛选 -->
+  <view class="px mt-4">
+    <view class="flt">
+      <view class="flt__row">
+        <view class="flt__b {{openPanel === 'cat' ? 'flt__b--on' : ''}}" data-panel="cat" bindtap="togglePanel">
+          <text class="flt__k">Type</text>
+          <text class="flt__v">{{catSel.length ? catSel.length + ' sélectionné(s)' : 'Tous'}}</text>
+          <view class="flt__chev {{openPanel === 'cat' ? 'flt__chev--up' : ''}}"></view>
+        </view>
+        <view class="flt__b {{openPanel === 'level' ? 'flt__b--on' : ''}}" data-panel="level" bindtap="togglePanel">
+          <text class="flt__k">Niveau</text>
+          <text class="flt__v">{{levelSel.length ? levelSel.join(' · ') : 'Tous'}}</text>
+          <view class="flt__chev {{openPanel === 'level' ? 'flt__chev--up' : ''}}"></view>
+        </view>
+        <view class="flt__b {{openPanel === 'statut' ? 'flt__b--on' : ''}}" data-panel="statut" bindtap="togglePanel">
+          <text class="flt__k">Statut</text>
+          <text class="flt__v">{{statutSel.length ? statutSel.length + ' sélectionné(s)' : 'Tous'}}</text>
+          <view class="flt__chev {{openPanel === 'statut' ? 'flt__chev--up' : ''}}"></view>
+        </view>
+      </view>
+
+      <!-- Type 下拉 -->
+      <view wx:if="{{openPanel === 'cat'}}" class="flt__panel">
+        <view class="flt__opt {{catSelMap[item.code] ? 'flt__opt--on' : ''}}"
+              wx:for="{{cats}}" wx:key="code" data-code="{{item.code}}" bindtap="toggleCat">
+          <view class="flt__box {{catSelMap[item.code] ? 'flt__box--on' : ''}}">
+            <text wx:if="{{catSelMap[item.code]}}">✓</text>
+          </view>
+          <text class="flt__ot">{{item.label}}</text>
+          <text class="flt__oz">{{catCount[item.code] || 0}}</text>
+        </view>
+        <view class="flt__foot">
+          <text bindtap="clearCat">Tout effacer</text>
+        </view>
+      </view>
+
+      <!-- Niveau 下拉 -->
+      <view wx:if="{{openPanel === 'level'}}" class="flt__panel">
+        <view class="flt__opt {{levelSelMap[item] ? 'flt__opt--on' : ''}}"
+              wx:for="{{levels}}" wx:key="*this" data-code="{{item}}" bindtap="toggleLevel">
+          <view class="flt__box {{levelSelMap[item] ? 'flt__box--on' : ''}}">
+            <text wx:if="{{levelSelMap[item]}}">✓</text>
+          </view>
+          <text class="flt__ot lvchip lvchip--{{item}}">{{item}}</text>
+          <text class="flt__oz">{{levelCount[item] || 0}}</text>
+        </view>
+        <view class="flt__foot">
+          <text bindtap="selectAllLevels">Tout sélectionner</text>
+          <text bindtap="clearLevel">Effacer</text>
+        </view>
+      </view>
+
+      <!-- Statut 下拉 -->
+      <view wx:if="{{openPanel === 'statut'}}" class="flt__panel">
+        <view class="flt__opt {{statutSelMap[item.code] ? 'flt__opt--on' : ''}}"
+              wx:for="{{statuts}}" wx:key="code" data-code="{{item.code}}" bindtap="toggleStatut">
+          <view class="flt__box {{statutSelMap[item.code] ? 'flt__box--on' : ''}}">
+            <text wx:if="{{statutSelMap[item.code]}}">✓</text>
+          </view>
+          <text class="flt__ot">{{item.label}}</text>
+          <text class="flt__oz">{{statutCount[item.code] || 0}}</text>
+        </view>
+        <view class="flt__foot">
+          <text bindtap="clearStatut">Tout effacer</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="px mt-4">
+    <view wx:if="{{loading}}">
+      <view class="skeleton" style="height:130rpx;margin-bottom:16rpx;"></view>
+      <view class="skeleton" style="height:130rpx;"></view>
+    </view>
+
+    <view wx:elif="{{!shown.length}}" class="empty">
+      <view class="empty__text">Aucun élément pour ce filtre</view>
+    </view>
+
+    <view wx:else>
+      <view wx:for="{{shown}}" wx:key="fileId" class="arow">
+        <view class="arow__main">
+          <view class="arow__text serif">{{item.text}}</view>
+          <view class="arow__meta">
+            <text class="tag tag--mini">{{item.cat === 'rule' ? 'Règle' : (item.cat === 'sentence' ? 'Phrase' : (item.cat === 'letter' ? 'Lettre' : 'Mot'))}}</text>
+            <text class="tag tag--mini tag--line lvchip lvchip--{{item.level}}">{{item.level}}</text>
+            <text wx:if="{{item.ipa}}" class="arow__ipa">{{item.ipa}}</text>
+            <text wx:if="{{item.audio}}" class="tag tag--mini tag--green">Enregistré</text>
+            <text wx:if="{{item.audioAtText}}" class="arow__time">{{item.audioAtText}}</text>
+          </view>
+          <view wx:if="{{item.cat === 'rule' && item.g}}" class="arow__rule">
+            <text class="arow__rule-g serif">{{item.g}}</text>
+            <text wx:if="{{item.ex}}" class="arow__rule-ex">{{item.ex}}</text>
+          </view>
+          <view wx:if="{{item.cat === 'sentence' && item.title}}" class="arow__rule">
+            <text class="arow__rule-ex">{{item.title}}</text>
+          </view>
+          <view wx:if="{{item.cat === 'letter' && item.sub}}" class="arow__rule">
+            <text class="arow__rule-ex">{{item.sub}}</text>
+          </view>
+        </view>
+
+        <view class="arow__ops">
+          <view wx:if="{{item.audio}}" class="aop" data-url="{{item.audio}}" catchtap="playRemote">
+            <view class="aop__ico aop__ico--play"></view>
+            <text class="aop__t">Écouter</text>
+          </view>
+          <view
+            class="aop {{recording && recordId === item.id ? 'aop--rec' : ''}}"
+            data-kind="{{item.kind}}"
+            data-id="{{item.id}}"
+            data-text="{{item.text}}"
+            catchtap="toggleRecord"
+          >
+            <view class="aop__ico {{recording && recordId === item.id ? 'aop__ico--stop' : 'aop__ico--mic'}}"></view>
+            <text class="aop__t">{{recording && recordId === item.id ? 'Arrêter' : 'Enregistrer'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 录音浮层 -->
+  <view wx:if="{{draft}}" class="sheet">
+    <view class="sheet__mask" catchtap="discardDraft"></view>
+    <view class="sheet__body">
+      <view class="sheet__title">Enregistrement prêt</view>
+      <view class="sheet__zh">Écoutez, puis validez ou recommencez.</view>
+      <view class="sheet__text serif">{{draftText}}</view>
+      <view class="sheet__acts">
+        <view class="btn btn--ghost grow" bindtap="playDraft">Écouter</view>
+        <view class="btn btn--primary grow" bindtap="saveDraft">{{uploading ? 'Envoi…' : 'Enregistrer'}}</view>
+      </view>
+      <view class="sheet__discard" bindtap="discardDraft">Recommencer</view>
+    </view>
+  </view>
+
+  <!-- 录音中提示 -->
+  <view wx:if="{{recording}}" class="recbar">
+    <view class="recbar__dot"></view>
+    <text class="recbar__t">Enregistrement en cours… Appuyez sur « Arrêter » pour terminer.</text>
+  </view>
+</view>

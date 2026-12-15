@@ -1,0 +1,63 @@
+<view class="page">
+  <nav-bar title="隐私政策" back="{{true}}" />
+
+  <view class="doc px">
+    <view class="draft-note">
+      <view class="draft-note__t">测试版本 · 发布前请替换</view>
+      <view class="draft-note__d">本文档为模板，运营主体、联系方式、备案号等信息均以【】占位，正式上线前请替换为真实信息并经法务确认，同时需在微信公众平台配置《小程序用户隐私保护指引》。</view>
+    </view>
+
+    <view class="doc__title serif">隐私政策</view>
+    <view class="doc__meta">版本号：V1.0　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
+
+    <view class="lead">【运营主体名称】（以下简称"我们"）重视你的个人信息保护。本政策说明我们如何收集、使用、存储和保护你的信息。请在使用本小程序前仔细阅读。</view>
+
+    <view class="clause">
+      <view class="clause__h">一、我们收集的信息</view>
+      <view class="clause__p">1.1 账号标识：当你使用微信授权登录时，我们获取你的 openid（微信平台分配的匿名标识）作为身份识别，不获取你的微信号、真实姓名等敏感信息。</view>
+      <view class="clause__p">1.2 头像与昵称：如你主动选择填写头像和昵称，我们会保存你提交的内容用于个人中心展示；你不填写不影响基本功能。</view>
+      <view class="clause__p">1.3 学习数据：包括你的闪卡学习进度、打卡记录、每日目标设置等，用于生成学习统计与连续学习记录。</view>
+      <view class="clause__p">1.4 设备信息：为适配界面与保障安全，我们会读取设备窗口尺寸等基础信息，不用于识别特定个人。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">二、我们如何使用信息</view>
+      <view class="clause__p">2.1 用于提供、维护和改进本小程序的学习功能，包括记录进度、生成统计、同步数据。</view>
+      <view class="clause__p">2.2 用于身份校验与账号安全，判断登录状态与权限（如教师端访问控制）。</view>
+      <view class="clause__p">2.3 我们不会将你的个人信息用于本政策未载明的其他目的，也不会未经你的同意提供给第三方。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">三、信息的存储与安全</view>
+      <view class="clause__p">3.1 你的学习数据存储在腾讯云开发环境中，存储地域为【ap-shanghai】。我们采用权限校验、加密传输等措施保护数据安全。</view>
+      <view class="clause__p">3.2 未登录用户的临时数据仅保存在你的设备本地，清除小程序缓存后将无法恢复。</view>
+      <view class="clause__p">3.3 我们仅在实现本政策目的所必需的期限内保留你的信息，法律另有规定的除外。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">四、信息的共享与披露</view>
+      <view class="clause__p">4.1 除法律法规要求或政府主管部门依法要求外，我们不会向任何第三方披露你的个人信息。</view>
+      <view class="clause__p">4.2 本小程序使用微信及腾讯云提供的基础服务，相关服务商按其隐私规范处理底层数据，我们不对第三方服务的行为承担责任。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">五、你的权利</view>
+      <view class="clause__p">5.1 你有权访问、更正或删除你的个人信息。如需删除账号及相关数据，可通过下方联系方式向我们提出。</view>
+      <view class="clause__p">5.2 你有权撤回对信息收集的授权，但撤回后部分功能可能无法继续使用。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">六、未成年人保护</view>
+      <view class="clause__p">6.1 本小程序面向【适龄范围，如 12 周岁以上】用户。若你是未成年人，请在监护人陪同下阅读本政策并使用服务。</view>
+      <view class="clause__p">6.2 我们不会明知收集未成年人的敏感个人信息，如发现此类情况将及时删除。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">七、政策更新与联系</view>
+      <view class="clause__p">7.1 本政策可能随功能调整而更新，更新后将在小程序内公示，公示后继续使用即视为接受。</view>
+      <view class="clause__p">7.2 如你对本政策有任何疑问或投诉，请联系：运营主体【运营主体名称】，联系邮箱【联系邮箱】，联系电话【联系电话】。</view>
+    </view>
+
+    <view class="doc__end">—— 本政策完 ——</view>
+  </view>
+</view>

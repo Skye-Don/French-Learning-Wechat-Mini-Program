@@ -1,0 +1,60 @@
+<view class="page">
+  <nav-bar title="用户协议" back="{{true}}" />
+
+  <view class="doc px">
+    <view class="draft-note">
+      <view class="draft-note__t">测试版本 · 发布前请替换</view>
+      <view class="draft-note__d">本文档为模板，运营主体、联系方式、备案号等信息均以【】占位，正式上线前请替换为真实信息并经法务确认。</view>
+    </view>
+
+    <view class="doc__title serif">用户服务协议</view>
+    <view class="doc__meta">版本号：V1.0　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
+
+    <view class="clause">
+      <view class="clause__h">一、协议的适用范围</view>
+      <view class="clause__p">1.1 本《用户服务协议》（以下简称"本协议"）由【运营主体名称】（以下简称"我们"）与使用该小程序（以下简称"本小程序"）的用户（以下简称"你"）共同订立，具有法律约束力。</view>
+      <view class="clause__p">1.2 本小程序为法语学习工具，提供真实语境语料浏览、闪卡学习、打卡记录等功能。你在注册或使用前，应仔细阅读并同意本协议及《隐私政策》；如不同意，请停止使用。</view>
+      <view class="clause__p">1.3 本小程序目前为测试版本，功能与数据可能调整，我们保留在不违反法律的前提下修改本协议的权利，修改后将在小程序内公示。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">二、用户账号与登录</view>
+      <view class="clause__p">2.1 本小程序基于微信账号体系提供登录服务。你通过微信授权登录后，我们会获取你的公开标识（openid）用于识别身份与保存学习记录。</view>
+      <view class="clause__p">2.2 你可以选择不登录直接浏览部分内容，但此种方式下学习记录仅在本机临时保存，不跨设备同步，清除缓存后可能丢失。</view>
+      <view class="clause__p">2.3 你应妥善保管账号信息，因个人原因导致的信息泄露由你自行承担。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">三、用户行为规范</view>
+      <view class="clause__p">3.1 你承诺在使用本小程序时遵守中华人民共和国法律法规，不得利用本小程序从事违法违规、侵害他人合法权益或破坏网络秩序的行为。</view>
+      <view class="clause__p">3.2 你不得对本小程序进行反向工程、破解、篡改、批量抓取数据等影响其正常运行的操作。</view>
+      <view class="clause__p">3.3 若你违反上述约定，我们有权限制或终止向你提供服务，并保留依法追究责任的权利。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">四、知识产权</view>
+      <view class="clause__p">4.1 本小程序的程序代码、界面设计、文字内容、图形标识等知识产权归【运营主体名称】或相关权利人所有，受法律保护。</view>
+      <view class="clause__p">4.2 小程序内展示的语料，其来源与授权情况在每条内容中标注。未经权利人许可，你不得复制、传播或用于商业用途。</view>
+      <view class="clause__p">4.3 你在学习过程中产生的个人学习记录归你所有，你可随时通过清除本机数据或注销账号的方式处理。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">五、免责声明</view>
+      <view class="clause__p">5.1 本小程序提供的语料与释义力求准确，但不保证完全无遗漏或错误，仅供参考学习，不构成任何专业意见。</view>
+      <view class="clause__p">5.2 因不可抗力、网络故障、系统维护等非我方原因导致的服务中断或数据丢失，我们将尽力协助恢复，但不承担由此产生的间接损失。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">六、协议的变更与终止</view>
+      <view class="clause__p">6.1 我们可根据业务发展需要调整本协议，更新后的协议将在小程序内公示，公示后继续使用即视为接受。</view>
+      <view class="clause__p">6.2 你可随时停止使用本小程序；停止使用后，本协议中关于知识产权、免责声明等条款仍然有效。</view>
+    </view>
+
+    <view class="clause">
+      <view class="clause__h">七、联系方式</view>
+      <view class="clause__p">如你对本协议有任何疑问、意见或投诉，请联系：运营主体【运营主体名称】，联系邮箱【联系邮箱】，联系电话【联系电话】，通信地址【通信地址】。</view>
+    </view>
+
+    <view class="doc__end">—— 本协议完 ——</view>
+  </view>
+</view>

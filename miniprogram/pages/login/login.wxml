@@ -1,0 +1,61 @@
+<view class="lg" style="padding-top:{{topPad}}px;">
+  <!-- 品牌区 -->
+  <view class="brand">
+    <image class="brand__mark" src="/assets/logo-mark.png" mode="widthFix" />
+    <view class="brand__name serif">FrancEtude</view>
+  </view>
+
+  <view class="slogan">
+    <view class="slogan__t serif">学真实法语，<br/>不只是课本里的法语</view>
+  </view>
+
+  <!-- 头像昵称（可选，填了更好认） -->
+  <view class="prof">
+    <view class="prof__avatarWrap">
+      <button class="prof__avatar" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="prof__img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="prof__ph">+</text>
+      </button>
+    </view>
+    <view class="prof__main">
+      <view class="prof__label">昵称（可稍后设置）</view>
+      <view class="prof__nameRow">
+        <input
+          class="prof__input"
+          type="nickname"
+          placeholder="给自己起个法语名"
+          value="{{nickName}}"
+          bindinput="onNickInput"
+          maxlength="20"
+        />
+        <!-- 吉祥物：坐在名字右侧，给页面加一点生气 -->
+        <image class="prof__mascot" src="/assets/mascot.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{errMsg}}" class="err">{{errMsg}}</view>
+
+  <!-- 主按钮 -->
+  <view class="acts">
+    <button class="btn btn--primary loginBtn {{loading ? 'loginBtn--busy' : ''}}" bindtap="onLogin" disabled="{{loading}}">
+      {{loading ? '登录中…' : '微信一键登录'}}
+    </button>
+
+    <view class="agree" bindtap="toggleAgree">
+      <view class="agree__box {{agree ? 'agree__box--on' : ''}}">{{agree ? '✓' : ''}}</view>
+      <view class="agree__t">
+        我已阅读并同意<text class="agree__link" data-doc="agreement" catchtap="goDoc">《用户协议》</text>与<text class="agree__link" data-doc="privacy" catchtap="goDoc">《隐私政策》</text>，理解学习记录将同步至云端
+      </view>
+    </view>
+
+    <!-- 跳过登录：协议行正下方，放大 -->
+    <view class="skip" bindtap="skip" hover-class="skip--press" hover-stay-time="80">
+      先不登录学习一下（学习记录无法保存）
+    </view>
+  </view>
+
+  <view class="foot">
+    <view wx:if="{{mock}}" class="foot__hint">当前为本地演示模式，登录不会上传任何数据</view>
+  </view>
+</view>

@@ -1,0 +1,192 @@
+<view class="page page--tabbar" style="padding-top:{{topPad}}px;">
+  <!-- 头部（V1：居中放大，头像取微信登录头像） -->
+  <view class="head px">
+    <view class="head__avatarWrap" bindtap="onTapAvatar" hover-class="head__avatarWrap--press" hover-stay-time="60">
+      <image wx:if="{{user.avatarUrl}}" class="avatar avatar--photo" src="{{user.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar"><text class="avatar__letter">{{user.nickName[0]}}</text></view>
+      <view class="head__avatarBadge">
+        <view class="head__avatarBadgeIco"></view>
+      </view>
+    </view>
+    <view class="head__name serif">{{user.nickName}}</view>
+    <view class="head__meta">
+      <text class="lvcode lvcode--{{user.level}} lvcode--sm">{{user.level}}</text>
+      <text class="head__lvtitle">{{levelTitle}}</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="px mt-4">
+    <view class="stats">
+      <view class="stats__item">
+        <view class="stats__num serif">{{summary.streak}}</view>
+        <view class="stats__label">连续天数</view>
+      </view>
+      <view class="stats__item">
+        <view class="stats__num serif">{{summary.totalLearned}}</view>
+        <view class="stats__label">已学卡片</view>
+      </view>
+      <view class="stats__item">
+        <!-- 今日打卡：胶囊状态标签，不用勾叉 -->
+        <view class="stats__pill {{summary.checkedIn ? 'stats__pill--on' : 'stats__pill--off'}}">
+          <view class="stats__dot"></view>
+          <text class="stats__pillTxt">{{summary.checkedIn ? 'OUI' : 'NON'}}</text>
+        </view>
+        <view class="stats__label">今日打卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近 7 天（折线） -->
+  <view class="px mt-4">
+    <view class="card">
+      <view class="row-between">
+        <view class="card__title serif">7 derniers jours</view>
+        <view class="card__zh">近 7 天学习</view>
+        <view class="card__sub">单位：张</view>
+      </view>
+      <view class="chart">
+        <view class="chart__axis"></view>
+        <view wx:for="{{weekSegments}}" wx:key="key" class="chart__seg" style="left:{{item.left}}px;top:{{item.top}}px;width:{{item.w}}px;transform:rotate({{item.a}}deg);"></view>
+        <view wx:for="{{geoPoints}}" wx:key="key" class="chart__pt" style="left:{{item.x}}px;top:{{item.y}}px;">
+          <view class="chart__dot"></view>
+          <view class="chart__val">{{item.count}}</view>
+        </view>
+      </view>
+      <view class="chart__labels">
+        <view wx:for="{{week}}" wx:key="key" class="chart__label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="px mt-4">
+    <view class="card card--nopad">
+      <!-- 每日目标 -->
+      <view class="row">
+        <view class="row__label goal__label">每日目标</view>
+        <view class="stepper">
+          <view class="stepper__btn" data-delta="-5" bindtap="onChangeGoal">−</view>
+          <input
+            class="stepper__input"
+            type="number"
+            value="{{goalInput}}"
+            bindinput="onGoalInput"
+            bindblur="onGoalBlur"
+            bindconfirm="onGoalBlur"
+          />
+          <text class="stepper__unit">张</text>
+          <view class="stepper__btn" data-delta="5" bindtap="onChangeGoal">+</view>
+        </view>
+      </view>
+      <view wx:if="{{goalSaved}}" class="goal__saved">已保存 ✓</view>
+
+      <!-- 敏感词 opt-in -->
+      <view class="row">
+        <view class="grow">
+          <view class="row__label serif">Expressions sensibles</view>
+          <view class="row__hint">学习俚语与敏感表达 · 含脏话、歧视用语的语料默认隐藏</view>
+        </view>
+        <switch checked="{{prefs.sensitive_opt_in}}" color="#17396B" bindchange="onToggleSensitive" />
+      </view>
+
+      <!-- 提醒 -->
+      <view class="row">
+        <view class="grow">
+          <view class="row__label serif">Rappel quotidien</view>
+          <view class="row__hint">每日提醒 · V1.0 仅保存开关，后续接入订阅消息</view>
+        </view>
+        <switch checked="{{prefs.reminder_enabled}}" color="#17396B" bindchange="onToggleReminder" />
+      </view>
+
+      <view wx:if="{{prefs.reminder_enabled}}" class="row">
+        <view class="grow">
+          <view class="row__label">提醒时间</view>
+        </view>
+        <picker mode="time" value="{{prefs.reminder_time}}" bindchange="onChangeReminderTime">
+          <view class="picker">{{prefs.reminder_time}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="px mt-4">
+    <view class="card card--nopad">
+      <view class="row" bindtap="goLevelSelect" hover-class="row--press" hover-stay-time="80">
+        <view class="grow">
+          <view class="row__label">Test de niveau</view>
+          <view class="row__hint">等级测试 · 通过后解锁更高一级</view>
+        </view>
+        <view class="row__chev">›</view>
+      </view>
+      <view class="row" bindtap="toggleAbout">
+        <view class="row__label grow">关于 FrancEtude</view>
+        <view class="row__chev">›</view>
+      </view>
+      <view wx:if="{{isMock}}" class="row" bindtap="onResetMock">
+        <view class="row__label grow red">重置演示数据</view>
+        <view class="row__chev">›</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showAbout}}" class="px mt-3">
+    <view class="about">
+      <view class="about__title serif">FrancEtude 法语小站 V1.0</view>
+      <view class="about__text">
+        给法语学习者的一小块真实语境。所有语料来自真实生活采编，逐条标注来源、场景、语域与文化背景，不编造例句。
+      </view>
+      <view class="about__text">
+        当前版本为框架版：登录、闪卡、打卡、个人中心、真实语料模块与内容管理后台。AI 对话、听力精听、发音评分在 V1/V2。
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录状态 -->
+  <view class="px mt-4">
+    <view class="card card--nopad">
+      <view wx:if="{{loggedIn}}" class="row">
+        <view class="grow">
+          <view class="row__label">已登录</view>
+          <view class="row__hint">{{user.nickName}} · 学习记录已同步到云端</view>
+        </view>
+        <view class="linkBtn" bindtap="onLogout">退出登录</view>
+      </view>
+      <view wx:else class="row" bindtap="goLogin">
+        <view class="grow">
+          <view class="row__label">未登录</view>
+          <view class="row__hint">登录后可同步学习记录、跨设备继续</view>
+        </view>
+        <view class="row__chev">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 教师入口 -->
+  <view class="px mt-5">
+    <view class="teacher" bindtap="goAdmin">
+      <view class="teacher__title">教师入口</view>
+      <view class="teacher__sub">内容采编 · 审核 · 数据看板</view>
+    </view>
+  </view>
+
+  <view class="foot">FrancEtude · le français vrai</view>
+
+  <!-- 头像授权引导：无有效头像时进页面弹一次，用微信官方 chooseAvatar 能力授权，
+       弹过一次后写本地标记不再打扰。默认先显示字母头像兜底。 -->
+  <view wx:if="{{showAvatarGuide}}" class="ag-mask" catchtap="onSkipAvatarGuide">
+    <view class="ag-card" catchtap="noop">
+      <view class="ag-emoji serif">Aa</view>
+      <view class="ag-title serif">Afficher votre avatar ?</view>
+      <view class="ag-desc">授权微信头像，让学习主页更有你的个人感。仅在本机显示，可随时更换。</view>
+      <button
+        class="ag-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatar"
+        hover-class="ag-btn--press"
+      >Utiliser mon avatar WeChat</button>
+      <view class="ag-skip" bindtap="onSkipAvatarGuide">Plus tard</view>
+    </view>
+  </view>
+</view>

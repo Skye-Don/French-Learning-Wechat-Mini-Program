@@ -1,0 +1,23 @@
+<!-- 旗帜 + 地区名。code 决定画哪面旗，label 是中文地区名 -->
+<view class="flagdot flagdot--{{size}}">
+  <view class="flagdot__f flagdot__f--{{code}}" wx:if="{{valid}}">
+    <!-- 法国：蓝白红三竖条 -->
+    <block wx:if="{{code==='FR'}}">
+      <view class="fr-a"></view><view class="fr-b"></view><view class="fr-c"></view>
+    </block>
+    <!-- 比利时：黑黄红三竖条 -->
+    <block wx:elif="{{code==='BE'}}">
+      <view class="be-a"></view><view class="be-b"></view><view class="be-c"></view>
+    </block>
+    <!-- 瑞士：红底白十字 -->
+    <block wx:elif="{{code==='CH'}}">
+      <view class="ch-v"></view><view class="ch-h"></view>
+    </block>
+    <!-- 魁北克：蓝底白带 + 百合花，简化为蓝白蓝三横条加白点 -->
+    <block wx:elif="{{code==='QC'}}">
+      <view class="qc-top"></view><view class="qc-mid"></view>
+      <view class="qc-fleur"></view>
+    </block>
+  </view>
+  <text class="flagdot__l" wx:if="{{label}}">{{label}}</text>
+</view>

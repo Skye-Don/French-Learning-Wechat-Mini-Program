@@ -1,0 +1,18 @@
+.empty__hint {
+  font-size: 23rpx;
+  color: var(--c-ink-3, #9AA0AB);
+  margin-top: 12rpx;
+  max-width: 460rpx;
+  line-height: 1.6;
+}
+.empty__action {
+  margin-top: 32rpx;
+  padding: 0 36rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  border-radius: 999rpx;
+  background: var(--c-blue, #17396B);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+}

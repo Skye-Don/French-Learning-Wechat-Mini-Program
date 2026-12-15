@@ -1,0 +1,163 @@
+[
+  {
+    "_id": "l-a1-1",
+    "level": "A1",
+    "order": 1,
+    "title": "Bonjour 之后说什么",
+    "subtitle": "打招呼与自我介绍",
+    "card_count": 8,
+    "corpus_ids": [
+      "c001",
+      "c004",
+      "c006"
+    ]
+  },
+  {
+    "_id": "l-a1-2",
+    "level": "A1",
+    "order": 2,
+    "title": "点单与结账",
+    "subtitle": "咖啡馆、餐厅、面包店",
+    "card_count": 8,
+    "corpus_ids": [
+      "c001",
+      "c002",
+      "c003"
+    ]
+  },
+  {
+    "_id": "l-a2-1",
+    "level": "A2",
+    "order": 1,
+    "title": "出门办事不慌",
+    "subtitle": "问路、买票、刷卡",
+    "card_count": 8,
+    "corpus_ids": [
+      "c005",
+      "c009",
+      "c012"
+    ]
+  },
+  {
+    "_id": "l-a2-2",
+    "level": "A2",
+    "order": 2,
+    "title": "听懂年轻人在说什么",
+    "subtitle": "verlan 与口语缩略",
+    "card_count": 8,
+    "corpus_ids": [
+      "c018",
+      "c019",
+      "c027"
+    ]
+  },
+  {
+    "_id": "l-b1-1",
+    "level": "B1",
+    "order": 1,
+    "title": "职场里的委婉",
+    "subtitle": "道歉、拖延、争取",
+    "card_count": 8,
+    "corpus_ids": [
+      "c015",
+      "c017",
+      "c038"
+    ]
+  },
+  {
+    "_id": "l-b1-2",
+    "level": "B1",
+    "order": 2,
+    "title": "数字的另一套说法",
+    "subtitle": "septante / nonante —— 比利时与瑞士",
+    "card_count": 2,
+    "corpus_ids": [
+      "c032"
+    ]
+  },
+  {
+    "_id": "l-b2-1",
+    "level": "B2",
+    "order": 1,
+    "title": "读懂新闻里的法语",
+    "subtitle": "标题句式与文化背景",
+    "card_count": 8,
+    "corpus_ids": [
+      "c035",
+      "c036",
+      "c037"
+    ]
+  },
+  {
+    "_id": "l-a1-v",
+    "level": "A1",
+    "order": 3,
+    "title": "Les mots du quotidien",
+    "subtitle": "A1 高频词 20 选（上）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p",
+    "level": "A1",
+    "order": 4,
+    "title": "Les phrases de survie",
+    "subtitle": "A1 生存句式 20 选（下）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v",
+    "level": "A2",
+    "order": 3,
+    "title": "Les mots qui servent",
+    "subtitle": "A2 日常高频词（上）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-p",
+    "level": "A2",
+    "order": 4,
+    "title": "Les phrases du quotidien",
+    "subtitle": "A2 日常句式（下）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-b1-v",
+    "level": "B1",
+    "order": 3,
+    "title": "Nuancer son propos",
+    "subtitle": "B1 让表达更准确的词（上）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-b1-p",
+    "level": "B1",
+    "order": 4,
+    "title": "Argumenter sans avoir l'air fâché",
+    "subtitle": "B1 委婉论证句式（下）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-b2-v",
+    "level": "B2",
+    "order": 3,
+    "title": "Le vocabulaire de l'analyse",
+    "subtitle": "B2 分析与评论词汇（上）",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-b2-p",
+    "level": "B2",
+    "order": 4,
+    "title": "Prendre position avec finesse",
+    "subtitle": "B2 高级立场表达（下）",
+    "card_count": 10,
+    "corpus_ids": []
+  }
+]

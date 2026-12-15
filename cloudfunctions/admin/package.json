@@ -1,0 +1,9 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "description": "FrancEtude 法语小站 - 内容管理后台",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.7.2"
+  }
+}

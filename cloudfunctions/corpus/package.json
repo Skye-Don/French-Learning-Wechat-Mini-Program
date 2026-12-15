@@ -1,0 +1,9 @@
+{
+  "name": "corpus",
+  "version": "1.0.0",
+  "description": "FrancEtude 法语小站 - 真实语料只读接口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.7.2"
+  }
+}

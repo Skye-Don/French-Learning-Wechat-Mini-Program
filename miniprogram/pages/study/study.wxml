@@ -1,0 +1,76 @@
+<view class="page page--tabbar" style="padding-top:{{topPad}}px;">
+  <!-- Étude 标题区：Playfair Display 大字（u 红色斜体）+ 深蓝短横线 + 浅灰 § -->
+  <view class="head head--etude px">
+    <view class="head__stripe">
+      <view></view><view></view><view></view>
+    </view>
+    <view class="head__row">
+      <view class="head__title head__title--display"><text>Ét</text><text class="head__u">u</text><text>de</text></view>
+      <view class="head__sect">§</view>
+    </view>
+    <view class="head__rule"></view>
+  </view>
+
+  <view class="px">
+    <view class="hubintro">
+      <view class="hubintro__fr serif">Choisissez votre niveau</view>
+      <view class="hubintro__zh">先选等级，再选学什么 · 4 个入口</view>
+    </view>
+  </view>
+
+  <!-- 等级入口：兼作水平进度区 -->
+  <view class="px mt-4">
+    <view wx:if="{{loading}}" class="skeleton" style="height:460rpx;"></view>
+
+    <view wx:else class="lvgrid">
+      <view
+        wx:for="{{levelCards}}"
+        wx:key="code"
+        class="lvcard lvcard--{{item.state}} {{item.actionable ? '' : 'lvcard--lock'}}"
+        data-lv="{{item.code}}"
+        bindtap="pickLevel"
+        hover-class="lvcard--press"
+        hover-stay-time="80"
+      >
+        <view class="lvcard__top">
+          <text class="lvcode lvcode--{{item.code}}">{{item.code}}</text>
+          <text wx:if="{{item.state === 'done'}}" class="lvcard__tick">✓</text>
+          <text wx:elif="{{item.state === 'current'}}" class="lvcard__now">当前</text>
+        </view>
+
+        <view class="lvcard__fr serif">{{item.line}}</view>
+        <view class="lvcard__zh">{{item.desc}}</view>
+
+        <view class="lvcard__foot">
+          <text class="lvcard__state">{{item.stateText}}</text>
+          <text class="lvcard__arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 升级测试 -->
+  <view class="px mt-5">
+    <view wx:if="{{nextLevel}}" class="lvtest" bindtap="goLevelTest" hover-class="lvtest--press" hover-stay-time="80">
+      <view class="lvtest__i">§</view>
+      <view class="lvtest__m">
+        <view class="lvtest__t">Passer le test {{nextLevel}}</view>
+        <view class="lvtest__z">答对 8 / 10 题即可解锁下一级</view>
+      </view>
+      <view class="lvtest__go">→</view>
+    </view>
+    <view wx:else class="lvtest lvtest--max">
+      <view class="lvtest__i">★</view>
+      <view class="lvtest__m">
+        <view class="lvtest__t">Niveau B2 atteint</view>
+        <view class="lvtest__z">已是最高等级 · 继续精进你的表达</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="px mt-4">
+    <view class="btn btn--ghost btn--block" bindtap="goReviewAll">Réviser · 复习待学卡片</view>
+  </view>
+
+  <view class="foot">FrancEtude 法语小站 · V1.1.3</view>
+</view>

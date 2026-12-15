@@ -1,0 +1,42 @@
+<!--
+  FrançÉtude · 启动加载页组件
+  动效时序：F 轻抖 + 挂件摆动(0.95s起) → 连眨 2 次(2.1s) → 单眼 wink(2.9s) → 进度满 → finish
+  眼皮 lid 与 logo 眼睛像素对齐（眼睛中心 69.24% / 77.14% , 37.79%）
+-->
+<view class="ll {{_play ? 'is-playing' : ''}} {{_done ? 'is-done' : ''}} {{reduced ? 'll--static' : ''}}">
+
+  <!-- 极淡暖/冷柔光，用 radial-gradient 实现（避开 filter 兼容性） -->
+  <view class="ll__glow ll__glow--warm"></view>
+  <view class="ll__glow ll__glow--cool"></view>
+
+  <view class="ll__content">
+    <!-- 三层嵌套：外层入场 / 中层呼吸 / 内层摆动，互不干扰 -->
+    <view class="ll__mark">
+      <view class="ll__float">
+        <view class="ll__sway">
+          <image class="ll__img" src="./logo-mark.png" mode="scaleToFill" />
+          <view class="ll__lid ll__lid--l"></view>
+          <view class="ll__lid ll__lid--r"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ll__title">{{title}}</view>
+    <view class="ll__slogan">{{slogan}}</view>
+
+    <!-- 进度条并入内容组：与 slogan 保持 144rpx(=72px) 间距，整组垂直居中 -->
+    <view class="ll__bottom">
+      <view class="ll__barwrap">
+        <view class="ll__bar" aria-role="progressbar" aria-label="加载进度">
+          <!-- 宽度由 JS 逐帧驱动；此处切勿再加 transition，否则进度会严重滞后 -->
+          <view class="ll__fill" style="width:{{progress}}%"></view>
+        </view>
+        <view class="ll__meta">
+          <text class="ll__label">Chargement…</text>
+          <text class="ll__pct">{{displayPct}} %</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

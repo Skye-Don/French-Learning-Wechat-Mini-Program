@@ -1,0 +1,213 @@
+.lg {
+  min-height: 100vh;
+  background: var(--c-cream);
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 品牌 ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80rpx;
+}
+.brand__mark {
+  width: 156rpx;
+  height: 200rpx;
+  border-radius: 28rpx;
+  background: #FAF7F0;
+  box-shadow: 0 20rpx 48rpx rgba(23, 57, 107, 0.2);
+}
+.brand__name {
+  margin-top: 24rpx;
+  font-size: 44rpx;
+  color: var(--c-blue);
+  letter-spacing: 4rpx;
+}
+/* ---------- 主张 ---------- */
+.slogan {
+  margin-top: 64rpx;
+}
+.slogan__t {
+  font-size: 42rpx;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.slogan__d {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: var(--c-ink-3);
+}
+
+/* ---------- 头像昵称 ---------- */
+.prof {
+  display: flex;
+  align-items: center;
+  margin-top: 56rpx;
+  padding: 36rpx 36rpx;
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 1rpx solid rgba(237, 232, 223, 0.9);
+  box-shadow: var(--sh-sm);
+}
+
+/* 固定尺寸外壳：即使 button 内部尺寸异常，外壳也保证正圆不被拉伸 */
+.prof__avatarWrap {
+  width: 112rpx;
+  height: 112rpx;
+  flex: 0 0 112rpx;
+  margin-right: 32rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 微信原生 button 的默认宽高/圆角会覆盖这里，必须逐项强制 */
+.prof__avatar {
+  width: 112rpx !important;
+  min-width: 112rpx !important;
+  max-width: 112rpx !important;
+  height: 112rpx !important;
+  min-height: 112rpx !important;
+  max-height: 112rpx !important;
+  line-height: 1 !important;
+  border-radius: 50% !important;
+  background: var(--c-blue-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 112rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  /* 去掉真机上残留的默认边框 */
+  border: 1rpx solid rgba(23, 57, 107, 0.08) !important;
+}
+.prof__avatar::after {
+  content: none !important;
+  border: none !important;
+  display: none !important;
+}
+.prof__img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  display: block;
+}
+.prof__ph {
+  font-size: 44rpx;
+  color: var(--c-blue-mid);
+  line-height: 1;
+  font-weight: 300;
+}
+.prof__main { flex: 1; min-width: 0; }
+.prof__label {
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  margin-bottom: 10rpx;
+  letter-spacing: 0.5rpx;
+}
+.prof__nameRow {
+  display: flex;
+  align-items: center;
+}
+.prof__input {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  color: var(--c-ink);
+  height: 48rpx;
+  line-height: 48rpx;
+  width: 100%;
+}
+/* 吉祥物：轻量点缀，不抢输入框的注意力 */
+.prof__mascot {
+  flex: 0 0 auto;
+  width: 96rpx;
+  height: 96rpx;
+  margin-left: 8rpx;
+  margin-top: -18rpx;
+  margin-bottom: -18rpx;
+}
+
+/* ---------- 错误提示 ---------- */
+.err {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #A9625A;
+  background: #FBF0EE;
+  border-radius: var(--r-sm);
+  padding: 16rpx 22rpx;
+  line-height: 1.6;
+}
+
+/* ---------- 按钮与协议 ---------- */
+.acts {
+  margin-top: 48rpx;
+}
+.loginBtn { width: 100%; }
+.loginBtn--busy { opacity: 0.7; }
+
+.agree {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 28rpx;
+  padding: 0 4rpx;
+}
+.agree__box {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 8rpx;
+  border: 1.5rpx solid #C9CFD9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #fff;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+.agree__box--on {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+}
+.agree__t {
+  flex: 1;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: var(--c-ink-3);
+}
+.agree__link {
+  color: var(--c-blue);
+  font-weight: 600;
+}
+
+/* 跳过登录：协议行正下方，放大 */
+.skip {
+  margin-top: 28rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 27rpx;
+  color: var(--c-blue-mid);
+  letter-spacing: 0.5rpx;
+}
+.skip--press { opacity: 0.6; }
+
+/* ---------- 底部 ---------- */
+.foot {
+  margin-top: auto;
+  padding: 24rpx 0 64rpx;
+  text-align: center;
+}
+.foot__hint {
+  margin-top: 16rpx;
+  font-size: 19rpx;
+  color: #B9BFC9;
+  line-height: 1.7;
+}

@@ -1,0 +1,54 @@
+<nav-bar title="Niveau {{level}}" back="{{true}}" customBack="{{true}}" bind:back="goBack" />
+
+<view class="page">
+  <!-- 当前等级：封面句 -->
+  <view class="px mt-4">
+    <view class="lcvhead">
+      <text class="lcvhead__code serif" style="color:{{meta.tint}}">{{level}}</text>
+      <view class="lcvhead__main">
+        <view class="lcvhead__fr serif">{{meta.line}}</view>
+        <view class="lcvhead__desc">{{meta.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="px">
+    <view class="hubintro">
+      <view class="hubintro__fr serif">Choisir le contenu</view>
+      <view class="hubintro__zh">选一类内容开始 · {{level}} 已固定</view>
+    </view>
+  </view>
+
+  <!-- 四模块 -->
+  <view class="px mt-4">
+    <view wx:if="{{loading}}" class="skeleton" style="height:420rpx;"></view>
+
+    <view wx:else class="mods">
+      <view
+        wx:for="{{modules}}"
+        wx:key="key"
+        class="mod"
+        style="--tint:{{item.tint}}"
+        data-key="{{item.key}}"
+        bindtap="goModule"
+        hover-class="mod--press"
+        hover-stay-time="80"
+      >
+        <view class="mod__i serif">{{item.icon}}</view>
+        <view class="mod__m">
+          <view class="mod__t">
+            <text>{{item.title}}</text>
+            <text wx:if="{{item.a1Only}}" class="mod__badge">A1 基础</text>
+          </view>
+          <view class="mod__z">{{item.desc}}</view>
+        </view>
+        <view class="mod__right">
+          <text class="mod__n">{{item.count}}</text>
+          <text class="mod__go">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

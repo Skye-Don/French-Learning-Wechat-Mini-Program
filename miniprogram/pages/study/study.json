@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#FAF7F2"
+}

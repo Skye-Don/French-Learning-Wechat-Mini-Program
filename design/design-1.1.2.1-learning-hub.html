@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrancEtude · V1.1.2.1 学习模块重构设计稿</title>
+<style>
+/* ============================================================
+   设计稿 · 沿用 app.wxss 真实令牌（1rpx = 0.5px @375 宽）
+   ins 风：留白 / 圆角 / 细腻阴影 / 干净图标
+   法兰西风：衬线大标 / 法蓝法红 / CEFR 四级色阶
+   ============================================================ */
+:root{
+  --c-blue:#17396B; --c-blue-mid:#2A5AA0; --c-blue-soft:#E7EFF9;
+  --c-red:#D8483A;  --c-red-soft:#FBEBE8;  --c-gold:#B8894A;
+  --c-cream:#FAF7F2; --c-card:#FFFFFF;
+  --c-ink:#17181C; --c-ink-2:#565B66; --c-ink-3:#9AA0AB; --c-line:#EDE8DF;
+  --lv-a1-bg:#EAF0F7; --lv-a1-fg:#6E85A3; --lv-a1-bd:rgba(110,133,163,.22);
+  --lv-a2-bg:#DAE4F0; --lv-a2-fg:#55708F; --lv-a2-bd:rgba(85,112,143,.28);
+  --lv-b1-bg:#C3D3E6; --lv-b1-fg:#3E5C7E; --lv-b1-bd:rgba(62,92,126,.32);
+  --lv-b2-bg:#A7BDD6; --lv-b2-fg:#27456B; --lv-b2-bd:rgba(39,69,107,.38);
+  --lv-a1-on-bg:#C3D3E6; --lv-a1-on-fg:#1E3A5F; --lv-a1-on-bd:#7E97B5;
+  --lv-a2-on-bg:#A7BDD6; --lv-a2-on-fg:#16324F; --lv-a2-on-bd:#5E7EA0;
+  --lv-b1-on-bg:#7E9BBC; --lv-b1-on-fg:#fff;    --lv-b1-on-bd:#3E5C7E;
+  --lv-b2-on-bg:#3E5C7E; --lv-b2-on-fg:#fff;    --lv-b2-on-bd:#27456B;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-pill:999px;
+  --sh-sm:0 1px 5px rgba(23,57,107,.05);
+  --sh-md:0 4px 14px rgba(23,57,107,.07);
+  --sh-lg:0 8px 24px rgba(23,57,107,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#F2EFE9; color:var(--c-ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  padding:0 0 80px;
+}
+.serif{font-family:"Playfair Display","Songti SC","Times New Roman",Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- 文档头 ---------- */
+.dochead{padding:56px 0 36px;border-bottom:1px solid rgba(23,57,107,.09)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--c-blue);text-transform:uppercase;font-weight:600}
+.dochead h1{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:40px;line-height:1.2;margin:12px 0 10px;color:var(--c-blue)}
+.dochead .sub{color:var(--c-ink-2);max-width:720px;font-size:14.5px}
+.meta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.meta span{font-size:11.5px;padding:5px 12px;border-radius:var(--r-pill);background:#fff;border:1px solid var(--c-line);color:var(--c-ink-2)}
+.meta span.hot{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+
+/* ---------- 章节 ---------- */
+.sec{padding:44px 0 8px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.secnum{font-family:"Playfair Display",Georgia,serif;font-size:13px;color:#fff;background:var(--c-blue);
+  width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sectitle{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:23px;color:var(--c-blue)}
+.secnote{color:var(--c-ink-2);font-size:13.5px;max-width:820px;margin:10px 0 26px}
+
+/* ---------- 手机壳 ---------- */
+.phones{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.phone{flex:0 0 auto;width:300px}
+.pcap{text-align:center;margin-bottom:12px}
+.pcap b{display:block;font-size:13px;color:var(--c-blue);font-family:"Playfair Display","Songti SC",Georgia,serif}
+.pcap span{font-size:11px;color:var(--c-ink-3)}
+.frame{width:300px;height:600px;background:var(--c-cream);border:8px solid #1b1c20;border-radius:34px;
+  overflow:hidden;position:relative;box-shadow:var(--sh-lg)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:96px;height:20px;
+  background:#1b1c20;border-radius:0 0 13px 13px;z-index:9}
+.screen{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.status{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  font-size:11px;font-weight:600;color:var(--c-ink);background:var(--c-cream)}
+.status .st-r{display:flex;gap:4px;align-items:center}
+.bar{display:inline-block;background:var(--c-ink);border-radius:1px}
+
+/* ---------- 应用内组件（对齐真机 rpx/2） ---------- */
+.pad{padding-left:16px;padding-right:16px}
+.mt1{margin-top:8px}.mt2{margin-top:12px}.mt3{margin-top:16px}.mt4{margin-top:20px}.mt5{margin-top:28px}.mt6{margin-top:36px}
+.navbar{height:44px;display:flex;align-items:center;padding:0 16px;position:relative;background:var(--c-cream)}
+.navbar .nb-l{width:56px;font-size:20px;color:var(--c-blue)}
+.navbar .nb-t{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--c-ink)}
+.navbar .nb-r{width:56px;text-align:right;font-size:12px;color:var(--c-ink-3)}
+
+.disp{font-family:"Playfair Display","Songti SC",Georgia,serif;color:var(--c-blue);line-height:1.1}
+.disp-lg{font-size:27px;letter-spacing:.3px}
+.disp em{font-style:normal;color:var(--c-red)}
+.sect-t{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:15.5px;color:var(--c-blue)}
+.sect-z{font-size:11.5px;color:var(--c-ink-3);margin-top:2px}
+.hairline{height:1px;background:var(--c-line);margin:10px 0}
+
+/* 卡片 */
+.card{background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-sm);border:1px solid rgba(237,232,223,.8)}
+.card-o{border-radius:var(--r-lg);box-shadow:var(--sh-md);border:none}
+
+/* chips */
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;height:29px;padding:0 14px;
+  border-radius:var(--r-pill);background:#fff;border:1px solid var(--c-line);font-size:12px;color:var(--c-ink-2)}
+.chip.on{background:var(--c-blue);border-color:var(--c-blue);color:#fff;font-weight:500}
+.chip.lv{border-width:1px;border-style:solid;font-weight:600}
+.chip .n{font-size:10px;opacity:.7}
+
+/* 四模块卡 */
+.mods{display:flex;flex-direction:column;gap:11px}
+.mod{position:relative;background:#fff;border-radius:var(--r-lg);padding:15px 16px;box-shadow:var(--sh-sm);
+  border:1px solid rgba(237,232,223,.9);display:flex;align-items:center;gap:13px;overflow:hidden}
+.mod::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mc,#2A5AA0)}
+.mod .mi{flex:0 0 40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-family:"Playfair Display",Georgia,serif;font-size:18px;color:#fff;background:var(--mc,#2A5AA0);
+  box-shadow:0 3px 8px rgba(23,57,107,.14)}
+.mod .mm{flex:1;min-width:0}
+.mod .mt{font-size:14.5px;font-weight:600;color:var(--c-ink);display:flex;align-items:center;gap:7px}
+.mod .mz{font-size:11.5px;color:var(--c-ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod .go{flex:0 0 auto;color:var(--c-ink-3);font-size:17px}
+.mod .pbar{height:3px;border-radius:2px;background:#EFEBE4;margin-top:7px;overflow:hidden}
+.mod .pfill{height:100%;background:var(--mc,#2A5AA0);border-radius:2px}
+.badge{font-size:9.5px;padding:2px 7px;border-radius:var(--r-pill);font-weight:700;letter-spacing:.3px}
+.badge.a1{background:var(--c-red);color:#fff}
+.badge.soft{background:var(--c-blue-soft);color:var(--c-blue-mid)}
+
+/* 水平进度区 */
+.lvprog{background:#fff;border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-sm);border:1px solid rgba(237,232,223,.9)}
+.lvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.lvcell{border-radius:var(--r-md);padding:10px 4px 8px;text-align:center;border:1px solid;position:relative}
+.lvcell .c{font-family:"Playfair Display",Georgia,serif;font-size:14px;font-weight:700}
+.lvcell .s{font-size:9.5px;margin-top:2px;opacity:.85}
+.lvcell .tick{position:absolute;top:5px;right:6px;width:12px;height:12px;border-radius:50%;
+  background:#2E7D4F;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center}
+.lvcell.lock{opacity:.62}
+.btn{display:flex;align-items:center;justify-content:center;height:42px;border-radius:var(--r-md);
+  font-size:14px;font-weight:500}
+.btn-pri{background:var(--c-blue);color:#fff;box-shadow:0 3px 10px rgba(23,57,107,.18)}
+.btn-ghost{background:transparent;color:var(--c-blue);border:1px solid var(--c-line)}
+.btn-row{display:flex;gap:9px}
+.btn-row .btn{flex:1}
+
+/* 列表行 */
+.lrow{background:#fff;border-radius:var(--r-lg);padding:13px 15px;box-shadow:var(--sh-sm);
+  border:1px solid rgba(237,232,223,.9);margin-bottom:9px;display:flex;align-items:center;gap:11px}
+.lrow .lt{flex:1;min-width:0}
+.lrow .l1{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:14.5px;color:var(--c-ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .l2{font-size:11px;color:var(--c-ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:9.5px;padding:2px 6px;border-radius:4px;background:var(--c-blue-soft);color:var(--c-blue-mid);font-weight:600}
+.tag.r{background:var(--c-red-soft);color:var(--c-red)}
+.tag.g{background:#E6F0E9;color:#2E7D4F}
+.tag.l{border-width:1px;border-style:solid}
+
+/* 字母宫格 */
+.alpha{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ai{aspect-ratio:1;border-radius:9px;background:#fff;border:1px solid var(--c-line);display:flex;
+  flex-direction:column;align-items:center;justify-content:center}
+.ai .l{font-family:"Playfair Display",Georgia,serif;font-size:15px;color:var(--c-blue)}
+.ai .i{font-size:8px;color:var(--c-ink-3)}
+.ai.done{background:var(--c-blue-soft);border-color:var(--c-blue-soft)}
+
+/* 语法点 */
+.gcard{background:#fff;border-radius:var(--r-lg);padding:14px 15px;box-shadow:var(--sh-sm);
+  border:1px solid rgba(237,232,223,.9);margin-bottom:9px}
+.gcard .gt{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:15px;color:var(--c-ink)}
+.gcard .gz{font-size:11.5px;color:var(--c-ink-2);margin-top:3px}
+.gcard .gf{margin-top:8px;padding:7px 9px;background:var(--c-blue-soft);border-radius:6px;
+  font-size:10.5px;color:var(--c-blue-mid);word-break:break-word;line-height:1.5}
+
+/* 表单（教师端） */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;color:var(--c-ink-3);margin-bottom:5px;font-weight:600;letter-spacing:.3px}
+.inp{height:40px;border-radius:var(--r-md);border:1px solid var(--c-line);background:#fff;
+  padding:0 12px;display:flex;align-items:center;font-size:13.5px;color:var(--c-ink)}
+.inp.ph{color:var(--c-ink-3)}
+.inp.ta{height:auto;min-height:64px;align-items:flex-start;padding-top:10px;line-height:1.5}
+.seg{display:flex;background:#F2EEE7;border-radius:var(--r-md);padding:3px;gap:3px}
+.seg .s{flex:1;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;color:var(--c-ink-2)}
+.seg .s.on{background:#fff;color:var(--c-blue);font-weight:600;box-shadow:var(--sh-sm)}
+.seg .s.on.p{color:var(--c-red)}
+.hintbox{background:rgba(23,57,107,.05);border-radius:var(--r-md);padding:10px 12px;font-size:11px;
+  color:var(--c-ink-2);line-height:1.55;display:flex;gap:8px}
+.hintbox .dot{flex:0 0 6px;height:6px;border-radius:50%;background:var(--c-blue);margin-top:6px}
+.recbtn{height:40px;border-radius:var(--r-md);background:var(--c-blue-soft);display:flex;align-items:center;
+  justify-content:center;gap:7px;font-size:13px;color:var(--c-blue);font-weight:500}
+.fab{position:absolute;right:16px;bottom:16px;height:46px;padding:0 18px;border-radius:var(--r-pill);
+  background:var(--c-blue);color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;
+  box-shadow:0 6px 18px rgba(23,57,107,.28)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;height:31px;padding:0 14px;border-radius:var(--r-pill);background:#fff;
+  border:1px solid var(--c-line);font-size:12px;color:var(--c-ink-2);display:flex;align-items:center;gap:5px}
+.tab.on{background:var(--c-blue);border-color:var(--c-blue);color:#fff;font-weight:500}
+
+/* 标注 */
+.anno{position:absolute;background:var(--c-red);color:#fff;font-size:9px;padding:2px 6px;border-radius:4px;
+  font-weight:700;z-index:10;letter-spacing:.2px;white-space:nowrap}
+.anno.g{background:#2E7D4F}
+
+/* 对照表 */
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--sh-sm);font-size:12.5px}
+.tbl th{background:var(--c-blue-soft);color:var(--c-blue);text-align:left;padding:11px 13px;
+  font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.tbl td{padding:10px 13px;border-top:1px solid var(--c-line);color:var(--c-ink-2);vertical-align:top}
+.tbl td:first-child{color:var(--c-ink);font-weight:500}
+.tbl code{background:#F2EEE7;padding:1px 6px;border-radius:4px;font-size:11.5px;color:var(--c-blue-mid);
+  font-family:"SF Mono",Consolas,monospace}
+
+/* 变更卡片 */
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chgc{background:#fff;border-radius:var(--r-lg);padding:17px;box-shadow:var(--sh-sm);border:1px solid rgba(237,232,223,.9)}
+.chgc h4{font-family:"Playfair Display","Songti SC",Georgia,serif;font-size:15px;color:var(--c-blue);margin-bottom:8px}
+.chgc p{font-size:12.5px;color:var(--c-ink-2);margin-bottom:7px}
+.chgc p b{color:var(--c-ink)}
+.chgc .fil{font-family:"SF Mono",Consolas,monospace;font-size:10.5px;color:var(--c-ink-3);
+  background:#F5F2EC;padding:2px 6px;border-radius:4px;display:inline-block;margin:2px 3px 0 0}
+footer{margin-top:56px;padding-top:24px;border-top:1px solid rgba(23,57,107,.1);
+  font-size:11.5px;color:var(--c-ink-3);text-align:center}
+@media (max-width:820px){.chg{grid-template-columns:1fr}.dochead h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="dochead">
+    <div class="eyebrow">FrancEtude · Design Spec</div>
+    <h1>学习模块重构 · V1.1.2.1</h1>
+    <p class="sub">
+      把「按等级找内容」改成「按想学什么选内容」。等级从入口降级为筛选器与进度条，
+      四个模块成为一级入口；首页一天一句不再受等级解锁限制；闪卡引入
+      <code style="font-family:monospace">column</code> 字段区分单词与短语。
+    </p>
+    <div class="meta">
+      <span class="hot">版本 1.1.2.1</span>
+      <span>设计令牌沿用 app.wxss</span>
+      <span>Logo 实测色 #2B5480 / #BE4440 / #FAF7F0</span>
+      <span>8 屏 · 含 2 个新增页</span>
+      <span>状态：待确认 → 再动代码</span>
+    </div>
+  </header>
+
+  <!-- ══════════ 1. 问题诊断 + 方案总览 ══════════ -->
+  <section class="sec">
+    <div class="sechead"><span class="secnum">1</span><h2 class="sectitle">为什么要重构</h2></div>
+    <p class="secnote">
+      现状的「乱」不是样式问题，是<b>信息架构问题</b>：同一个 App 里有三套等级入口，
+      学生打开时无法回答「我该点哪」。方案的核心动作只有一个 —— <b>把等级从「入口」降为「筛选器」</b>。
+    </p>
+    <table class="tbl">
+      <thead><tr><th style="width:150px">现状痛点</th><th style="width:280px">根因</th><th>本次对策</th></tr></thead>
+      <tbody>
+        <tr><td>三套入口并存</td><td>首页「开始学习」、学习 Tab 等级卡、v1 页又一套等级选择</td><td>首页只留一个入口，统一跳学习 Hub；等级选择只在模块内部出现</td></tr>
+        <tr><td>功能藏在等级里</td><td>发音、语法塞在等级详情页的小入口，且仅 A1/A2 显示</td><td>发音 / 单词 / 短语 / 语法四模块平铺在 Hub 首屏</td></tr>
+        <tr><td>分类维度打架</td><td>一会儿按等级、一会儿按内容，没有统一心智模型</td><td>一级维度只有「模块」，等级统一降为 chips 筛选器</td></tr>
+        <tr><td>v1 页是大杂烩</td><td>单页切 11 个视图，用户没有全局地图</td><td>发音、语法从 v1 拆出独立成页，v1 只留等级测试与复习</td></tr>
+        <tr><td>一天一句被等级卡住</td><td>detail 页判 <code>lvIdx &gt; claimIdx</code> 直接锁</td><td>详情页取消锁定；语料库筛选放开全部等级</td></tr>
+        <tr><td>短语无处安放</td><td>教师后台没有闪卡页，短语混在 flashcards 里靠 pos 兼职</td><td>新增 <code>column</code> 字段（word / phrase）+ 教师端轻量闪卡页</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════ 2. 学习 Hub ══════════ -->
+  <section class="sec">
+    <div class="sechead"><span class="secnum">2</span><h2 class="sectitle">学习 Tab · 四模块 Hub</h2></div>
+    <p class="secnote">
+      首屏只回答一个问题：<b>今天想练什么</b>。四个模块平铺，各自带一句「学什么」和一句「有多少」。
+      底部「水平进度」区承载等级解锁测试 —— 从 v1 搬过来，不再藏在小程序深处。
+    </p>
+    <div class="phones">
+      <div class="phone">
+        <div class="pcap"><b>学习 Tab 首屏</b><span>Hub · 四模块 + 底部水平进度</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r">
+            <span class="bar" style="width:16px;height:9px"></span>
+            <span class="bar" style="width:12px;height:9px"></span>
+            <span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l"></div><div class="nb-t" style="font-family:'Playfair Display',Georgia,serif;font-size:17px">Étude</div><div class="nb-r"></div></div>
+
+          <div class="pad">
+            <div class="disp disp-lg mt2">Choisir son <em>apprentissage</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">选一种学习方式 · 4 个入口</div>
+
+            <div class="mods mt4">
+              <div class="mod" style="--mc:#17396B">
+                <div class="mi">Aa</div>
+                <div class="mm">
+                  <div class="mt">发音 <span class="badge a1">A1 特殊</span></div>
+                  <div class="mz">26 个字母 + 33 条组合音规则</div>
+                  <div class="pbar"><div class="pfill" style="width:35%"></div></div>
+                </div>
+                <div class="go">›</div>
+              </div>
+              <div class="mod" style="--mc:#2A5AA0">
+                <div class="mi">M</div>
+                <div class="mm">
+                  <div class="mt">背单词</div>
+                  <div class="mz">130 张闪卡 · 今天 12 张待学</div>
+                  <div class="pbar"><div class="pfill" style="width:42%"></div></div>
+                </div>
+                <div class="go">›</div>
+              </div>
+              <div class="mod" style="--mc:#4A7BB7">
+                <div class="mi">P</div>
+                <div class="mm">
+                  <div class="mt">背短语</div>
+                  <div class="mz">40 条地道表达 · 每级 10 条</div>
+                  <div class="pbar"><div class="pfill" style="width:18%"></div></div>
+                </div>
+                <div class="go">›</div>
+              </div>
+              <div class="mod" style="--mc:#55708F">
+                <div class="mi">Gr</div>
+                <div class="mm">
+                  <div class="mt">学语法</div>
+                  <div class="mz">20 个语法点 · 讲解 + 例句 + 练习</div>
+                  <div class="pbar"><div class="pfill" style="width:25%"></div></div>
+                </div>
+                <div class="go">›</div>
+              </div>
+            </div>
+
+            <div class="lvprog mt5">
+              <div class="row-between" style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="sect-t">Votre niveau</div>
+                  <div class="sect-z">水平进度 · 升级要通过测试</div>
+                </div>
+                <span class="tag l" style="background:var(--lv-a1-on-bg);color:var(--lv-a1-on-fg);border-color:var(--lv-a1-on-bd)">A1</span>
+              </div>
+              <div class="lvgrid">
+                <div class="lvcell" style="background:var(--lv-a1-on-bg);color:var(--lv-a1-on-fg);border-color:var(--lv-a1-on-bd)">
+                  <span class="tick">✓</span><div class="c">A1</div><div class="s">已解锁</div>
+                </div>
+                <div class="lvcell" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">
+                  <div class="c">A2</div><div class="s">可测试</div>
+                </div>
+                <div class="lvcell lock" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">
+                  <div class="c">B1</div><div class="s">未解锁</div>
+                </div>
+                <div class="lvcell lock" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">
+                  <div class="c">B2</div><div class="s">未解锁</div>
+                </div>
+              </div>
+              <div class="hintbox mt3"><span class="dot"></span>
+                <span>答对 8 / 10 题即可解锁下一级 · 每季度 2 次加急机会</span>
+              </div>
+              <div class="btn btn-pri mt3">Passer le test A2 · 参加 A2 测试</div>
+            </div>
+            <div style="height:80px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>背单词</b><span>等级 chips → 课程列表 → 闪卡</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">‹</div><div class="nb-t">Mots</div><div class="nb-r"></div></div>
+          <div class="pad">
+            <div class="disp disp-lg mt2">Les <em>mots</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">背单词 · 闪卡库</div>
+
+            <div class="chips mt4">
+              <span class="chip on">Tous</span>
+              <span class="chip lv" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+              <span class="chip lv" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+              <span class="chip lv" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+              <span class="chip lv" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+            </div>
+
+            <div class="mt4">
+              <div class="sect-t">Cours · 课程</div>
+              <div class="sect-z">共 8 门 · 128 张卡</div>
+            </div>
+
+            <div class="mt3">
+              <div class="lrow">
+                <div class="lt"><div class="l1">Bonjour 之后说什么</div><div class="l2">打招呼与自我介绍 · 8 张</div></div>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">Les mots du quotidien</div><div class="l2">A1 高频词 20 选（上）· 10 张</div></div>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">点单与结账</div><div class="l2">咖啡馆、餐厅、面包店 · 8 张</div></div>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">出门办事不慌</div><div class="l2">问路、买票、刷卡 · 8 张</div></div>
+                <span class="tag l" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">Les mots qui servent</div><div class="l2">A2 日常高频词（上）· 10 张</div></div>
+                <span class="tag l" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>背短语</b><span>等级 chips → 短语组 → 闪卡</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">‹</div><div class="nb-t">Phrases</div><div class="nb-r"></div></div>
+          <div class="pad">
+            <div class="disp disp-lg mt2">Les <em>phrases</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">背短语 · 40 条地道表达</div>
+
+            <div class="chips mt4">
+              <span class="chip on">Tous</span>
+              <span class="chip lv" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+              <span class="chip lv" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+              <span class="chip lv" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+              <span class="chip lv" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+            </div>
+
+            <div class="mt4">
+              <div class="sect-t">Par niveau · 按等级</div>
+              <div class="sect-z">每级 10 条 · 已学进度</div>
+            </div>
+
+            <div class="mt3">
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--lv-a1-bg);color:var(--lv-a1-fg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700">A1</div>
+                <div class="lt"><div class="l1">Les phrases de survie</div><div class="l2">生存句式 · 已学 4 / 10</div></div>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--lv-a2-bg);color:var(--lv-a2-fg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700">A2</div>
+                <div class="lt"><div class="l1">Les phrases du quotidien</div><div class="l2">日常句式 · 已学 0 / 10</div></div>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--lv-b1-bg);color:var(--lv-b1-fg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700">B1</div>
+                <div class="lt"><div class="l1">Argumenter sans avoir l'air fâché</div><div class="l2">委婉论证句式 · 已学 0 / 10</div></div>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--lv-b2-bg);color:var(--lv-b2-fg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700">B2</div>
+                <div class="lt"><div class="l1">Prendre position avec finesse</div><div class="l2">高级立场表达 · 已学 0 / 10</div></div>
+                <span style="color:var(--c-ink-3);font-size:15px">›</span>
+              </div>
+            </div>
+
+            <div class="hintbox mt4"><span class="dot"></span>
+              <span>短语与单词共用同一张闪卡表，靠 <b>column</b> 字段区分，教师端新增时选择即可</span>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>学语法</b><span>等级 chips → 语法点列表</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">‹</div><div class="nb-t">Grammaire</div><div class="nb-r"></div></div>
+          <div class="pad">
+            <div class="disp disp-lg mt2">La <em>grammaire</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">学语法 · 20 个语法点</div>
+
+            <div class="chips mt4">
+              <span class="chip on">Tous</span>
+              <span class="chip lv" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+              <span class="chip lv" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+              <span class="chip lv" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+              <span class="chip lv" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+            </div>
+
+            <div class="mt4">
+              <div class="sect-t">Points de grammaire</div>
+              <div class="sect-z">讲解 + 例句 + 练习 · 无录音</div>
+            </div>
+
+            <div class="mt3">
+              <div class="gcard">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="gt" style="flex:1">性数配合（genre &amp; nombre）</div>
+                  <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                </div>
+                <div class="gz">定冠词与名词性数的一致规则</div>
+                <div class="gf">Le + nom féminin + Agreez le nom avec l'article</div>
+              </div>
+              <div class="gcard">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="gt" style="flex:1">近过去时（passé composé）</div>
+                  <span class="tag l" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+                </div>
+                <div class="gz">助动词选择与过去分词配合</div>
+                <div class="gf">Auxiliaire avoir / être + participe passé</div>
+              </div>
+              <div class="gcard">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="gt" style="flex:1">条件式（conditionnel）</div>
+                  <span class="tag l" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+                </div>
+                <div class="gz">si + 过去时 → 条件式现在时</div>
+                <div class="gf">Si j'avais su, je serais venu.</div>
+              </div>
+              <div class="gcard">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="gt" style="flex:1">让步与反驳（ concession）</div>
+                  <span class="tag l" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+                </div>
+                <div class="gz">虽有…但是…的高阶表达</div>
+                <div class="gf">Force est de constater que…</div>
+              </div>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>发音（A1 特殊）</b><span>字母宫格 + 组合音分组</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">‹</div><div class="nb-t">Prononciation</div><div class="nb-r"></div></div>
+          <div class="pad">
+            <div class="disp disp-lg mt2">La <em>prononciation</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">法语看到就会读</div>
+
+            <div class="hintbox mt3"><span class="dot"></span>
+              <span>A1 基础内容 · 已过 A1 的同学可当复习，不设阻断</span>
+            </div>
+
+            <div class="mt4">
+              <div class="sect-t">Alphabet · 26 个字母</div>
+              <div class="sect-z">已掌握 9 / 26 · 点一下标记</div>
+            </div>
+            <div class="alpha mt3">
+              <div class="ai done"><span class="l">A</span><span class="i">a</span></div>
+              <div class="ai done"><span class="l">B</span><span class="i">b</span></div>
+              <div class="ai done"><span class="l">C</span><span class="i">k</span></div>
+              <div class="ai done"><span class="l">D</span><span class="i">d</span></div>
+              <div class="ai done"><span class="l">E</span><span class="i">ə</span></div>
+              <div class="ai done"><span class="l">F</span><span class="i">f</span></div>
+              <div class="ai done"><span class="l">G</span><span class="i">ʒ</span></div>
+              <div class="ai done"><span class="l">H</span><span class="i">i</span></div>
+              <div class="ai done"><span class="l">I</span><span class="i">i</span></div>
+              <div class="ai"><span class="l">J</span><span class="i">ʒ</span></div>
+              <div class="ai"><span class="l">K</span><span class="i">k</span></div>
+              <div class="ai"><span class="l">L</span><span class="i">l</span></div>
+              <div class="ai"><span class="l">M</span><span class="i">m</span></div>
+              <div class="ai"><span class="l">N</span><span class="i">n</span></div>
+              <div class="ai"><span class="l">O</span><span class="i">ɔ</span></div>
+              <div class="ai"><span class="l">P</span><span class="i">p</span></div>
+              <div class="ai"><span class="l">Q</span><span class="i">k</span></div>
+              <div class="ai"><span class="l">R</span><span class="i">ʁ</span></div>
+              <div class="ai"><span class="l">S</span><span class="i">s</span></div>
+              <div class="ai"><span class="l">T</span><span class="i">t</span></div>
+              <div class="ai"><span class="l">U</span><span class="i">y</span></div>
+              <div class="ai"><span class="l">V</span><span class="i">v</span></div>
+              <div class="ai"><span class="l">W</span><span class="i">w</span></div>
+              <div class="ai"><span class="l">X</span><span class="i">ks</span></div>
+              <div class="ai"><span class="l">Y</span><span class="i">i</span></div>
+              <div class="ai"><span class="l">Z</span><span class="i">z</span></div>
+            </div>
+
+            <div class="mt5">
+              <div class="sect-t">Combinaisons · 组合音</div>
+              <div class="sect-z">4 组 33 条 · 全部改为真人录音</div>
+            </div>
+            <div class="mt3">
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--c-blue-soft);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:13px;color:var(--c-blue);font-style:italic">ou</div>
+                <div class="lt"><div class="l1">ou / où</div><div class="l2">jouer, jouer · où, jour</div></div>
+                <span class="tag g">已录</span>
+              </div>
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--c-blue-soft);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:13px;color:var(--c-blue);font-style:italic">oi</div>
+                <div class="lt"><div class="l1">oi / oi</div><div class="l2">boire, fois, choix</div></div>
+                <span class="tag g">已录</span>
+              </div>
+              <div class="lrow">
+                <div style="flex:0 0 34px;height:34px;border-radius:9px;background:var(--c-blue-soft);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:13px;color:var(--c-blue);font-style:italic">ch</div>
+                <div class="lt"><div class="l1">ch / ch</div><div class="l2">cheval,achen,椅子</div></div>
+                <span class="tag g">已录</span>
+              </div>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 教师端 ══════════ -->
+  <section class="sec">
+    <div class="sechead"><span class="secnum">3</span><h2 class="sectitle">教师端 · 新增闪卡管理（轻量版）</h2></div>
+    <p class="secnote">
+      教师后台此前<b>完全没有闪卡入口</b>，这次补上轻量版：列表 + 新增/编辑。
+      关键新增控件是 <code>column</code> 字段（单词 / 短语）—— 用分段选择器，比下拉更直观，
+      也保证教师不会填错。
+    </p>
+    <div class="phones">
+      <div class="phone">
+        <div class="pcap"><b>闪卡列表（新增页）</b><span>分类 + 等级双筛选</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">‹</div><div class="nb-t">Cartes</div><div class="nb-r" style="font-size:11px;color:var(--c-blue)">新建</div></div>
+          <div class="pad">
+            <div class="disp disp-lg mt2">Les <em>cartes</em></div>
+            <div style="font-size:11.5px;color:var(--c-ink-3);margin-top:4px">闪卡管理 · 130 条</div>
+
+            <div class="mt4">
+              <div class="sect-t" style="font-size:12px;margin-bottom:8px">Type · 分类</div>
+              <div class="tabs">
+                <span class="tab on">Tous <span class="n">130</span></span>
+                <span class="tab">Mots <span class="n">90</span></span>
+                <span class="tab">Phrases <span class="n">40</span></span>
+              </div>
+            </div>
+            <div class="mt3">
+              <div class="sect-t" style="font-size:12px;margin-bottom:8px">Niveau · 等级</div>
+              <div class="tabs">
+                <span class="tab on">Tous</span>
+                <span class="tab lv" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span class="tab lv" style="background:var(--lv-a2-bg);color:var(--lv-a2-fg);border-color:var(--lv-a2-bd)">A2</span>
+                <span class="tab lv" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+                <span class="tab lv" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+              </div>
+            </div>
+
+            <div class="mt4">
+              <div class="lrow">
+                <div class="lt"><div class="l1">bonjour</div><div class="l2">n.m. · 你好（白天）</div></div>
+                <span class="tag">Mot</span>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span class="tag g">已录</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">Vous parlez anglais ?</div><div class="l2">您说英语吗？—— 救命句</div></div>
+                <span class="tag r">Phrase</span>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span class="tag g">已录</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">enchanté</div><div class="l2">adj. · 很高兴见到你</div></div>
+                <span class="tag">Mot</span>
+                <span class="tag l" style="background:var(--lv-a1-bg);color:var(--lv-a1-fg);border-color:var(--lv-a1-bd)">A1</span>
+                <span class="tag" style="background:#F2EEE7;color:#9AA0AB">待录</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">Force est de constater que…</div><div class="l2">不得不承认…… —— 引出不利事实</div></div>
+                <span class="tag r">Phrase</span>
+                <span class="tag l" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+                <span class="tag g">已录</span>
+              </div>
+              <div class="lrow">
+                <div class="lt"><div class="l1">septante</div><div class="l2">n.m. · 七十（比利时/瑞士）</div></div>
+                <span class="tag">Mot</span>
+                <span class="tag l" style="background:var(--lv-b1-bg);color:var(--lv-b1-fg);border-color:var(--lv-b1-bd)">B1</span>
+                <span class="tag" style="background:#F2EEE7;color:#9AA0AB">待录</span>
+              </div>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+          <div class="fab">＋ Nouvelle carte</div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>闪卡编辑（新增页）</b><span>column 分段选择器</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l">✕</div><div class="nb-t">Modifier</div><div class="nb-r" style="font-size:11px;color:var(--c-blue)">保存</div></div>
+          <div class="pad">
+            <div class="hintbox mt3"><span class="dot"></span>
+              <span>选择「Phrase」后，词性字段自动隐藏；所属课程默认切到该级的短语课程</span>
+            </div>
+
+            <div class="field mt4">
+              <label>TYPE · 分类（写入 column 字段）</label>
+              <div class="seg">
+                <div class="s on">Mot 单词</div>
+                <div class="s p">Phrase 短语</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>FRANÇAIS · 法语内容</label>
+              <div class="inp">bonjour</div>
+            </div>
+
+            <div class="field">
+              <label>POS · 词性（仅单词）</label>
+              <div class="inp ph">n.m. · 点击选择</div>
+            </div>
+
+            <div class="field">
+              <label>IPA · 音标</label>
+              <div class="inp">[bɔ̃ʒuʁ]</div>
+            </div>
+
+            <div class="field">
+              <label>中文释义</label>
+              <div class="inp ta">你好（白天）<br><span style="color:var(--c-ink-3)">补充说明可写在第二行</span></div>
+            </div>
+
+            <div class="field">
+              <label>COURS · 所属课程</label>
+              <div class="inp ph">Les mots du quotidien · 点击选择</div>
+            </div>
+
+            <div class="field">
+              <label>AUDIO · 录音</label>
+              <div class="recbtn">
+                <span style="width:9px;height:13px;border-radius:5px 5px 2px 2px;background:var(--c-blue)"></span>
+                Enregistrer · 录音
+              </div>
+              <div style="font-size:10px;color:var(--c-ink-3);margin-top:5px">已录制 · 点击可重新录制</div>
+            </div>
+
+            <div class="btn btn-ghost mt4" style="color:var(--c-red);border-color:var(--c-red-soft)">Supprimer · 删除</div>
+            <div style="height:40px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="phone">
+        <div class="pcap"><b>首页一天一句（放开等级）</b><span>A1 学生也能学 B2 句子</span></div>
+        <div class="frame"><div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span>9:41</span><span class="st-r"><span class="bar" style="width:16px;height:9px"></span><span style="font-size:9px">▮</span></span></div>
+          <div class="navbar"><div class="nb-l"></div><div class="nb-t" style="font-family:'Playfair Display',Georgia,serif;font-size:16px">FrancEtude</div><div class="nb-r"></div></div>
+          <div class="pad">
+            <div style="font-size:10.5px;color:var(--c-ink-3);margin-top:8px">jeudi 3 décembre</div>
+            <div class="disp disp-lg mt1">Bonjour, <em>Marie</em></div>
+
+            <div class="card card-o mt5" style="padding:16px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag r">Aujourd'hui</span>
+                <span class="tag">真实生活</span>
+                <span class="tag l" style="background:var(--lv-b2-bg);color:var(--lv-b2-fg);border-color:var(--lv-b2-bd)">B2</span>
+              </div>
+              <div class="serif" style="font-size:16px;color:var(--c-ink);margin-top:11px;line-height:1.45">Il n'en demeure pas moins que la situation mérite un examen plus approfondi.</div>
+              <div style="font-size:12px;color:var(--c-ink-2);margin-top:7px">尽管如此，情况仍值得更深入的审视。</div>
+              <div class="hairline" style="margin:12px 0 10px"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:11px;color:var(--c-ink-3)">新闻评论 · 深度报道</span>
+                <span style="font-size:11px;color:var(--c-blue)">Voir la note →</span>
+              </div>
+            </div>
+
+            <div class="hintbox mt4" style="background:var(--c-red-soft)">
+              <span class="dot" style="background:var(--c-red)"></span>
+              <span><b>等级标签保留，但不再设门禁</b> —— A1 学生点进 B2 语料能正常阅读，
+              只是详情页会提示一句「这句偏难，建议先看讲解」</span>
+            </div>
+
+            <div class="startrow mt5" style="display:flex;gap:9px">
+              <div style="flex:1;border-radius:12px;background:var(--c-blue);color:#fff;padding:16px 14px">
+                <div class="serif" style="font-size:16px">Commencer</div>
+                <div style="font-size:11px;opacity:.8;margin-top:2px">开始学习</div>
+              </div>
+              <div style="flex:1;border-radius:12px;background:var(--c-blue-soft);color:var(--c-blue);padding:16px 14px">
+                <div class="serif" style="font-size:16px">Réviser</div>
+                <div style="font-size:11px;opacity:.8;margin-top:2px">15 张待复习</div>
+              </div>
+            </div>
+            <div style="height:60px"></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 数据与实现清单 ══════════ -->
+  <section class="sec">
+    <div class="sechead"><span class="secnum">4</span><h2 class="sectitle">数据变更与实现清单</h2></div>
+    <p class="secnote">
+      下面是设计确认后要落地的全部改动。<b>注意</b>：<code>column</code> 字段不是新表，
+      是给现有 <code>flashcards</code> 表加一列，回填规则为 <code>pos === 'phrase' ? 'phrase' : 'word'</code>
+      （预计 word 90 / phrase 40）。
+    </p>
+    <table class="tbl">
+      <thead><tr><th style="width:96px">类型</th><th style="width:210px">位置</th><th>改动</th></tr></thead>
+      <tbody>
+        <tr><td>数据库</td><td><code>flashcards</code></td><td>新增 <code>column</code> 字段（word / phrase），回填 130 条；不新建集合</td></tr>
+        <tr><td>数据库</td><td><code>flashcards</code></td><td>短语沿用现有 40 条（每级 10 条，来自 l-a1-p / l-a2-p / l-b1-p / l-b2-p）</td></tr>
+        <tr><td>云函数</td><td><code>admin</code> · audioList</td><td>闪卡条目补 <code>column</code>，供教师端分类筛选与徽标显示</td></tr>
+        <tr><td>云函数</td><td><code>admin</code> · 新增 cardList / cardSave / cardRemove</td><td>闪卡 CRUD；cardSave 写 <code>column</code>、校验短语时隐藏词性</td></tr>
+        <tr><td>云函数</td><td><code>study</code> · flashcards</td><td>支持按 <code>column</code> 过滤（word / phrase）与按 lesson 取卡</td></tr>
+        <tr><td>云函数</td><td><code>corpus</code> · detail</td><td>移除等级锁定判定，返回 <code>locked: false</code></td></tr>
+        <tr><td>学生端</td><td><code>pages/study</code></td><td>重写为四模块 Hub + 底部水平进度区（等级测试入口）</td></tr>
+        <tr><td>学生端</td><td><code>pages/flashcard</code></td><td>区分单词 / 短语卡：短语卡显示整句 + 释义，单词卡显示词形 + 音标</td></tr>
+        <tr><td>学生端</td><td><code>pages/corpus</code>、<code>corpus-detail</code></td><td>等级筛选放开全部四级；详情页去掉锁定态</td></tr>
+        <tr><td>学生端</td><td><code>pages/v1</code></td><td>移出发音、语法视图（拆到独立页），仅保留等级测试与复习</td></tr>
+        <tr><td>学生端</td><td><code>pages/index</code></td><td>「开始学习」改跳新 Hub；删除与 Hub 重复的入口</td></tr>
+        <tr><td>教师端</td><td><code>pages/admin/flashcard-list</code>（新增）</td><td>列表：分类 + 等级双筛选、录音状态；轻量可展开操作</td></tr>
+        <tr><td>教师端</td><td><code>pages/admin/flashcard-edit</code>（新增）</td><td>编辑页：column 分段选择器，词性字段随选择联动隐藏</td></tr>
+        <tr><td>教师端</td><td><code>pages/admin/dashboard</code></td><td>仪表盘加「闪卡」入口，与语料 / 语法 / 音频并列</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chg mt4">
+      <div class="chgc">
+        <h4>交互规则</h4>
+        <p><b>等级 chips 永远在最上方</b>，四个模块内位置一致，形成肌肉记忆。</p>
+        <p><b>未解锁等级照样可选</b>，只是内容区显示「通过 X 测试后解锁」的空态，不弹窗打断。</p>
+        <p><b>发音模块永不阻断</b>：过了 A1 的人看到提示「A1 基础内容，可当复习」。</p>
+      </div>
+      <div class="chgc">
+        <h4>边界与风险</h4>
+        <p><b>等级门禁只保留在学习页</b>：闪卡、语法按等级筛；语料、一天一句全放开。</p>
+        <p><b>教师端轻量版不含批量导入</b>：需要大量增删时仍走脚本，符合此前决策。</p>
+        <p><b>词性联动</b>：选 Phrase 时隐藏 POS 字段，避免出现「短语 + n.m.」的脏数据。</p>
+      </div>
+      <div class="chgc">
+        <h4>本轮不做</h4>
+        <p><b>不重做视觉风格</b>：沿用现有令牌与 Logo，只调整信息架构与局部排版。</p>
+        <p><b>不改闪卡数据结构</b>：只加一列，不拆表、不建新集合。</p>
+        <p><b>不动语料内容</b>：只解除门禁，不改语料本体。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>FrancEtude · 学习模块重构设计稿 · V1.1.2.1 · 待确认后实施</footer>
+</div>
+</body>
+</html>

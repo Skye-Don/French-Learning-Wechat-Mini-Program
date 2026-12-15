@@ -1,0 +1,19 @@
+{
+  "name": "french-miniprogram-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "云开发初始化、种子数据导出、小程序命令行预览/上传",
+  "scripts": {
+    "export": "node export-seed.js",
+    "init": "node init-db.js",
+    "ci:preview": "node ci.js preview",
+    "ci:upload": "node ci.js upload"
+  },
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.9.0",
+    "miniprogram-ci": "^2.1.31",
+    "tencentcloud-sdk-nodejs-cam": "^4.1.319",
+    "tencentcloud-sdk-nodejs-sts": "^4.1.100",
+    "tencentcloud-sdk-nodejs-tcb": "^4.1.351"
+  }
+}

@@ -1,0 +1,81 @@
+.flagdot {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 旗面：固定 3:2，圆角 + 极细描边，避免浅色旗子融进背景 */
+.flagdot__f {
+  position: relative;
+  width: 30rpx;
+  height: 21rpx;
+  border-radius: 3rpx;
+  overflow: hidden;
+  box-shadow: 0 0 0 1rpx rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.flagdot--sm .flagdot__f { width: 26rpx; height: 18rpx; }
+
+.flagdot__l {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: var(--ink-3, #9AA0AB);
+  line-height: 1;
+}
+
+.flagdot--sm .flagdot__l { font-size: 18rpx; margin-left: 6rpx; }
+
+/* 竖条：三等分 */
+.fr-a, .fr-b, .fr-c,
+.be-a, .be-b, .be-c {
+  position: absolute;
+  top: 0;
+  width: 33.34%;
+  height: 100%;
+}
+.fr-a { left: 0;    background: #0F3B8C; }
+.fr-b { left: 33.3%; background: #FFFFFF; }
+.fr-c { left: 66.6%; background: #D6363B; }
+
+.be-a { left: 0;    background: #1B1B1B; }
+.be-b { left: 33.3%; background: #F2C300; }
+.be-c { left: 66.6%; background: #D6363B; }
+
+/* 瑞士：红底 + 白十字 */
+.flagdot__f--CH { background: #D6363B; }
+.ch-v {
+  position: absolute;
+  left: 44%;
+  top: 22%;
+  width: 12%;
+  height: 56%;
+  background: #FFFFFF;
+}
+.ch-h {
+  position: absolute;
+  left: 26%;
+  top: 42%;
+  width: 48%;
+  height: 16%;
+  background: #FFFFFF;
+}
+
+/* 魁北克：蓝底 + 中间白带 + 百合花（用白点示意） */
+.flagdot__f--QC { background: #0F3B8C; }
+.qc-mid {
+  position: absolute;
+  left: 0;
+  top: 40%;
+  width: 100%;
+  height: 20%;
+  background: #FFFFFF;
+}
+.qc-fleur {
+  position: absolute;
+  left: 42%;
+  top: 38%;
+  width: 16%;
+  height: 24%;
+  background: #F2C300;
+  border-radius: 50%;
+}

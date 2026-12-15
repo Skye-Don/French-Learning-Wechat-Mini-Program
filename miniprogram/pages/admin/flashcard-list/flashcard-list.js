@@ -1,0 +1,171 @@
+const api = require('../../../services/api')
+
+/**
+ * 教师端 · 闪卡列表（轻量版，V1.1.2.1 新增 / V1.1.3 改筛选）
+ *
+ * V1.1.3 变化：筛选器从「两条横贯全屏的 tabs」改成「两个下拉弹层」，
+ * 每个都能多选 —— 教师要同时看「单词 + 表达」或「A1 + A2」时，
+ * 横条方案要点好几次，下拉多选一次勾完。
+ *
+ * 闪卡与单词、短语共用同一张表（flashcards），靠 column 字段区分。
+ * 级别存在 level 字段（V1.1.3），课程变成可选。
+ */
+
+const LEVELS = ['A1', 'A2', 'B1', 'B2']
+
+const CATS = [
+  { code: 'word', label: 'Mots', zh: '单词' },
+  { code: 'phrase', label: 'Expressions', zh: '表达' },
+]
+
+Page({
+  data: {
+    topPad: 80,
+    loading: true,
+    cats: CATS,
+    levels: LEVELS,
+    /* 多选状态：空数组 = 不限 */
+    catSel: [],
+    levelSel: [],
+    /* 选中态布尔 map：WXML 不支持 indexOf()，用 map 才能涂黑 */
+    catSelMap: {},
+    levelSelMap: {},
+    list: [],
+    counts: { all: 0, word: 0, phrase: 0 },
+    levelCounts: {},
+    openId: '',
+    /* 下拉弹层 */
+    openPanel: '',          // 'cat' | 'level' | ''
+  },
+
+  onLoad() {
+    const g = getApp().globalData
+    this.setData({ topPad: g.statusBarHeight + g.navBarHeight })
+  },
+
+  onShow() {
+    this.fetch()
+  },
+
+  async fetch() {
+    const res = await api.adminListCards()
+    if (res.code !== 0) {
+      this.setData({ loading: false })
+      return
+    }
+    const all = res.data.list || []
+    this.setData({
+      loading: false,
+      counts: res.data.counts || { all: all.length, word: 0, phrase: 0 },
+      levelCounts: res.data.levelCounts || {},
+      all,
+    })
+    this.applyFilter()
+  },
+
+  /* 本地筛选（多选） */
+  applyFilter() {
+    const all = this.data.all || []
+    const catSel = this.data.catSel || []
+    const levelSel = this.data.levelSel || []
+    const list = all.filter((c) => {
+      if (catSel.length && catSel.indexOf(c.column) === -1) return false
+      if (levelSel.length && levelSel.indexOf(c.level) === -1) return false
+      return true
+    })
+
+    /* 生成选中态 map 供 WXML 涂黑 */
+    const catSelMap = {}
+    const levelSelMap = {}
+    catSel.forEach((x) => { catSelMap[x] = true })
+    levelSel.forEach((x) => { levelSelMap[x] = true })
+
+    this.setData({ list, openId: '', catSelMap, levelSelMap })
+  },
+
+  /* ---------- 下拉弹层开关 ---------- */
+  togglePanel(e) {
+    const p = e.currentTarget.dataset.panel
+    this.setData({ openPanel: this.data.openPanel === p ? '' : p })
+  },
+
+  closePanel() {
+    if (this.data.openPanel) this.setData({ openPanel: '' })
+  },
+
+  /* ---------- 多选切换 ---------- */
+  toggleCat(e) {
+    const code = e.currentTarget.dataset.code
+    const sel = (this.data.catSel || []).slice()
+    const i = sel.indexOf(code)
+    if (i > -1) sel.splice(i, 1)
+    else sel.push(code)
+    this.setData({ catSel: sel })
+    this.applyFilter()
+  },
+
+  toggleLevel(e) {
+    const code = e.currentTarget.dataset.code
+    const sel = (this.data.levelSel || []).slice()
+    const i = sel.indexOf(code)
+    if (i > -1) sel.splice(i, 1)
+    else sel.push(code)
+    this.setData({ levelSel: sel })
+    this.applyFilter()
+  },
+
+  /* ---------- 清空 / 全选 ---------- */
+  clearCat() {
+    this.setData({ catSel: [] })
+    this.applyFilter()
+  },
+
+  clearLevel() {
+    this.setData({ levelSel: [] })
+    this.applyFilter()
+  },
+
+  selectAllLevels() {
+    this.setData({ levelSel: LEVELS.slice() })
+    this.applyFilter()
+  },
+
+  /* ---------- 列表操作 ---------- */
+  toggleOps(e) {
+    const id = e.currentTarget.dataset.id
+    if (!id) return
+    this.setData({ openId: this.data.openId === id ? '' : id })
+  },
+
+  goEdit(e) {
+    const id = e.currentTarget.dataset.id
+    if (!id) return
+    wx.navigateTo({ url: `/pages/admin/flashcard-edit/flashcard-edit?id=${id}` })
+  },
+
+  goNew() {
+    wx.navigateTo({ url: '/pages/admin/flashcard-edit/flashcard-edit' })
+  },
+
+  onDelete(e) {
+    const { id, lemma } = e.currentTarget.dataset
+    wx.showModal({
+      title: 'Supprimer',
+      content: `确认删除「${lemma}」？此操作不可撤销。`,
+      confirmText: '删除',
+      confirmColor: '#D8483A',
+      success: async (r) => {
+        if (!r.confirm) return
+        wx.showLoading({ title: 'Suppression…', mask: true })
+        const res = await api.adminDeleteCard(id)
+        wx.hideLoading()
+        if (res.code === 0) {
+          wx.showToast({ title: 'Supprimé', icon: 'success' })
+          this.fetch()
+        } else {
+          wx.showToast({ title: res.message || 'Échec de la suppression', icon: 'none' })
+        }
+      },
+    })
+  },
+})

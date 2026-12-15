@@ -1,0 +1,80 @@
+/* ============================================================
+   教师端列表条目 —— V1.1.4 重排（Corpus / Grammaire 共用）
+   参照录音页（audio）的 arow 观感：
+     标题 + 标签行 → 底部一行操作按钮（常驻，横向平分，绝不溢出）
+   修掉旧版两个问题：
+     1. 按钮藏在「Actions」折叠区，要点两次才能操作；
+     2. 展开后三个按钮横排会撑破卡片 / 浮在内容上（截图里的溢出与遮挡）。
+   ============================================================ */
+.crow {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 24rpx 26rpx 0;
+  margin-bottom: 14rpx;
+  border: 1rpx solid rgba(237, 232, 223, 0.8);
+  box-shadow: var(--sh-sm);
+}
+
+/* 内容区 */
+.crow__main { padding-bottom: 20rpx; }
+
+/* 标题：一眼看清是哪一条 */
+.crow__title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* 标签行：类型 / 等级 / 敏感 / 状态 */
+.crow__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+.crow__sens {
+  font-size: 18rpx;
+  color: var(--c-red);
+}
+.crow__status {
+  margin-left: auto;
+  font-size: 19rpx;
+  padding: 4rpx 12rpx;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+/* 底部操作栏：常驻，与内容区之间一条细线分隔 */
+.crow__ops {
+  display: flex;
+  gap: 12rpx;
+  padding: 14rpx 0 18rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+.cop {
+  flex: 1 1 0;
+  min-width: 0;                /* 关键：允许收缩，避免三个按钮撑破卡片 */
+  height: 66rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  transition: transform .12s ease, opacity .12s ease;
+}
+.cop--press { transform: scale(.96); opacity: .8; }
+.cop__t {
+  font-size: 21rpx;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cop--danger {
+  background: var(--c-red-soft);
+  color: var(--c-red);
+}

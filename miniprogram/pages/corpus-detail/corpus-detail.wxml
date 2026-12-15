@@ -1,0 +1,131 @@
+<nav-bar title="语料详情" back="{{true}}" />
+
+<view class="page">
+  <view wx:if="{{loading}}" class="px">
+    <view class="skeleton" style="height:400rpx;border-radius:32rpx;"></view>
+    <view class="skeleton mt-3" style="height:200rpx;border-radius:32rpx;"></view>
+  </view>
+
+  <empty-state wx:elif="{{!corpus}}" icon="⌕" text="这条语料不存在或已下架" hint="可能被归档了，去列表看看别的" />
+
+  <block wx:else>
+    <!-- 主卡 -->
+    <view class="px">
+      <view class="main fade-up">
+        <view class="main__top">
+          <view class="tag tag--red">{{meta.typeLabel}}</view>
+          <view class="tag">{{corpus.cefr_level}}</view>
+          <view class="main__flag"><flag-dot code="{{meta.variety.code}}" label="{{meta.variety.label}}" size="sm" /></view>
+        </view>
+
+        <!-- 等级不再设门禁，超出当前水平只做一句提示 -->
+        <view wx:if="{{isHard}}" class="hardtip">
+          <text class="hardtip__ico">◆</text>
+          <text>这句是 {{hardLevel}} 级别，比你当前水平高一些 —— 读不懂可以先看译文</text>
+        </view>
+
+        <view class="main__text serif">{{corpus.original_text}}</view>
+
+        <view class="main__tools">
+          <view class="tool" bindtap="toggleAudio">
+            <view class="tool__icon {{playing ? 'tool__icon--on' : ''}}">{{playing ? '❚❚' : '▶'}}</view>
+            <view class="tool__label">{{hasAudio ? (playing ? '暂停' : '播放原文') : '暂无录音'}}</view>
+          </view>
+          <view class="tool" bindtap="copyText">
+            <view class="tool__icon">⎘</view>
+            <view class="tool__label">复制</view>
+          </view>
+          <view class="tool" bindtap="toggleTranslation">
+            <view class="tool__icon">{{showTranslation ? '◉' : '◎'}}</view>
+            <view class="tool__label">译文</view>
+          </view>
+        </view>
+
+        <view wx:if="{{showTranslation}}" class="main__zh">{{corpus.translation}}</view>
+
+        <view wx:if="{{imageUrls.length > 0}}" class="main__images">
+          <image
+            wx:for="{{imageUrls}}"
+            wx:key="*this"
+            class="main__img"
+            src="{{item}}"
+            mode="aspectFill"
+            data-url="{{item}}"
+            bindtap="previewImage"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 语境 -->
+    <view class="px mt-4">
+      <view class="block">
+        <view class="block__label">使用场景</view>
+        <view class="block__text">{{corpus.context_scene}}</view>
+      </view>
+    </view>
+
+    <!-- 注解 -->
+    <view class="px mt-4">
+      <view class="annot">
+        <view class="annot__head">
+          <view class="annot__title serif">注解</view>
+          <view class="annot__note">由教师逐条标注</view>
+        </view>
+
+        <view wx:if="{{corpus.annotation.vocab.length > 0}}" class="annot__section">
+          <view class="annot__tag">词汇</view>
+          <view wx:for="{{corpus.annotation.vocab}}" wx:key="w" class="vocab">
+            <view class="vocab__w serif">{{item.w}}</view>
+            <view class="vocab__t">{{item.t}}</view>
+          </view>
+        </view>
+
+        <view wx:if="{{corpus.annotation.grammar}}" class="annot__section">
+          <view class="annot__tag">语法</view>
+          <view class="annot__para">{{corpus.annotation.grammar}}</view>
+        </view>
+
+        <view wx:if="{{corpus.annotation.culture}}" class="annot__section">
+          <view class="annot__tag">文化语境</view>
+          <view class="annot__para">{{corpus.annotation.culture}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 出处 -->
+    <view class="px mt-4">
+      <view class="source">
+        <view class="source__row">
+          <text class="source__k">出处</text>
+          <text class="source__v">{{corpus.source_name}}</text>
+        </view>
+        <view class="source__row">
+          <text class="source__k">发布日期</text>
+          <text class="source__v">{{meta.publishLabel}}</text>
+        </view>
+        <view class="source__row">
+          <text class="source__k">版权状态</text>
+          <text class="source__v">{{meta.copyright}}</text>
+        </view>
+        <view class="source__row">
+          <text class="source__k">真实性评分</text>
+          <text class="source__v source__score">{{corpus.authenticity_score}} / 5</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关 -->
+    <view wx:if="{{related.length > 0}}" class="px mt-5">
+      <view class="section__title">同类语料</view>
+      <view class="mt-3">
+        <view wx:for="{{related}}" wx:key="_id" class="rel" data-id="{{item._id}}" bindtap="goRelated">
+          <view class="rel__text serif">{{item.original_text}}</view>
+          <view class="rel__meta">{{item.typeLabel}} · {{item.cefr_level}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot">真实语料 · 教师采编并逐条注解</view>
+  </block>
+</view>

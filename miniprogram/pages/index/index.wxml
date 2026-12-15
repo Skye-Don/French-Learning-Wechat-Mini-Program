@@ -1,0 +1,135 @@
+<view class="page page--tabbar" style="padding-top:{{topPad}}px;">
+  <view class="hero">
+    <view class="hero__date">{{dateLabel}}</view>
+    <view class="hero__title">
+      <text class="serif">{{greeting}},</text>
+      <text class="serif hero__name"> {{nickName}}</text>
+    </view>
+  </view>
+
+  <!-- 学习状态卡：整块可点，进日历 -->
+  <view class="px">
+    <view class="dash fade-up" bindtap="goCalendar" hover-class="dash--press" hover-stay-time="80">
+      <view class="dash__left">
+        <view class="dash__label">
+          <text>连续学习</text>
+          <text class="dash__cal">日历 ›</text>
+        </view>
+        <view class="dash__streak">
+          <text class="dash__num">{{summary.streak}}</text>
+          <text class="dash__unit">天</text>
+        </view>
+        <view class="dash__hint" wx:if="{{summary.checkedIn}}">今天已打卡 · 保持住</view>
+        <view class="dash__hint" wx:else>今天还没开始</view>
+      </view>
+
+      <view class="dash__right">
+        <view class="ring">
+          <view class="ring__inner">
+            <view class="ring__num">{{summary.learnedToday}}</view>
+            <view class="ring__goal">/ {{summary.goal}}</view>
+          </view>
+        </view>
+        <view class="dash__ringLabel">今日卡片</view>
+      </view>
+
+      <view class="dash__bar">
+        <view class="dash__barFill" style="width:{{progressPct}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日地道法语 -->
+  <view class="px mt-4">
+    <view class="row-between">
+      <view class="section">
+        <view class="section__title serif">La phrase du jour</view>
+        <view class="section__zh">每日地道法语</view>
+      </view>
+      <view class="section__more" bindtap="goCorpusList">Voir tout →</view>
+    </view>
+  </view>
+
+  <view class="px mt-3">
+    <view wx:if="{{loading}}" class="skeleton" style="height:300rpx;"></view>
+
+    <view wx:elif="{{daily}}" class="daily fade-up" data-id="{{daily._id}}" bindtap="goCorpusDetail">
+      <view class="daily__top">
+        <view class="tag tag--red">Aujourd'hui</view>
+        <view class="tag">{{dailyMeta.typeLabel}}</view>
+        <view class="tag tag--line">{{daily.cefr_level}}</view>
+        <view class="daily__flag"><flag-dot code="{{dailyMeta.variety.code}}" label="{{dailyMeta.variety.label}}" size="sm" /></view>
+      </view>
+
+      <view class="daily__text serif">{{daily.original_text}}</view>
+      <view class="daily__zh">{{daily.translation}}</view>
+
+      <view class="daily__divider"></view>
+
+      <view class="daily__foot">
+        <view class="daily__scene">{{daily.context_scene}}</view>
+        <view class="daily__arrow">Voir la note →</view>
+      </view>
+    </view>
+
+    <empty-state
+      wx:else
+      icon="✎"
+      text="今天还没有推荐语料"
+      hint="去后台添加第一条真实语料，学生端会自动出现"
+    />
+  </view>
+
+  <!-- 开始学习 / 及时复习（并排，各占约 40%）
+       V1.1.2.1：「开始学习」统一跳到四模块 Hub，首页不再有第二套学习入口 -->
+  <view class="px mt-5">
+    <view class="startrow">
+      <view class="start start--main" bindtap="goStudy" hover-class="start--press" hover-stay-time="80">
+        <view class="start__fr serif">Commencer</view>
+        <view class="start__zh">开始学习</view>
+        <view class="start__ring"><text class="start__arrow">→</text></view>
+      </view>
+      <view class="start start--rev" bindtap="goReview" hover-class="start--press" hover-stay-time="80">
+        <view class="start__fr serif">Réviser</view>
+        <view class="start__zh">{{reviewCount}} 张待复习</view>
+        <view class="start__ring"><text class="start__arrow">↻</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 即将上线 -->
+  <view class="px mt-6">
+    <view class="section">
+      <view class="section__title serif">Bientôt</view>
+      <view class="section__zh">即将上线</view>
+    </view>
+    <view class="soon mt-3">
+      <view class="soon__item">
+        <view class="soon__dot"></view>
+        <view class="grow">
+          <view class="soon__name">Audio · 音频播放</view>
+          <view class="soon__desc">单词和句子，点一下就听见</view>
+        </view>
+        <view class="tag tag--line">V1.1</view>
+      </view>
+      <view class="soon__item">
+        <view class="soon__dot"></view>
+        <view class="grow">
+          <view class="soon__name">Dialogue IA · AI 对话</view>
+          <view class="soon__desc">和 AI 用法语聊真实场景</view>
+        </view>
+        <view class="tag tag--line">V2</view>
+      </view>
+      <view class="soon__item">
+        <view class="soon__dot"></view>
+        <view class="grow">
+          <view class="soon__name">Prononciation · 发音评分</view>
+          <view class="soon__desc">跟读打分，纠音到音素级</view>
+        </view>
+        <view class="tag tag--line">V2</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">FrancEtude 法语小站 · V1.0</view>
+</view>
