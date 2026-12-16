@@ -9,7 +9,7 @@
   <!-- 空态 -->
   <empty-state
     wx:elif="{{!loading && cards.length === 0}}"
-    icon="◻"
+    iconSrc="/assets/icons/func/icon-func-empty@3x.png"
     text="这一课还没有卡片"
     hint="在后台添加闪卡后即可开始学习"
     actionText="去看看语料"

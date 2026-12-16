@@ -33,25 +33,33 @@ page {
   --lv-b1-on-bg: #7E9BBC; --lv-b1-on-fg: #FFFFFF; --lv-b1-on-bd: #3E5C7E;
   --lv-b2-on-bg: #3E5C7E; --lv-b2-on-fg: #FFFFFF; --lv-b2-on-bd: #27456B;
 
-  /* 圆角 */
-  --r-sm: 12rpx;
-  --r-md: 20rpx;
-  --r-lg: 28rpx;
-  --r-xl: 40rpx;
+  /* 圆角 —— French Editorial：大圆角 + 柔阴影 + 纸质编辑质感
+     分级：xs(小标签) < sm(小卡) < md(常规卡) < lg(大卡/面板) < xl(主视觉容器) < pill(胶囊) */
+  --r-xs: 10rpx;
+  --r-sm: 16rpx;
+  --r-md: 24rpx;
+  --r-lg: 36rpx;
+  --r-xl: 48rpx;
   --r-pill: 999rpx;
 
-  /* 阴影 */
-  --sh-sm: 0 2rpx 10rpx rgba(23, 57, 107, 0.05);
-  --sh-md: 0 8rpx 28rpx rgba(23, 57, 107, 0.07);
-  --sh-lg: 0 16rpx 48rpx rgba(23, 57, 107, 0.1);
+  /* 阴影 —— 柔而不散，禁止硬黑阴影 */
+  --sh-xs: 0 1rpx 4rpx rgba(23, 57, 107, 0.04);
+  --sh-sm: 0 4rpx 16rpx rgba(23, 57, 107, 0.06);
+  --sh-md: 0 10rpx 32rpx rgba(23, 57, 107, 0.08);
+  --sh-lg: 0 20rpx 56rpx rgba(23, 57, 107, 0.12);
 
-  /* 间距 */
+  /* 间距 —— 数字级（细粒度调优）+ 语义别名（版式骨架） */
   --sp-1: 8rpx;
   --sp-2: 16rpx;
   --sp-3: 24rpx;
   --sp-4: 32rpx;
   --sp-5: 48rpx;
   --sp-6: 64rpx;
+  /* 语义别名（与 UI 改造规范对齐，值同数字级） */
+  --sp-card: 32rpx;      /* 卡片内边距 */
+  --sp-gap: 24rpx;       /* 列表项间距 */
+  --sp-section: 64rpx;   /* 区块之间 */
+  --sp-page: 32rpx;      /* 页面左右安全边距 */
 
   background: var(--c-cream);
   color: var(--c-ink);
@@ -107,6 +115,17 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 
 .page--tabbar {
   padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 页脚（全局基准，各页 wxss 可局部微调） ----------
+   学习页此前直接用 .foot 但没有自己的定义，导致走微信默认样式（左对齐、默认字号），
+   与首页不一致。这里给一份全局基准，各页已有的局部定义仍会按属性覆盖。 */
+.foot {
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--c-ink-3);
+  letter-spacing: 2rpx;
+  opacity: 0.7;
 }
 
 .px { padding-left: var(--sp-4); padding-right: var(--sp-4); }
@@ -262,20 +281,31 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 .lvchip--B1 { background: var(--lv-b1-bg); color: var(--lv-b1-fg); border-color: var(--lv-b1-bd); }
 .lvchip--B2 { background: var(--lv-b2-bg); color: var(--lv-b2-fg); border-color: var(--lv-b2-bd); }
 
-/* 等级方形徽标：浅底 + 同色系深字，四级逐级加深 */
+/* ---------- 等级徽章（V1.1.5）----------
+   由「纯字母方块」改为「等级图标 + 字母」胶囊。
+   图标是 4 根递进刻度柱（实心柱数 = 等级序号，A1 一根 → B2 四根），
+   字母保留为语义标签 —— 纯图标认不出是哪个等级，纯字母又回到纯文字。
+   容器从 96rpx 方块换成胶囊后宽度随文字自适应，
+   学习页 / 练习页 / 我的页三处共用同一套样式。 */
 .lvcode {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 96rpx;
-  height: 96rpx;
-  border-radius: 24rpx;
+  gap: 8rpx;
+  padding: 6rpx 18rpx 6rpx 8rpx;
+  border-radius: var(--r-pill);
   border: 1rpx solid;
   font-family: "Songti SC", "Times New Roman", Georgia, serif;
-  font-size: 38rpx;
+  font-size: 30rpx;
   font-weight: 600;
   letter-spacing: 1rpx;
+  line-height: 1;
 }
+.lvcode__ico {
+  flex: 0 0 42rpx;
+  width: 42rpx;
+  height: 42rpx;
+}
+.lvcode__t { line-height: 1; }
 .lvcode--A1 { background: var(--lv-a1-bg); color: var(--lv-a1-fg); border-color: var(--lv-a1-bd); }
 .lvcode--A2 { background: var(--lv-a2-bg); color: var(--lv-a2-fg); border-color: var(--lv-a2-bd); }
 .lvcode--B1 { background: var(--lv-b1-bg); color: var(--lv-b1-fg); border-color: var(--lv-b1-bd); }
@@ -332,6 +362,13 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
   font-size: 22rpx;
   margin-right: 8rpx;
   color: var(--c-blue-mid);
+}
+/* chip 上的图片图标（未选中深蓝版 / 选中白版） */
+.chip__ico-img {
+  width: 22rpx;
+  height: 22rpx;
+  margin-right: 8rpx;
+  vertical-align: -3rpx;
 }
 .chip--all.chip--lvOn {
   background: var(--c-blue);
@@ -751,17 +788,21 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
   transform: scale(.985);
   box-shadow: var(--sh-md);
 }
+/* 模块图标容器：tint 色圆角方块 + 白色线性图标（V1.1.5 起由字符 'Aa/M/E/Gr' 改为图标） */
 .mod__i {
   flex: 0 0 80rpx;
   height: 80rpx;
   border-radius: 22rpx;
   background: var(--tint, var(--c-blue));
-  color: #fff;
-  font-size: 34rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 6rpx 16rpx rgba(23, 57, 107, .16);
+}
+/* 图标本体：44rpx，@3x 源图 66px → 显示时缩放到 44/750 屏宽比例 */
+.mod__img {
+  width: 44rpx;
+  height: 44rpx;
 }
 .mod__m {
   flex: 1;

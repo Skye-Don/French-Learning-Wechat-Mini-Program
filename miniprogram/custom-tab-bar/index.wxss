@@ -12,7 +12,7 @@
   pointer-events: auto;
   display: flex;
   align-items: center;
-  height: 112rpx;
+  height: 120rpx;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20rpx);
   border-radius: 999rpx;
@@ -27,12 +27,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 88rpx;
+  height: 96rpx;
   border-radius: 999rpx;
+}
+
+/* 图标：40rpx 见方，选中态换成深蓝版 PNG（不做 CSS 滤镜，避免渲染差异） */
+.tab__icoWrap {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rpx;
+  transition: background 0.22s ease;
+}
+.tab__ico {
+  width: 40rpx;
+  height: 40rpx;
+}
+/* 选中态：浅蓝底块托住图标，比纯色图标更有"被按下"的存在感 */
+.tab--on .tab__icoWrap {
+  background: rgba(23, 57, 107, 0.07);
 }
 
 .tab__text {
   font-size: 26rpx;
+  line-height: 1.15;
   color: #9AA0AB;
   letter-spacing: 1rpx;
   transition: all 0.22s ease;
@@ -43,7 +64,7 @@
   height: 4rpx;
   border-radius: 4rpx;
   background: #17396B;
-  margin-top: 8rpx;
+  margin-top: 6rpx;
   transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

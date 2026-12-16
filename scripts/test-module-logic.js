@@ -40,10 +40,10 @@ check('每张卡都有 column 字段', () =>
 check('column 与 pos 一致（phrase ⇔ pos==="phrase"）', () =>
   CARDS.every((c) => c.column === (c.pos === 'phrase' ? 'phrase' : 'word')))
 
-check('单词 90 条 / 短语 40 条', () => {
+check('单词 310 条 / 短语 220 条（V1.1.5：A1 词汇 12 课 + 刚需场景 A1/A2）', () => {
   const w = CARDS.filter((c) => c.column === 'word').length
   const p = CARDS.filter((c) => c.column === 'phrase').length
-  return w === 90 && p === 40
+  return w === 310 && p === 220
 })
 
 check('按 column 过滤能分出两组且总数守恒', () => {
@@ -60,10 +60,10 @@ check('每张卡都有 level 字段', () =>
 check('level 与 lessons 关联结果一致（回填正确）', () =>
   CARDS.every((c) => c.level === lessonLevel[c.lesson_id]))
 
-check('等级分布 A1:36 A2:36 B1:30 B2:28', () => {
+check('等级分布 A1:326 A2:146 B1:30 B2:28', () => {
   const c = {}
   CARDS.forEach((x) => { c[x.level] = (c[x.level] || 0) + 1 })
-  return c.A1 === 36 && c.A2 === 36 && c.B1 === 30 && c.B2 === 28
+  return c.A1 === 326 && c.A2 === 146 && c.B1 === 30 && c.B2 === 28
 })
 
 check('不选课程也能定级（level 与 lesson_id 解耦）', () => {
@@ -78,11 +78,11 @@ console.log('\n===== 3. 等级关联：flashcard → lesson → level =====')
 check('所有卡的 lesson_id 都能查到等级', () =>
   CARDS.every((c) => !!lessonLevel[c.lesson_id]))
 
-check('每级都有短语（各 10 条）', () => {
-  const lv = ['A1', 'A2', 'B1', 'B2']
-  return lv.every((code) => {
+check('每级都有短语（A1 130 条 / A2 70 条 / B1、B2 各 10 条）', () => {
+  const expect = { A1: 130, A2: 70, B1: 10, B2: 10 }
+  return Object.keys(expect).every((code) => {
     const n = CARDS.filter((c) => c.column === 'phrase' && c.level === code).length
-    return n === 10
+    return n === expect[code]
   })
 })
 
@@ -94,13 +94,16 @@ check('每级都有单词（各 ≥ 18 条）', () => {
   })
 })
 
+/* 短语课程 id 形如 l-a1-p / l-a1-p1 / l-a1-p2 …（V1.1.5 起带场景序号） */
+const PHRASE_LESSON_RE = /-p\d*$/
+
 check('短语只存在于 *-p 课程里', () =>
   CARDS.filter((c) => c.column === 'phrase')
-    .every((c) => c.lesson_id.endsWith('-p')))
+    .every((c) => PHRASE_LESSON_RE.test(c.lesson_id)))
 
 check('单词不出现在 *-p 课程里', () =>
   CARDS.filter((c) => c.column === 'word')
-    .every((c) => !c.lesson_id.endsWith('-p')))
+    .every((c) => !PHRASE_LESSON_RE.test(c.lesson_id)))
 
 console.log('\n===== 4. 语料解锁：不再按等级拦截 =====')
 

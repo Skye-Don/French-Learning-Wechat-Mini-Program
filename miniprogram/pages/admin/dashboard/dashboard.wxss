@@ -58,6 +58,8 @@
 .quick__btn--primary .quick__plus,
 .quick__btn--primary .quick__text { color: #fff; }
 .quick__plus { font-size: 34rpx; color: var(--c-blue); line-height: 1; }
+/* 快捷入口图标（primary 卡用白版 +on，其余用深蓝版） */
+.quick__ico { width: 38rpx; height: 38rpx; }
 .quick__text { font-size: 23rpx; color: var(--c-ink-2); }
 .quick__zh { font-size: 17rpx; color: var(--c-ink-3); margin-top: 2rpx; }
 .quick__btn--primary .quick__zh { color: rgba(255, 255, 255, 0.55); }
