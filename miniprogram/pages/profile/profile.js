@@ -1,13 +1,14 @@
 const api = require('../../services/api')
 const { weekGrid, weekRangeText } = require('../../utils/date')
 const { resolveAvatarUrl, uploadAvatar } = require('../../utils/avatar')
+const { levelIcon } = require('../../utils/level-icon')
 const LV_TITLES = { A1: 'Débutant', A2: 'Junior', B1: 'Intermédiaire', B2: 'Intermédiaire avancé' }
 
 Page({
   data: {
     topPad: 80,
     loading: true,
-    user: { nickName: 'Étudiant', level: 'A1' },
+    user: { nickName: 'Étudiant', level: 'A1', levelIcon: levelIcon('A1') },
     levelTitle: 'Débutant',
     prefs: { sensitive_opt_in: false, daily_goal: 10, reminder_enabled: false, reminder_time: '20:00' },
     summary: { streak: 0, totalLearned: 0, learnedToday: 0, goal: 10, week: [] },
@@ -100,7 +101,7 @@ Page({
     if (getApp().globalData.user) getApp().globalData.user.level = user.level
     this.setData({
       loading: false,
-      user: { ...user, avatarUrl },
+      user: { ...user, avatarUrl, levelIcon: levelIcon(user.level) },
       levelTitle: LV_TITLES[user.level] || 'Débutant',
       prefs,
       summary,

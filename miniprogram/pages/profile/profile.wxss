@@ -79,7 +79,9 @@
   font-size: 26rpx;
   color: var(--c-ink-2);
 }
-.lvcode--sm { width: 60rpx; height: 60rpx; font-size: 24rpx; border-radius: 14rpx; }
+/* 小号徽章：我的页头部，紧凑胶囊 */
+.lvcode--sm { gap: 6rpx; padding: 4rpx 14rpx 4rpx 6rpx; font-size: 24rpx; }
+.lvcode--sm .lvcode__ico { flex: 0 0 32rpx; width: 32rpx; height: 32rpx; }
 
 /* V1 当前等级行 */
 .lvrow { display: flex; align-items: center; justify-content: space-between; }
@@ -414,6 +416,8 @@
   justify-content: center;
   letter-spacing: -2rpx;
 }
+/* 头像引导里的吉祥物剪影（米色，压在深蓝渐变圆上） */
+.ag-emoji__ico { width: 58rpx; height: 58rpx; }
 .ag-title {
   margin-top: 26rpx;
   font-size: 32rpx;

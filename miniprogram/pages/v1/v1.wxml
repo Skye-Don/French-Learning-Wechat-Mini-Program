@@ -19,7 +19,10 @@
           hover-stay-time="80"
         >
           <view class="lvcard__top">
-            <text class="lvcode lvcode--{{item.code}}">{{item.code}}</text>
+            <view class="lvcode lvcode--{{item.code}}">
+              <image class="lvcode__ico" src="{{item.icon}}" mode="aspectFit" />
+              <text class="lvcode__t">{{item.code}}</text>
+            </view>
             <view wx:if="{{!item.unlocked}}" class="pixlock" aria-label="未解锁">
               <view class="pixlock__body">
                 <view class="pixlock__shackle"></view>
@@ -221,9 +224,9 @@
         <!-- 填空题 -->
         <input wx:else class="exinput" placeholder="在这里填入法语…" value="{{exDraft}}" bindinput="onExDraft" />
 
-        <view wx:if="{{exChecked}}" class="explain {{exAnswers[exIndex] === exercises[exIndex].answer ? 'explain--ok' : 'explain--no'}}">
-          <view class="explain__t">{{exAnswers[exIndex] === exercises[exIndex].answer ? '✓ Bravo !' : '✕ 再看一眼'}}</view>
-          <view wx:if="{{exAnswers[exIndex] !== exercises[exIndex].answer}}" class="explain__a">正确答案：{{exercises[exIndex].answer}}</view>
+        <view wx:if="{{exChecked}}" class="explain {{exOk ? 'explain--ok' : 'explain--no'}}">
+          <view class="explain__t">{{exOk ? '✓ Bravo !' : '✕ 再看一眼'}}</view>
+          <view wx:if="{{!exOk}}" class="explain__a">正确答案：{{exercises[exIndex].answer}}</view>
           <view class="explain__ex">{{exercises[exIndex].ex}}</view>
         </view>
       </view>

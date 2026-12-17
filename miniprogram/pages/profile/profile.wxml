@@ -10,7 +10,10 @@
     </view>
     <view class="head__name serif">{{user.nickName}}</view>
     <view class="head__meta">
-      <text class="lvcode lvcode--{{user.level}} lvcode--sm">{{user.level}}</text>
+      <view class="lvcode lvcode--{{user.level}} lvcode--sm">
+        <image class="lvcode__ico" src="{{user.levelIcon}}" mode="aspectFit" />
+        <text class="lvcode__t">{{user.level}}</text>
+      </view>
       <text class="head__lvtitle">{{levelTitle}}</text>
     </view>
   </view>
@@ -133,7 +136,7 @@
 
   <view wx:if="{{showAbout}}" class="px mt-3">
     <view class="about">
-      <view class="about__title serif">FrancEtude 法语小站 V1.0</view>
+      <view class="about__title serif">FrancEtude 法语小站 V1.1.5</view>
       <view class="about__text">
         给法语学习者的一小块真实语境。所有语料来自真实生活采编，逐条标注来源、场景、语域与文化背景，不编造例句。
       </view>
@@ -171,13 +174,13 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude · le français vrai</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.5</view>
 
   <!-- 头像授权引导：无有效头像时进页面弹一次，用微信官方 chooseAvatar 能力授权，
        弹过一次后写本地标记不再打扰。默认先显示字母头像兜底。 -->
   <view wx:if="{{showAvatarGuide}}" class="ag-mask" catchtap="onSkipAvatarGuide">
     <view class="ag-card" catchtap="noop">
-      <view class="ag-emoji serif">Aa</view>
+      <view class="ag-emoji"><image class="ag-emoji__ico" src="/assets/icons/func/icon-func-avatar@3x.png" mode="aspectFit" /></view>
       <view class="ag-title serif">Afficher votre avatar ?</view>
       <view class="ag-desc">授权微信头像，让学习主页更有你的个人感。仅在本机显示，可随时更换。</view>
       <button

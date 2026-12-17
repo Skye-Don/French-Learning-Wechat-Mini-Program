@@ -1,3 +1,13 @@
+/* 图片版空态图标：64rpx 见方。
+   不套 .empty__icon 的 opacity .35 —— PNG 本身已是低饱和描边色，
+   再压 35% 会淡到看不见。 */
+.empty__ico {
+  width: 68rpx;
+  height: 68rpx;
+  margin-bottom: var(--sp-3);
+  opacity: 0.85;
+}
+
 .empty__hint {
   font-size: 23rpx;
   color: var(--c-ink-3, #9AA0AB);

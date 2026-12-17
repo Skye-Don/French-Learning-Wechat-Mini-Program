@@ -232,9 +232,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 30rpx;
 }
+/* 升级入口图标：旗杆+三角旗（深蓝卡用白版）/ 奖杯（已达顶用深蓝版） */
+.lvtest__ico { width: 34rpx; height: 34rpx; }
 .lvtest--max .lvtest__i {
   background: rgba(23, 57, 107, .1);
   color: var(--c-blue);
@@ -257,3 +257,8 @@
   font-size: 32rpx;
 }
 
+/* ---------- 页脚 ----------
+   文字样式继承 app.wxss 全局基准，这里只补间距（与首页 index.wxss 对齐）。 */
+.foot {
+  padding: 60rpx 0 20rpx;
+}

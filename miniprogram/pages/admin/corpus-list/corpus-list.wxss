@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
 }
-.search__icon { font-size: 30rpx; color: var(--c-ink-3); margin-right: 12rpx; line-height: 1; }
+.search__icon { width: 30rpx; height: 30rpx; margin-right: 12rpx; flex: 0 0 30rpx; }
 .search__input { flex: 1; font-size: 26rpx; color: var(--c-ink); }
 .search__ph { color: #B9BFC9; }
 .search__clear {
@@ -241,6 +241,8 @@
   font-size: 46rpx;
   line-height: 108rpx;
 }
+/* 空态图标：敞口收纳盒（灰描边） */
+.nores__ico { width: 48rpx; height: 48rpx; }
 .nores__fr {
   font-size: 38rpx;
   font-style: italic;

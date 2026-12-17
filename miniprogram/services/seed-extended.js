@@ -19,6 +19,12 @@ const extendedLessons = [
   { _id: 'l-b1-p', level: 'B1', order: 4, title: 'Argumenter sans avoir l\'air fâché', subtitle: 'B1 委婉论证句式（下）', card_count: 10, corpus_ids: [] },
   { _id: 'l-b2-v', level: 'B2', order: 3, title: 'Le vocabulaire de l\'analyse', subtitle: 'B2 分析与评论词汇（上）', card_count: 10, corpus_ids: [] },
   { _id: 'l-b2-p', level: 'B2', order: 4, title: 'Prendre position avec finesse', subtitle: 'B2 高级立场表达（下）', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p1', level: 'A1', order: 5, title: 'À la boulangerie', subtitle: 'A1 面包店与早市 · 10 条', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p2', level: 'A1', order: 6, title: 'En ville', subtitle: 'A1 问路与城市生活 · 12 条', card_count: 12, corpus_ids: [] },
+  { _id: 'l-a1-p3', level: 'A1', order: 7, title: 'Chez moi', subtitle: 'A1 家里与日常安排 · 10 条', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p4', level: 'A1', order: 8, title: 'Le temps qu\'il fait', subtitle: 'A1 天气与四季 · 10 条', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p5', level: 'A1', order: 9, title: 'Faire connaissance', subtitle: 'A1 认识新朋友 · 10 条', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p6', level: 'A1', order: 10, title: 'Premier jour au bureau', subtitle: 'A1 上班第一周 · 10 条', card_count: 10, corpus_ids: [] },
 ]
 
 /* ============ A1 · 词汇 ============ */
@@ -133,11 +139,105 @@ const b2Phrase = [
   { _id: 'fb2-20', lesson_id: 'l-b2-p', lemma: 'Cela étant dit, rien n\'est joué.', pos: 'phrase', ipa: '[səla etɑ̃ di ʁjɛ̃ nɛ ʒwe]', zh: '话虽如此，胜负未定。—— 收尾留余地的老练说法' },
 ]
 
+const a1Phrase2 = [
+  { _id: 'fa1-21', lesson_id: 'l-a1-p1', lemma: 'Une baguette, s\'il vous plaît.', pos: 'phrase', ipa: '[yn bagɛt sil vu plɛ]', zh: '一根法棍，谢谢。—— 法棍是主食，出门顺手带一根' },
+  { _id: 'fa1-22', lesson_id: 'l-a1-p1', lemma: 'Je voudrais un croissant, s\'il vous plaît.', pos: 'phrase', ipa: '[ʒə vudʁɛ œ̃ kʁwasɑ̃ sil vu plɛ]', zh: '我想要一个可颂，谢谢。—— 拼写是 croissant，不是 crescent（月牙）' },
+  { _id: 'fa1-23', lesson_id: 'l-a1-p1', lemma: 'C\'est combien le kilo ?', pos: 'phrase', ipa: '[sɛ kɔ̃bjɛ̃ lə kilo]', zh: '一公斤多少钱？—— 买散装奶酪、火腿时用' },
+  { _id: 'fa1-24', lesson_id: 'l-a1-p1', lemma: 'Je prends aussi deux baguettes.', pos: 'phrase', ipa: '[ʒə pʁɑ̃ osi dø bagɛt]', zh: '我还要另外两根法棍。—— aussi 是「也、还」，追加点单最自然' },
+  { _id: 'fa1-25', lesson_id: 'l-a1-p1', lemma: 'Vous avez du pain de campagne ?', pos: 'phrase', ipa: '[vuz ave dy pɛ̃ də kɑ̃paɲ]', zh: '你们有乡村面包吗？—— 带壳的乡村长棍，比普通法棍更硬更香' },
+  { _id: 'fa1-26', lesson_id: 'l-a1-p1', lemma: 'C\'est tout, merci.', pos: 'phrase', ipa: '[sɛ tu mɛʁsi]', zh: '就这些，谢谢。—— 法国人结账说「就这些」，不会说「我要这个那个」' },
+  { _id: 'fa1-27', lesson_id: 'l-a1-p1', lemma: 'Je peux payer en espèces ?', pos: 'phrase', ipa: '[ʒə pø peje ɑ̃n espɛs]', zh: '我可以付现金吗？—— 现在小店也刷卡，但问一句不吃亏' },
+  { _id: 'fa1-28', lesson_id: 'l-a1-p1', lemma: 'Il me faut deux baguettes pour ce soir.', pos: 'phrase', ipa: '[il mə fo dø bagɛt puʁ sə nwaʁ]', zh: '我今晚需要两根法棍。—— pour ce soir 是说明用途的固定说法' },
+  { _id: 'fa1-29', lesson_id: 'l-a1-p1', lemma: 'La boulangerie est fermée le lundi.', pos: 'phrase', ipa: '[la bulɑ̃ʒʁi ɛ fɛʁme lə ləndi]', zh: '面包店周一休息。—— 法国很多店周一或周日休息，新手最容易踩的坑' },
+  { _id: 'fa1-30', lesson_id: 'l-a1-p1', lemma: 'Ils sont encore frais, ces pains.', pos: 'phrase', ipa: '[il sɔ̃t ɑ̃kɔ̃ fʁɛ sɛ pɛ̃]', zh: '这些面包还新鲜。—— 说的是面包，不是「他们」' },
+]
+
+const a1Phrase3 = [
+  { _id: 'fa1-31', lesson_id: 'l-a1-p2', lemma: 'C\'est loin d\'ici ?', pos: 'phrase', ipa: '[sɛ lwɛ̃ dis]', zh: '离这儿远吗？—— 问距离最省事的一句' },
+  { _id: 'fa1-32', lesson_id: 'l-a1-p2', lemma: 'Je cherche la gare.', pos: 'phrase', ipa: '[ʒə ʃəʁʃ la gaʁ]', zh: '我在找火车站。—— 地铁站要说 la station de métro' },
+  { _id: 'fa1-33', lesson_id: 'l-a1-p2', lemma: 'Vous pouvez me l\'indiquer ?', pos: 'phrase', ipa: '[vu pøv mə lɛ̃dikate]', zh: '您能指给我吗？—— 比 Où est… 礼貌，对陌生人用' },
+  { _id: 'fa1-34', lesson_id: 'l-a1-p2', lemma: 'C\'est à droite ou à gauche ?', pos: 'phrase', ipa: '[sɛ a dʁwat u a ɡwat]', zh: '在右边还是左边？—— 听不清对方指路时，用这句反问' },
+  { _id: 'fa1-35', lesson_id: 'l-a1-p2', lemma: 'Il y a un métro ici ?', pos: 'phrase', ipa: '[il jœ̃ metʁo isi]', zh: '这附近有地铁吗？—— 对方只会回答 oui 或 non' },
+  { _id: 'fa1-36', lesson_id: 'l-a1-p2', lemma: 'Je suis perdu, excusez-moi.', pos: 'phrase', ipa: '[ʒə sɥi pɛʁdy ɛkskyze mwa]', zh: '我迷路了，不好意思。—— 实在找不到路时的开场白' },
+  { _id: 'fa1-37', lesson_id: 'l-a1-p2', lemma: 'Combien de temps faut-il pour y aller ?', pos: 'phrase', ipa: '[kɔ̃bjɛ̃ də tɑ̃ fœtil puʁ ja ale]', zh: '去那里要多久？—— 用 de + 动词不定式，不用 infinitif 单独开头' },
+  { _id: 'fa1-38', lesson_id: 'l-a1-p2', lemma: 'On peut marcher ?', pos: 'phrase', ipa: '[ɔ̃ pø maʃe]', zh: '可以走过去吗？—— 问距离近不近、能不能步行过去' },
+  { _id: 'fa1-39', lesson_id: 'l-a1-p2', lemma: 'C\'est quel arrêt ?', pos: 'phrase', ipa: '[sɛ kɛl aʁɔʁ]', zh: '哪一站？—— 问公交或地铁的站名' },
+  { _id: 'fa1-40', lesson_id: 'l-a1-p2', lemma: 'Attention, le train arrive.', pos: 'phrase', ipa: '[ɑ̃tɑ̃sjɔ̃ lə tʁɛ̃ aʁiv]', zh: '小心，火车进站了。—— 既能提醒人，也是站台上的广播常句' },
+]
+
+const a1Phrase4 = [
+  { _id: 'fa1-41', lesson_id: 'l-a1-p3', lemma: 'Je suis chez moi.', pos: 'phrase', ipa: '[ʒə sɥi ʃɛ mwa]', zh: '我在家。—— 接电话时最常用的一句' },
+  { _id: 'fa1-42', lesson_id: 'l-a1-p3', lemma: 'Tu es libre ce soir ?', pos: 'phrase', ipa: '[ty e libʁ sə nwaʁ]', zh: '你今晚有空吗？—— 先问空闲，再约人' },
+  { _id: 'fa1-43', lesson_id: 'l-a1-p3', lemma: 'Je rentre du travail.', pos: 'phrase', ipa: '[ʒə ʁɑ̃tʁ dy tʁavaj]', zh: '我下班回来了。—— 也可以理解成「我到家了」' },
+  { _id: 'fa1-44', lesson_id: 'l-a1-p3', lemma: 'Il faut que je fasse les courses.', pos: 'phrase', ipa: '[il fo kə ʒə fas le kɔʁs]', zh: '我得去买东西了。—— 强调语气，比 Je dois faire… 更有紧迫感' },
+  { _id: 'fa1-45', lesson_id: 'l-a1-p3', lemma: 'Tu veux un café ?', pos: 'phrase', ipa: '[ty vø œ̃ kafe]', zh: '你要杯咖啡吗？—— 到朋友家坐下第一句' },
+  { _id: 'fa1-46', lesson_id: 'l-a1-p3', lemma: 'Je suis fatigué, je vais me reposer.', pos: 'phrase', ipa: '[ʒə sɥi fatiɡe ʒə vɛ mə ʁəpoze]', zh: '我累了，要歇一会儿。—— 也可以只说 Je suis fatigué' },
+  { _id: 'fa1-47', lesson_id: 'l-a1-p3', lemma: 'On dîne ensemble ?', pos: 'phrase', ipa: '[ɔ̃ din ɑ̃sɔ̃bl]', zh: '我们一起吃晚饭吗？—— 法语一天三餐都有专名：déjeuner / dîner / souper' },
+  { _id: 'fa1-48', lesson_id: 'l-a1-p3', lemma: 'Je peux te prêter ce livre ?', pos: 'phrase', ipa: '[ʒə pø tə pʁete sə livʁ]', zh: '这本书我能借你吗？—— prêter 是「借出」，emprunter 才是「借入」' },
+  { _id: 'fa1-49', lesson_id: 'l-a1-p3', lemma: 'Il fait froid chez moi.', pos: 'phrase', ipa: '[il fɛ fʁwa ʃɛ mwa]', zh: '我家这边有点冷。—— 在别人家说这句，语气像在抱怨' },
+  { _id: 'fa1-50', lesson_id: 'l-a1-p3', lemma: 'Il fait chaud chez vous ?', pos: 'phrase', ipa: '[il fɛ ʃo ʃɛ vu]', zh: '你家那边热吗？—— 法国人进门常问这句，实际是问「能开窗或开空调吗」，直译会懵' },
+]
+
+const a1Phrase5 = [
+  { _id: 'fa1-51', lesson_id: 'l-a1-p4', lemma: 'Quel temps fait-il aujourd\'hui ?', pos: 'phrase', ipa: '[kɛl tɑ̃ fɛtil odʒœ̃i]', zh: '今天天气怎么样？—— 完整问法，日常也常说 Quel temps fait-il ?' },
+  { _id: 'fa1-52', lesson_id: 'l-a1-p4', lemma: 'Il fait beau.', pos: 'phrase', ipa: '[il fɛ bo]', zh: '天气很好。—— beau 不用于形容人，别对人说 Tu es beau' },
+  { _id: 'fa1-53', lesson_id: 'l-a1-p4', lemma: 'Il fait froid.', pos: 'phrase', ipa: '[il fɛ fʁwa]', zh: '天冷。—— 冬天最常听的一句' },
+  { _id: 'fa1-54', lesson_id: 'l-a1-p4', lemma: 'Il pleut.', pos: 'phrase', ipa: '[il plø]', zh: '下雨了。—— 也可以说 Ça pleut' },
+  { _id: 'fa1-55', lesson_id: 'l-a1-p4', lemma: 'Il neige.', pos: 'phrase', ipa: '[il nɛʒ]', zh: '下雪了。' },
+  { _id: 'fa1-56', lesson_id: 'l-a1-p4', lemma: 'Il fait trop chaud pour sortir.', pos: 'phrase', ipa: '[il fɛ tʁop ʃo puʁ sɔʁtʁi]', zh: '太热了，不想出门。—— 想出门时把 trop 换成 trop froid' },
+  { _id: 'fa1-57', lesson_id: 'l-a1-p4', lemma: 'Il va pleuvoir cet après-midi.', pos: 'phrase', ipa: '[il va pløvwaʁ sɛt apʁɛmidi]', zh: '今天下午会下雨。—— va + 动词不定式表示将来' },
+  { _id: 'fa1-58', lesson_id: 'l-a1-p4', lemma: 'On va aller à la plage.', pos: 'phrase', ipa: '[ɔ̃ va ale a la plaʒ]', zh: '我们去海滩吧。—— 提建议用 On va… 最自然' },
+  { _id: 'fa1-59', lesson_id: 'l-a1-p4', lemma: 'C\'est l\'automne, les feuilles tombent.', pos: 'phrase', ipa: '[sɛ lotomn le føj tɔ̃b]', zh: '秋天到了，叶子在落。feuilles 是 feuille 的复数' },
+  { _id: 'fa1-60', lesson_id: 'l-a1-p4', lemma: 'Il fait cinq degrés.', pos: 'phrase', ipa: '[il fɛ sɛ̃k dəɣʁe]', zh: '五度。法国说温度要带数字，听辨靠 cinq / trois / dix 的开头音' },
+]
+
+const a1Phrase6 = [
+  { _id: 'fa1-61', lesson_id: 'l-a1-p5', lemma: 'Enchanté, ravi de vous rencontrer.', pos: 'phrase', ipa: '[ɑ̃ʃɑ̃te ʁavi də vu ʁɑ̃kɔ̃tʁe]', zh: '很高兴认识您。—— 男性说 ravi，女性说 ravie' },
+  { _id: 'fa1-62', lesson_id: 'l-a1-p5', lemma: 'Ça va ? Et vous, ça va ?', pos: 'phrase', ipa: '[sa va e vu sa va]', zh: '你好吗？您呢？—— 法国人寒暄问的是「身体好吗」，不是「过得怎么样」' },
+  { _id: 'fa1-63', lesson_id: 'l-a1-p5', lemma: 'Je m\'appelle Marie, et toi ?', pos: 'phrase', ipa: '[ʒə mapɛl maʁi e twa]', zh: '我叫玛丽，你呢？—— 用 et toi 而不是 et vous 时，说明对方是同龄人' },
+  { _id: 'fa1-64', lesson_id: 'l-a1-p5', lemma: 'Tu viens d\'où ?', pos: 'phrase', ipa: '[ty vjɛ̃ dø]', zh: '你是哪儿来的？—— 刚认识时比 Où habites-tu 更自然' },
+  { _id: 'fa1-65', lesson_id: 'l-a1-p5', lemma: 'Tu habites à Paris ?', pos: 'phrase', ipa: '[ty abit a paʁi]', zh: '你住在巴黎吗？—— 注意是 habiter à，不是 habiter dans' },
+  { _id: 'fa1-66', lesson_id: 'l-a1-p5', lemma: 'Tu fais quoi dans la vie ?', pos: 'phrase', ipa: '[ty fɛ kwa dɑ̃ la vi]', zh: '你是做什么工作的？—— 日常问职业的固定说法' },
+  { _id: 'fa1-67', lesson_id: 'l-a1-p5', lemma: 'C\'est ta première fois en France ?', pos: 'phrase', ipa: '[sɛ ta prɛmjɛʁ fɑ̃s ɑ̃ fʁɑ̃s]', zh: '这是你第一次来法国吗？—— 可以顺势聊旅游' },
+  { _id: 'fa1-68', lesson_id: 'l-a1-p5', lemma: 'On se revoit demain ?', pos: 'phrase', ipa: '[ɔ̃ sə ʁəvwɛ dəmɛ̃]', zh: '我们明天再见？—— 对刚认识的人用，也可以在道别时提议' },
+  { _id: 'fa1-69', lesson_id: 'l-a1-p5', lemma: 'Tu veux qu\'on prenne un verre ?', pos: 'phrase', ipa: '[ty vø kɔ̃ pʁɛn œ̃ vɛʁ]', zh: '要不要我们去喝一杯？—— verre 在这里是「一杯酒」的委婉说法' },
+  { _id: 'fa1-70', lesson_id: 'l-a1-p5', lemma: 'Bonne soirée, à bientôt !', pos: 'phrase', ipa: '[bɔn swɛʁe a bjɑ̃to]', zh: '祝你晚上愉快，回头见！—— 告别时最常用的一句' },
+]
+
+const a1Phrase7 = [
+  { _id: 'fa1-71', lesson_id: 'l-a1-p6', lemma: 'Bonjour, je suis Henri, c\'est mon premier jour.', pos: 'phrase', ipa: '[bɔ̃ʒuʁ ʒə sɥi ɑ̃ʁi sɛ mɔ̃ prɛmjɛʁ dɔ̃]', zh: '您好，我是亨利，今天是我第一天上班。—— 报名字用 Je m\'appelle 更常见' },
+  { _id: 'fa1-72', lesson_id: 'l-a1-p6', lemma: 'Où est le bureau de M. Dupont ?', pos: 'phrase', ipa: '[u ɛtə byʁɛs də mø dypon]', zh: '杜邦先生的办公室在哪？—— 找人的万能句式' },
+  { _id: 'fa1-73', lesson_id: 'l-a1-p6', lemma: 'Je vous en prie.', pos: 'phrase', ipa: '[ʒə vu ɑ̃ pʁi]', zh: '不客气。/ 请。—— 也可以用来回答对方的感谢' },
+  { _id: 'fa1-74', lesson_id: 'l-a1-p6', lemma: 'Pardon, vous parlez français ?', pos: 'phrase', ipa: '[paʁdɔ̃ vu paʁl frɑ̃sɛ]', zh: '不好意思，您会说法语吗？—— 需要对方重复时用' },
+  { _id: 'fa1-75', lesson_id: 'l-a1-p6', lemma: 'Je n\'ai pas bien compris.', pos: 'phrase', ipa: '[ʒə nɛ pa bjɛ̃ kɔ̃pʁi]', zh: '我没太听懂。—— 比 Je ne comprends pas 委婉' },
+  { _id: 'fa1-76', lesson_id: 'l-a1-p6', lemma: 'Vous voulez le dire en français ?', pos: 'phrase', ipa: '[vu vuz lə diʁ ɑ̃ frɑ̃sɛ]', zh: '您用法语说一下好吗？—— 实在听不懂时的体面请求' },
+  { _id: 'fa1-77', lesson_id: 'l-a1-p6', lemma: 'Je commence à travailler ici.', pos: 'phrase', ipa: '[ʒə kɔ̃mɑ̃s a travaje il]', zh: '我开始在这里工作。—— 也可以说 Je viens de commencer' },
+  { _id: 'fa1-78', lesson_id: 'l-a1-p6', lemma: 'C\'est ma première réunion.', pos: 'phrase', ipa: '[sɛ ma prɛmjɛʁ ʁe.y.niɔ̃]', zh: '这是我第一次开会。' },
+  { _id: 'fa1-79', lesson_id: 'l-a1-p6', lemma: 'Où est la salle de réunion ?', pos: 'phrase', ipa: '[u ɛt la sal də ʁe.y.niɔ̃]', zh: '会议室在哪？—— réunion 的第一个音是 /ʁ/，别念成 /r/' },
+  { _id: 'fa1-80', lesson_id: 'l-a1-p6', lemma: 'Merci pour votre aide.', pos: 'phrase', ipa: '[mɛʁsi puʁ vɔtʁ ɛd]', zh: '谢谢您的帮助。—— 同事之间说 Merci pour ton aide 就够' },
+]
+
+/* V1.1.5 新增内容（A1 词汇 12 课 + 刚需场景 A1/A2 各 4 课）单独成文件，
+   避免这个文件继续膨胀；来源见 seed-content-v115.js 头部说明。 */
+const { lessonsV115, flashcardsV115 } = require('./seed-content-v115')
+
+/* V1.1.5 发版前的数据归并：把只存在于云端 seed JSON 的 140 张卡搬回运行时并按主题归位，
+   同时新增 15 门课程（A1 句式 3 门 + A2 词卡 9 门 + A2 句式 3 门）。
+   背景与归位说明见 seed-content-v115-merge.js 头部。 */
+const { lessonsV115Merge, flashcardsV115Merge } = require('./seed-content-v115-merge')
+
 const extendedFlashcards = [
   ...a1Vocab, ...a1Phrase,
+  ...a1Phrase2, ...a1Phrase3, ...a1Phrase4,
+  ...a1Phrase5, ...a1Phrase6, ...a1Phrase7,
   ...a2Vocab, ...a2Phrase,
   ...b1Vocab, ...b1Phrase,
   ...b2Vocab, ...b2Phrase,
+  ...flashcardsV115,
+  ...flashcardsV115Merge,
 ]
 
-module.exports = { extendedLessons, extendedFlashcards }
+module.exports = {
+  extendedLessons: extendedLessons.concat(lessonsV115, lessonsV115Merge),
+  extendedFlashcards,
+}

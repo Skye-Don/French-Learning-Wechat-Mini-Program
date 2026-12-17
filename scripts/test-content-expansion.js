@@ -38,17 +38,17 @@ console.log('\n[2] 词卡 seed')
 const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/seed/flashcards.json'), 'utf8'))
 const cBy = {}
 cards.forEach((c) => { const k = `${c.level}/${c.column}`; cBy[k] = (cBy[k] || 0) + 1 })
-ok('词卡总数 270', cards.length === 270, `实际 ${cards.length}`)
-ok('A1 word 76（原26+50）', cBy['A1/word'] === 76, `实际 ${cBy['A1/word']}`)
-ok('A2 word 76（原26+50）', cBy['A2/word'] === 76, `实际 ${cBy['A2/word']}`)
-ok('A1 phrase 30（原10+20）', cBy['A1/phrase'] === 30, `实际 ${cBy['A1/phrase']}`)
-ok('A2 phrase 30（原10+20）', cBy['A2/phrase'] === 30, `实际 ${cBy['A2/phrase']}`)
+ok('词卡总数 530', cards.length === 530, `实际 ${cards.length}`)
+ok('A1 word 196（原 76 + V1.1.5 补 120）', cBy['A1/word'] === 196, `实际 ${cBy['A1/word']}`)
+ok('A2 word 76（原 76）', cBy['A2/word'] === 76, `实际 ${cBy['A2/word']}`)
+ok('A1 phrase 130（原 30 + 上轮场景 60 + 本轮场景 40）', cBy['A1/phrase'] === 130, `实际 ${cBy['A1/phrase']}`)
+ok('A2 phrase 70（原 30 + 本轮场景 40）', cBy['A2/phrase'] === 70, `实际 ${cBy['A2/phrase']}`)
 // 新增卡字段完整（原有 seed 存在跨等级合理重复，如 un billet 在 A1/A2 释义不同，故只校验新增卡内唯一）
-const fresh = cards.filter((c) => /^fa[12]-[wp]\d/.test(c._id))
+const fresh = cards.filter((c) => /^fa[12]-[wps](-|\d)/.test(c._id))
 const freshLemmas = fresh.map((c) => c.lemma.trim().toLowerCase())
 ok('新增卡 lemma 无重复', new Set(freshLemmas).size === freshLemmas.length,
   `重复 ${freshLemmas.length - new Set(freshLemmas).size} 条`)
-ok('新增 140 条扩充卡', fresh.length === 140, `实际 ${fresh.length}`)
+ok('扩充卡 340 条（旧 140 + V1.1.5 新增 200）', fresh.length === 340, `实际 ${fresh.length}`)
 ok('新增卡字段完整', fresh.every((c) => c._id && c.lemma && c.ipa && c.zh && c.level && c.column))
 
 /* ---------- 3. TTS manifest ---------- */
@@ -57,10 +57,10 @@ const mpath = path.join(ROOT, 'assets/audio-temp/manifest.json')
 if (fs.existsSync(mpath)) {
   const m = JSON.parse(fs.readFileSync(mpath, 'utf8'))
   const grammar = m.grammar || []
-  const newcards = (m.cards || []).filter((c) => /^fa[12]-[wp]\d/.test(c._id))
+  const newcards = (m.cards || []).filter((c) => /^fa[12]-[wp]\d/.test(c._id))  // 仅统计已有 TTS 音频的旧批
   ok('语法例句音频 ≥ 100 条', grammar.length >= 100, `实际 ${grammar.length}`)
   ok('语法例句记录字段完整', grammar.every((g) => g.lv && g.t && typeof g.idx === 'number' && g.ex && g.file))
-  ok('新增词卡音频 140 条', newcards.length === 140, `实际 ${newcards.length}`)
+  ok('已有 TTS 音频的扩充卡 140 条', newcards.length === 140, `实际 ${newcards.length}`)
   // 音频文件真实存在
   const audioDir = path.join(ROOT, 'assets/audio-temp')
   const gExist = grammar.filter((g) => fs.existsSync(path.join(audioDir, g.file))).length

@@ -40,7 +40,7 @@
       class="chip lvchip {{item.code ? 'lvchip--' + item.code : 'chip--all'}} {{level === item.code ? 'chip--lvOn' : ''}}"
       data-level="{{item.code}}"
       bindtap="onPickLevel"
-    ><text wx:if="{{item.icon}}" class="chip__ico">◉</text>{{item.label}}</view>
+    ><image wx:if="{{item.icon && level !== item.code}}" class="chip__ico-img" src="/assets/icons/func/icon-func-all@3x.png" mode="aspectFit" /><image wx:elif="{{item.icon}}" class="chip__ico-img chip__ico-img--on" src="/assets/icons/func/icon-func-all-on@3x.png" mode="aspectFit" />{{item.label}}</view>
   </scroll-view>
 
   <view class="px mt-3">
@@ -78,7 +78,7 @@
 
     <empty-state
       wx:else
-      icon="⌕"
+      iconSrc="/assets/icons/func/icon-func-search@3x.png"
       text="没有符合条件的语料"
       hint="换个筛选条件，或去后台采编一条真实语料"
     />

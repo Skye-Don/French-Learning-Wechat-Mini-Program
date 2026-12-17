@@ -8,6 +8,9 @@
       data-path="{{item.pagePath}}"
       bindtap="onSwitch"
     >
+      <view class="tab__icoWrap">
+        <image class="tab__ico" src="{{selected === index ? item.iconOn : item.icon}}" mode="aspectFit" />
+      </view>
       <view class="tab__text">{{item.text}}</view>
       <view class="tab__bar"></view>
     </view>

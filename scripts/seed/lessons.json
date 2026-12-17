@@ -159,5 +159,354 @@
     "subtitle": "B2 高级立场表达（下）",
     "card_count": 10,
     "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p1",
+    "level": "A1",
+    "order": 5,
+    "title": "À la boulangerie",
+    "subtitle": "A1 面包店与早市 · 10 条",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p2",
+    "level": "A1",
+    "order": 6,
+    "title": "En ville",
+    "subtitle": "A1 问路与城市生活 · 12 条",
+    "card_count": 12,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p3",
+    "level": "A1",
+    "order": 7,
+    "title": "Chez moi",
+    "subtitle": "A1 家里与日常安排 · 10 条",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p4",
+    "level": "A1",
+    "order": 8,
+    "title": "Le temps qu'il fait",
+    "subtitle": "A1 天气与四季 · 10 条",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p5",
+    "level": "A1",
+    "order": 9,
+    "title": "Faire connaissance",
+    "subtitle": "A1 认识新朋友 · 10 条",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p6",
+    "level": "A1",
+    "order": 10,
+    "title": "Premier jour au bureau",
+    "subtitle": "A1 上班第一周 · 10 条",
+    "card_count": 10,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-v1",
+    "level": "A1",
+    "order": 11,
+    "title": "Identité & présentation",
+    "subtitle": "A1 身份与介绍 · 16 个词",
+    "card_count": 16
+  },
+  {
+    "_id": "l-a1-v2",
+    "level": "A1",
+    "order": 12,
+    "title": "La famille",
+    "subtitle": "A1 家庭与亲戚 · 16 个词",
+    "card_count": 16
+  },
+  {
+    "_id": "l-a1-v3",
+    "level": "A1",
+    "order": 13,
+    "title": "Nourriture & boissons",
+    "subtitle": "A1 食物与饮品 · 17 个词",
+    "card_count": 17
+  },
+  {
+    "_id": "l-a1-v4",
+    "level": "A1",
+    "order": 14,
+    "title": "Argent & achats",
+    "subtitle": "A1 金钱与购物 · 15 个词",
+    "card_count": 15
+  },
+  {
+    "_id": "l-a1-v5",
+    "level": "A1",
+    "order": 15,
+    "title": "Temps & dates",
+    "subtitle": "A1 时间与日期 · 20 个词",
+    "card_count": 20
+  },
+  {
+    "_id": "l-a1-v6",
+    "level": "A1",
+    "order": 16,
+    "title": "Logement & maison",
+    "subtitle": "A1 居住与家里 · 13 个词",
+    "card_count": 13
+  },
+  {
+    "_id": "l-a1-v7",
+    "level": "A1",
+    "order": 17,
+    "title": "Les transports",
+    "subtitle": "A1 交通与出行 · 16 个词",
+    "card_count": 16
+  },
+  {
+    "_id": "l-a1-v8",
+    "level": "A1",
+    "order": 18,
+    "title": "Santé & corps",
+    "subtitle": "A1 健康与身体 · 14 个词",
+    "card_count": 14
+  },
+  {
+    "_id": "l-a1-v9",
+    "level": "A1",
+    "order": 19,
+    "title": "Travail & activités",
+    "subtitle": "A1 工作与日常 · 13 个词",
+    "card_count": 13
+  },
+  {
+    "_id": "l-a1-v10",
+    "level": "A1",
+    "order": 20,
+    "title": "Nature & météo",
+    "subtitle": "A1 自然与天气 · 10 个词",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-v11",
+    "level": "A1",
+    "order": 21,
+    "title": "Nombres & quantités",
+    "subtitle": "A1 数字 1–10 · 10 个词",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-v12",
+    "level": "A1",
+    "order": 22,
+    "title": "Vêtements & couleurs",
+    "subtitle": "A1 衣物与颜色 · 10 个词",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-p7",
+    "level": "A1",
+    "order": 23,
+    "title": "À la poste",
+    "subtitle": "A1 邮局：寄信与邮票 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-p8",
+    "level": "A1",
+    "order": 24,
+    "title": "Chez le médecin",
+    "subtitle": "A1 看医生：说症状 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-p9",
+    "level": "A1",
+    "order": 25,
+    "title": "À la banque",
+    "subtitle": "A1 银行：取钱与换汇 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-p10",
+    "level": "A1",
+    "order": 26,
+    "title": "Chercher un logement",
+    "subtitle": "A1 找住处：看房问价 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a2-p1",
+    "level": "A2",
+    "order": 5,
+    "title": "À la poste : envois et services",
+    "subtitle": "A2 邮局：挂号、保价与查件 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a2-p2",
+    "level": "A2",
+    "order": 6,
+    "title": "À l'hôpital : le parcours de soins",
+    "subtitle": "A2 就医：挂号、检查与病假条 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a2-p3",
+    "level": "A2",
+    "order": 7,
+    "title": "À la banque : compte et virements",
+    "subtitle": "A2 银行：开户、转账与对账单 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a2-p4",
+    "level": "A2",
+    "order": 8,
+    "title": "Signer un bail : propriétaire et dépôt",
+    "subtitle": "A2 租房：签约、押金与租约 · 10 条",
+    "card_count": 10
+  },
+  {
+    "_id": "l-a1-p11",
+    "level": "A1",
+    "order": 27,
+    "title": "Premiers échanges",
+    "subtitle": "A1 打招呼与自我介绍 · 9 条",
+    "card_count": 9,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p12",
+    "level": "A1",
+    "order": 28,
+    "title": "Au café et au restaurant",
+    "subtitle": "A1 咖啡馆与餐厅 · 5 条",
+    "card_count": 5,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a1-p13",
+    "level": "A1",
+    "order": 29,
+    "title": "Bonnes occasions",
+    "subtitle": "A1 节日与祝福 · 4 条",
+    "card_count": 4,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v1",
+    "level": "A2",
+    "order": 9,
+    "title": "Administration & démarches",
+    "subtitle": "A2 办事流程与材料 · 6 个词",
+    "card_count": 6,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v2",
+    "level": "A2",
+    "order": 10,
+    "title": "Logement : location & entretien",
+    "subtitle": "A2 租房与维修 · 6 个词",
+    "card_count": 6,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v3",
+    "level": "A2",
+    "order": 11,
+    "title": "Travail et études",
+    "subtitle": "A2 求职与学业 · 6 个词",
+    "card_count": 6,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v4",
+    "level": "A2",
+    "order": 12,
+    "title": "Voyager et s'organiser",
+    "subtitle": "A2 出行与预订 · 6 个词",
+    "card_count": 6,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v5",
+    "level": "A2",
+    "order": 13,
+    "title": "Santé : symptômes et médicaments",
+    "subtitle": "A2 症状与用药 · 5 个词",
+    "card_count": 5,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v6",
+    "level": "A2",
+    "order": 14,
+    "title": "Argent et achats",
+    "subtitle": "A2 付款与换货 · 5 个词",
+    "card_count": 5,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v7",
+    "level": "A2",
+    "order": 15,
+    "title": "Loisirs et culture",
+    "subtitle": "A2 休闲与文化 · 5 个词",
+    "card_count": 5,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v8",
+    "level": "A2",
+    "order": 16,
+    "title": "Météo et saisons",
+    "subtitle": "A2 天气与季节 · 5 个词",
+    "card_count": 5,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-v9",
+    "level": "A2",
+    "order": 17,
+    "title": "Habitudes et opinions",
+    "subtitle": "A2 习惯与看法 · 6 个词",
+    "card_count": 6,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-p5",
+    "level": "A2",
+    "order": 18,
+    "title": "En magasin et au comptoir",
+    "subtitle": "A2 商店与柜台 · 7 条",
+    "card_count": 7,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-p6",
+    "level": "A2",
+    "order": 19,
+    "title": "Sortir et se retrouver",
+    "subtitle": "A2 出门与约见 · 7 条",
+    "card_count": 7,
+    "corpus_ids": []
+  },
+  {
+    "_id": "l-a2-p7",
+    "level": "A2",
+    "order": 20,
+    "title": "Le temps et les limites",
+    "subtitle": "A2 时间与局限 · 6 条",
+    "card_count": 6,
+    "corpus_ids": []
   }
 ]

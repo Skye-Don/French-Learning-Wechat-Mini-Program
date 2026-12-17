@@ -53,7 +53,7 @@ Page({
     const modules = [
       {
         key: 'pronunciation',
-        icon: 'Aa',
+        icon: '/assets/icons/module/icon-module-pronunciation@3x.png',
         title: '发音',
         zh: 'Prononciation',
         desc: '26 个字母 + 33 条组合音规则',
@@ -63,7 +63,7 @@ Page({
       },
       {
         key: 'words',
-        icon: 'M',
+        icon: '/assets/icons/module/icon-module-words@3x.png',
         title: '背单词',
         zh: 'Mots',
         desc: '闪卡 · 翻转记忆',
@@ -72,7 +72,7 @@ Page({
       },
       {
         key: 'phrases',
-        icon: 'E',
+        icon: '/assets/icons/module/icon-module-phrases@3x.png',
         title: '学表达',
         zh: 'Expressions',
         desc: '地道表达 · 整句记忆',
@@ -81,7 +81,7 @@ Page({
       },
       {
         key: 'grammar',
-        icon: 'Gr',
+        icon: '/assets/icons/module/icon-module-grammar@3x.png',
         title: '学语法',
         zh: 'Grammaire',
         desc: '讲解 + 例句 + 练习',
