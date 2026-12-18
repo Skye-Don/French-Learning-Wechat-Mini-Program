@@ -6,7 +6,7 @@
     <view class="skeleton mt-3" style="height:200rpx;border-radius:32rpx;"></view>
   </view>
 
-  <empty-state wx:elif="{{!corpus}}" icon="⌕" text="这条语料不存在或已下架" hint="可能被归档了，去列表看看别的" />
+  <empty-state wx:elif="{{!corpus}}" iconSrc="/assets/icons/func/icon-func-search@3x.png" text="这条语料不存在或已下架" hint="可能被归档了，去列表看看别的" />
 
   <block wx:else>
     <!-- 主卡 -->
@@ -28,15 +28,17 @@
 
         <view class="main__tools">
           <view class="tool" bindtap="toggleAudio">
-            <view class="tool__icon {{playing ? 'tool__icon--on' : ''}}">{{playing ? '❚❚' : '▶'}}</view>
+            <view class="tool__icon {{playing ? 'tool__icon--on' : ''}}">
+              <image class="tool__img" src="{{playing ? '/assets/icons/func/icon-func-pause@3x.png' : '/assets/icons/func/icon-func-play@3x.png'}}" mode="aspectFit" />
+            </view>
             <view class="tool__label">{{hasAudio ? (playing ? '暂停' : '播放原文') : '暂无录音'}}</view>
           </view>
           <view class="tool" bindtap="copyText">
-            <view class="tool__icon">⎘</view>
+            <view class="tool__icon"><image class="tool__img" src="/assets/icons/func/icon-func-copy@3x.png" mode="aspectFit" /></view>
             <view class="tool__label">复制</view>
           </view>
           <view class="tool" bindtap="toggleTranslation">
-            <view class="tool__icon">{{showTranslation ? '◉' : '◎'}}</view>
+            <view class="tool__icon"><image class="tool__img" src="/assets/icons/func/icon-func-translate@3x.png" mode="aspectFit" /></view>
             <view class="tool__label">译文</view>
           </view>
         </view>

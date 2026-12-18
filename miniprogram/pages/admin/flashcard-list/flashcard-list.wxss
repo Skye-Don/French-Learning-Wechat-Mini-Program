@@ -150,9 +150,11 @@
 .fabnew--press {
   transform: scale(.95);
 }
-.fabnew__plus {
-  font-size: 32rpx;
-  line-height: 1;
+/* 加号图标：Icon Set v1.2 · icon-func-plus-on（深蓝底白版） */
+.fabnew__plus-img {
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
 }
 
 /* ============================================================

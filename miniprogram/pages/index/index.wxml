@@ -74,7 +74,7 @@
 
     <empty-state
       wx:else
-      icon="✎"
+      iconSrc="/assets/icons/func/icon-func-cards@3x.png"
       text="今天还没有推荐语料"
       hint="去后台添加第一条真实语料，学生端会自动出现"
     />
@@ -131,5 +131,5 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.0</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
 </view>

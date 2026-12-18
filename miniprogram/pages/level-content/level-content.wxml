@@ -34,7 +34,7 @@
         hover-class="mod--press"
         hover-stay-time="80"
       >
-        <view class="mod__i serif">{{item.icon}}</view>
+        <view class="mod__i"><image class="mod__img" src="{{item.icon}}" mode="aspectFit" /></view>
         <view class="mod__m">
           <view class="mod__t">
             <text>{{item.title}}</text>

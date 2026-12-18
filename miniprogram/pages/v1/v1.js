@@ -14,6 +14,8 @@
 const api = require('../../services/api')
 const D = require('../../services/v1-data')
 const audioPlayer = require('../../utils/audio')
+const { normalize, same } = require('../../utils/normalize')
+const { levelIcon } = require('../../utils/level-icon')
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2']
 const LV_META = {
@@ -58,6 +60,7 @@ Page({
     exIndex: 0,
     exAnswers: {},          // { idx: value }
     exChecked: false,
+    exOk: false,            // 当前题判定结果（归一化比较后），供 WXML 使用
     exDraft: '',
     exResult: null,
 
@@ -113,6 +116,7 @@ Page({
       const unlocked = idx <= claimIdx
       return {
         code,
+        icon: levelIcon(code),          // 等级图标（4 刻度柱），徽章里与字母并排
         ...LV_META[code],
         unlocked,
         statusText: unlocked ? (idx === 0 ? '免测试 · 直接开始' : '已解锁') : '未解锁 · 需测试',
@@ -187,7 +191,7 @@ Page({
     // 统一判分：只在本页内存里算，绝不写库
     let correct = 0
     const list = bank.map((q, i) => {
-      const ok = answers[i] === q.answer
+      const ok = same(answers[i], q.answer)
       if (ok) correct++
       return { q: q.q, zh: q.zh, options: q.options, answer: q.answer, mine: answers[i] || '', ok, ex: q.ex, idx: i }
     })
@@ -278,7 +282,7 @@ Page({
 
   /* ---------- 配套练习（5 题） ---------- */
   startExercise() {
-    this.setData({ exIndex: 0, exAnswers: {}, exDraft: '', exChecked: false, exResult: null })
+    this.setData({ exIndex: 0, exAnswers: {}, exDraft: '', exChecked: false, exOk: false, exResult: null })
   },
   chooseEx(e) {
     if (this.data.exChecked) return
@@ -290,12 +294,18 @@ Page({
     const q = this.data.exercises[this.data.exIndex]
     const val = q.type === 'Fill' ? this.data.exDraft.trim() : (this.data.exAnswers[this.data.exIndex] || '')
     if (!val) { this.toast('Veuillez répondre · 请先作答'); return }
-    this.setData({ exAnswers: { ...this.data.exAnswers, [this.data.exIndex]: val }, exChecked: true })
+    // 归一化比较：省音场景下 j'allais ≡ allais，学生填词干也算对
+    const ok = same(val, q.answer)
+    this.setData({
+      exAnswers: { ...this.data.exAnswers, [this.data.exIndex]: val },
+      exChecked: true,
+      exOk: ok,
+    })
   },
   nextEx() {
     const i = this.data.exIndex
     if (i < this.data.exercises.length - 1) {
-      this.setData({ exIndex: i + 1, exDraft: '', exChecked: false })
+      this.setData({ exIndex: i + 1, exDraft: '', exChecked: false, exOk: false })
     } else {
       this.finishExercise()
     }
@@ -303,7 +313,7 @@ Page({
   finishExercise() {
     const { exercises, exAnswers } = this.data
     let correct = 0
-    exercises.forEach((q, i) => { if (exAnswers[i] === q.answer) correct++ })
+    exercises.forEach((q, i) => { if (same(exAnswers[i], q.answer)) correct++ })
     this.setData({ exResult: { correct, total: exercises.length }, view: 'exerciseSummary' })
   },
   backToDone() {

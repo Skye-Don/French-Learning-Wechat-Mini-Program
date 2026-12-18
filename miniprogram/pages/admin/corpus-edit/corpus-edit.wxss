@@ -138,7 +138,8 @@
   justify-content: center;
   gap: 6rpx;
 }
-.media__plus { font-size: 34rpx; color: var(--c-blue); line-height: 1; }
+/* 加号图标：Icon Set v1.2 · icon-func-plus（浅底深蓝版） */
+.media__plus-img { width: 34rpx; height: 34rpx; flex-shrink: 0; }
 .media__hint { font-size: 18rpx; color: var(--c-ink-2); }
 .media__hint2 { font-size: 16rpx; color: var(--c-ink-3); }
 .media__add--press { background: var(--c-blue-soft); }

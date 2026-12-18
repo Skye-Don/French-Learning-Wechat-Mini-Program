@@ -4,7 +4,7 @@
   <!-- 搜索：确认后必有反馈 -->
   <view class="px">
     <view class="search">
-      <text class="search__icon">⌕</text>
+      <image class="search__icon" src="/assets/icons/func/icon-func-search@3x.png" mode="aspectFit" />
       <input
         class="search__input"
         placeholder="Rechercher un texte"
@@ -149,7 +149,7 @@
 
     <!-- 搜索无结果：明确的法语空状态，而不是静默 -->
     <view wx:elif="{{keyword}}" class="nores">
-      <view class="nores__ring">⌕</view>
+      <view class="nores__ring"><image class="nores__ico" src="/assets/icons/func/icon-func-search@3x.png" mode="aspectFit" /></view>
       <view class="nores__fr serif">Aucun résultat</view>
       <view class="nores__zh">Aucun corpus pour « {{keyword}} »</view>
       <view class="nores__tip">Essayez un seul mot-clé ou le statut « Tous ».</view>
@@ -157,7 +157,7 @@
     </view>
 
     <view wx:else class="nores">
-      <view class="nores__ring">◻</view>
+      <view class="nores__ring"><image class="nores__ico" src="/assets/icons/func/icon-func-empty@3x.png" mode="aspectFit" /></view>
       <view class="nores__fr serif">Aucun élément</view>
       <view class="nores__zh">Aucun corpus pour ce statut</view>
       <view class="nores__btn" catchtap="goNew" hover-class="nores__btn--press">Créer un corpus</view>
@@ -167,7 +167,7 @@
   <!-- 新建入口：挪进流程末尾，不再悬浮遮挡操作按钮 -->
   <view class="px mt-4">
     <view class="newbtn" catchtap="goNew" hover-class="newbtn--press" hover-stay-time="60">
-      <text class="newbtn__plus">＋</text>
+      <image class="newbtn__plus-img" src="/assets/icons/func/icon-func-plus@3x.png" mode="aspectFit" />
       <text class="newbtn__fr">Nouveau corpus</text>
       <text class="newbtn__zh">Nouveau corpus</text>
     </view>

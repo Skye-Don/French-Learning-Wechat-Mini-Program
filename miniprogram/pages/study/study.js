@@ -1,4 +1,5 @@
 const api = require('../../services/api')
+const { levelIcon } = require('../../utils/level-icon')
 
 /**
  * 学习 Tab —— 等级入口页（V1.1.3 重构）
@@ -63,6 +64,7 @@ Page({
       nextLevel: curIdx < LEVELS.length - 1 ? LEVELS[curIdx + 1] : '',
       levelCards: LEVELS.map((code, i) => ({
         code,
+        icon: levelIcon(code),          // 等级图标（4 刻度柱），徽章里与字母并排
         ...(LEVEL_META[code] || {}),
         state: i < curIdx ? 'done' : (i === curIdx ? 'current' : 'next'),
         stateText: i < curIdx ? '已通过' : (i === curIdx ? '当前水平' : '未解锁'),

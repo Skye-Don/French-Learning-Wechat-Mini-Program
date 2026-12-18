@@ -45,6 +45,8 @@
   justify-content: center;
 }
 .tool__icon--on { background: var(--c-blue); color: #fff; }
+/* 工具图标：播放/暂停/复制/译文，图标自带颜色（深蓝版 / 白版） */
+.tool__img { width: 28rpx; height: 28rpx; }
 .tool__label { font-size: 22rpx; color: var(--c-ink-2); }
 
 .main__zh {

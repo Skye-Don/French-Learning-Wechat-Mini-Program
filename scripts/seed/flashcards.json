@@ -750,6 +750,606 @@
     "level": "A1"
   },
   {
+    "_id": "fa1-21",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Une baguette, s'il vous plaît.",
+    "pos": "phrase",
+    "ipa": "[yn bagɛt sil vu plɛ]",
+    "zh": "一根法棍，谢谢。—— 法棍是主食，出门顺手带一根",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-22",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Je voudrais un croissant, s'il vous plaît.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ œ̃ kʁwasɑ̃ sil vu plɛ]",
+    "zh": "我想要一个可颂，谢谢。—— 拼写是 croissant，不是 crescent（月牙）",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-23",
+    "lesson_id": "l-a1-p1",
+    "lemma": "C'est combien le kilo ?",
+    "pos": "phrase",
+    "ipa": "[sɛ kɔ̃bjɛ̃ lə kilo]",
+    "zh": "一公斤多少钱？—— 买散装奶酪、火腿时用",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-24",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Je prends aussi deux baguettes.",
+    "pos": "phrase",
+    "ipa": "[ʒə pʁɑ̃ osi dø bagɛt]",
+    "zh": "我还要另外两根法棍。—— aussi 是「也、还」，追加点单最自然",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-25",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Vous avez du pain de campagne ?",
+    "pos": "phrase",
+    "ipa": "[vuz ave dy pɛ̃ də kɑ̃paɲ]",
+    "zh": "你们有乡村面包吗？—— 带壳的乡村长棍，比普通法棍更硬更香",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-26",
+    "lesson_id": "l-a1-p1",
+    "lemma": "C'est tout, merci.",
+    "pos": "phrase",
+    "ipa": "[sɛ tu mɛʁsi]",
+    "zh": "就这些，谢谢。—— 法国人结账说「就这些」，不会说「我要这个那个」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-27",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Je peux payer en espèces ?",
+    "pos": "phrase",
+    "ipa": "[ʒə pø peje ɑ̃n espɛs]",
+    "zh": "我可以付现金吗？—— 现在小店也刷卡，但问一句不吃亏",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-28",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Il me faut deux baguettes pour ce soir.",
+    "pos": "phrase",
+    "ipa": "[il mə fo dø bagɛt puʁ sə nwaʁ]",
+    "zh": "我今晚需要两根法棍。—— pour ce soir 是说明用途的固定说法",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-29",
+    "lesson_id": "l-a1-p1",
+    "lemma": "La boulangerie est fermée le lundi.",
+    "pos": "phrase",
+    "ipa": "[la bulɑ̃ʒʁi ɛ fɛʁme lə ləndi]",
+    "zh": "面包店周一休息。—— 法国很多店周一或周日休息，新手最容易踩的坑",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-30",
+    "lesson_id": "l-a1-p1",
+    "lemma": "Ils sont encore frais, ces pains.",
+    "pos": "phrase",
+    "ipa": "[il sɔ̃t ɑ̃kɔ̃ fʁɛ sɛ pɛ̃]",
+    "zh": "这些面包还新鲜。—— 说的是面包，不是「他们」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-31",
+    "lesson_id": "l-a1-p2",
+    "lemma": "C'est loin d'ici ?",
+    "pos": "phrase",
+    "ipa": "[sɛ lwɛ̃ dis]",
+    "zh": "离这儿远吗？—— 问距离最省事的一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-32",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Je cherche la gare.",
+    "pos": "phrase",
+    "ipa": "[ʒə ʃəʁʃ la gaʁ]",
+    "zh": "我在找火车站。—— 地铁站要说 la station de métro",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-33",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Vous pouvez me l'indiquer ?",
+    "pos": "phrase",
+    "ipa": "[vu pøv mə lɛ̃dikate]",
+    "zh": "您能指给我吗？—— 比 Où est… 礼貌，对陌生人用",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-34",
+    "lesson_id": "l-a1-p2",
+    "lemma": "C'est à droite ou à gauche ?",
+    "pos": "phrase",
+    "ipa": "[sɛ a dʁwat u a ɡwat]",
+    "zh": "在右边还是左边？—— 听不清对方指路时，用这句反问",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-35",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Il y a un métro ici ?",
+    "pos": "phrase",
+    "ipa": "[il jœ̃ metʁo isi]",
+    "zh": "这附近有地铁吗？—— 对方只会回答 oui 或 non",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-36",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Je suis perdu, excusez-moi.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi pɛʁdy ɛkskyze mwa]",
+    "zh": "我迷路了，不好意思。—— 实在找不到路时的开场白",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-37",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Combien de temps faut-il pour y aller ?",
+    "pos": "phrase",
+    "ipa": "[kɔ̃bjɛ̃ də tɑ̃ fœtil puʁ ja ale]",
+    "zh": "去那里要多久？—— 用 de + 动词不定式，不用 infinitif 单独开头",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-38",
+    "lesson_id": "l-a1-p2",
+    "lemma": "On peut marcher ?",
+    "pos": "phrase",
+    "ipa": "[ɔ̃ pø maʃe]",
+    "zh": "可以走过去吗？—— 问距离近不近、能不能步行过去",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-39",
+    "lesson_id": "l-a1-p2",
+    "lemma": "C'est quel arrêt ?",
+    "pos": "phrase",
+    "ipa": "[sɛ kɛl aʁɔʁ]",
+    "zh": "哪一站？—— 问公交或地铁的站名",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-40",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Attention, le train arrive.",
+    "pos": "phrase",
+    "ipa": "[ɑ̃tɑ̃sjɔ̃ lə tʁɛ̃ aʁiv]",
+    "zh": "小心，火车进站了。—— 既能提醒人，也是站台上的广播常句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-41",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Je suis chez moi.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi ʃɛ mwa]",
+    "zh": "我在家。—— 接电话时最常用的一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-42",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Tu es libre ce soir ?",
+    "pos": "phrase",
+    "ipa": "[ty e libʁ sə nwaʁ]",
+    "zh": "你今晚有空吗？—— 先问空闲，再约人",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-43",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Je rentre du travail.",
+    "pos": "phrase",
+    "ipa": "[ʒə ʁɑ̃tʁ dy tʁavaj]",
+    "zh": "我下班回来了。—— 也可以理解成「我到家了」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-44",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Il faut que je fasse les courses.",
+    "pos": "phrase",
+    "ipa": "[il fo kə ʒə fas le kɔʁs]",
+    "zh": "我得去买东西了。—— 强调语气，比 Je dois faire… 更有紧迫感",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-45",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Tu veux un café ?",
+    "pos": "phrase",
+    "ipa": "[ty vø œ̃ kafe]",
+    "zh": "你要杯咖啡吗？—— 到朋友家坐下第一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-46",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Je suis fatigué, je vais me reposer.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi fatiɡe ʒə vɛ mə ʁəpoze]",
+    "zh": "我累了，要歇一会儿。—— 也可以只说 Je suis fatigué",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-47",
+    "lesson_id": "l-a1-p3",
+    "lemma": "On dîne ensemble ?",
+    "pos": "phrase",
+    "ipa": "[ɔ̃ din ɑ̃sɔ̃bl]",
+    "zh": "我们一起吃晚饭吗？—— 法语一天三餐都有专名：déjeuner / dîner / souper",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-48",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Je peux te prêter ce livre ?",
+    "pos": "phrase",
+    "ipa": "[ʒə pø tə pʁete sə livʁ]",
+    "zh": "这本书我能借你吗？—— prêter 是「借出」，emprunter 才是「借入」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-49",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Il fait froid chez moi.",
+    "pos": "phrase",
+    "ipa": "[il fɛ fʁwa ʃɛ mwa]",
+    "zh": "我家这边有点冷。—— 在别人家说这句，语气像在抱怨",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-50",
+    "lesson_id": "l-a1-p3",
+    "lemma": "Il fait chaud chez vous ?",
+    "pos": "phrase",
+    "ipa": "[il fɛ ʃo ʃɛ vu]",
+    "zh": "你家那边热吗？—— 法国人进门常问这句，实际是问「能开窗或开空调吗」，直译会懵",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-51",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Quel temps fait-il aujourd'hui ?",
+    "pos": "phrase",
+    "ipa": "[kɛl tɑ̃ fɛtil odʒœ̃i]",
+    "zh": "今天天气怎么样？—— 完整问法，日常也常说 Quel temps fait-il ?",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-52",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il fait beau.",
+    "pos": "phrase",
+    "ipa": "[il fɛ bo]",
+    "zh": "天气很好。—— beau 不用于形容人，别对人说 Tu es beau",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-53",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il fait froid.",
+    "pos": "phrase",
+    "ipa": "[il fɛ fʁwa]",
+    "zh": "天冷。—— 冬天最常听的一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-54",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il pleut.",
+    "pos": "phrase",
+    "ipa": "[il plø]",
+    "zh": "下雨了。—— 也可以说 Ça pleut",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-55",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il neige.",
+    "pos": "phrase",
+    "ipa": "[il nɛʒ]",
+    "zh": "下雪了。",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-56",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il fait trop chaud pour sortir.",
+    "pos": "phrase",
+    "ipa": "[il fɛ tʁop ʃo puʁ sɔʁtʁi]",
+    "zh": "太热了，不想出门。—— 想出门时把 trop 换成 trop froid",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-57",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il va pleuvoir cet après-midi.",
+    "pos": "phrase",
+    "ipa": "[il va pløvwaʁ sɛt apʁɛmidi]",
+    "zh": "今天下午会下雨。—— va + 动词不定式表示将来",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-58",
+    "lesson_id": "l-a1-p4",
+    "lemma": "On va aller à la plage.",
+    "pos": "phrase",
+    "ipa": "[ɔ̃ va ale a la plaʒ]",
+    "zh": "我们去海滩吧。—— 提建议用 On va… 最自然",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-59",
+    "lesson_id": "l-a1-p4",
+    "lemma": "C'est l'automne, les feuilles tombent.",
+    "pos": "phrase",
+    "ipa": "[sɛ lotomn le føj tɔ̃b]",
+    "zh": "秋天到了，叶子在落。feuilles 是 feuille 的复数",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-60",
+    "lesson_id": "l-a1-p4",
+    "lemma": "Il fait cinq degrés.",
+    "pos": "phrase",
+    "ipa": "[il fɛ sɛ̃k dəɣʁe]",
+    "zh": "五度。法国说温度要带数字，听辨靠 cinq / trois / dix 的开头音",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-61",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Enchanté, ravi de vous rencontrer.",
+    "pos": "phrase",
+    "ipa": "[ɑ̃ʃɑ̃te ʁavi də vu ʁɑ̃kɔ̃tʁe]",
+    "zh": "很高兴认识您。—— 男性说 ravi，女性说 ravie",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-62",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Ça va ? Et vous, ça va ?",
+    "pos": "phrase",
+    "ipa": "[sa va e vu sa va]",
+    "zh": "你好吗？您呢？—— 法国人寒暄问的是「身体好吗」，不是「过得怎么样」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-63",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Je m'appelle Marie, et toi ?",
+    "pos": "phrase",
+    "ipa": "[ʒə mapɛl maʁi e twa]",
+    "zh": "我叫玛丽，你呢？—— 用 et toi 而不是 et vous 时，说明对方是同龄人",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-64",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Tu viens d'où ?",
+    "pos": "phrase",
+    "ipa": "[ty vjɛ̃ dø]",
+    "zh": "你是哪儿来的？—— 刚认识时比 Où habites-tu 更自然",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-65",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Tu habites à Paris ?",
+    "pos": "phrase",
+    "ipa": "[ty abit a paʁi]",
+    "zh": "你住在巴黎吗？—— 注意是 habiter à，不是 habiter dans",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-66",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Tu fais quoi dans la vie ?",
+    "pos": "phrase",
+    "ipa": "[ty fɛ kwa dɑ̃ la vi]",
+    "zh": "你是做什么工作的？—— 日常问职业的固定说法",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-67",
+    "lesson_id": "l-a1-p5",
+    "lemma": "C'est ta première fois en France ?",
+    "pos": "phrase",
+    "ipa": "[sɛ ta prɛmjɛʁ fɑ̃s ɑ̃ fʁɑ̃s]",
+    "zh": "这是你第一次来法国吗？—— 可以顺势聊旅游",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-68",
+    "lesson_id": "l-a1-p5",
+    "lemma": "On se revoit demain ?",
+    "pos": "phrase",
+    "ipa": "[ɔ̃ sə ʁəvwɛ dəmɛ̃]",
+    "zh": "我们明天再见？—— 对刚认识的人用，也可以在道别时提议",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-69",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Tu veux qu'on prenne un verre ?",
+    "pos": "phrase",
+    "ipa": "[ty vø kɔ̃ pʁɛn œ̃ vɛʁ]",
+    "zh": "要不要我们去喝一杯？—— verre 在这里是「一杯酒」的委婉说法",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-70",
+    "lesson_id": "l-a1-p5",
+    "lemma": "Bonne soirée, à bientôt !",
+    "pos": "phrase",
+    "ipa": "[bɔn swɛʁe a bjɑ̃to]",
+    "zh": "祝你晚上愉快，回头见！—— 告别时最常用的一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-71",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Bonjour, je suis Henri, c'est mon premier jour.",
+    "pos": "phrase",
+    "ipa": "[bɔ̃ʒuʁ ʒə sɥi ɑ̃ʁi sɛ mɔ̃ prɛmjɛʁ dɔ̃]",
+    "zh": "您好，我是亨利，今天是我第一天上班。—— 报名字用 Je m'appelle 更常见",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-72",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Où est le bureau de M. Dupont ?",
+    "pos": "phrase",
+    "ipa": "[u ɛtə byʁɛs də mø dypon]",
+    "zh": "杜邦先生的办公室在哪？—— 找人的万能句式",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-73",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Je vous en prie.",
+    "pos": "phrase",
+    "ipa": "[ʒə vu ɑ̃ pʁi]",
+    "zh": "不客气。/ 请。—— 也可以用来回答对方的感谢",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-74",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Pardon, vous parlez français ?",
+    "pos": "phrase",
+    "ipa": "[paʁdɔ̃ vu paʁl frɑ̃sɛ]",
+    "zh": "不好意思，您会说法语吗？—— 需要对方重复时用",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-75",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Je n'ai pas bien compris.",
+    "pos": "phrase",
+    "ipa": "[ʒə nɛ pa bjɛ̃ kɔ̃pʁi]",
+    "zh": "我没太听懂。—— 比 Je ne comprends pas 委婉",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-76",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Vous voulez le dire en français ?",
+    "pos": "phrase",
+    "ipa": "[vu vuz lə diʁ ɑ̃ frɑ̃sɛ]",
+    "zh": "您用法语说一下好吗？—— 实在听不懂时的体面请求",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-77",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Je commence à travailler ici.",
+    "pos": "phrase",
+    "ipa": "[ʒə kɔ̃mɑ̃s a travaje il]",
+    "zh": "我开始在这里工作。—— 也可以说 Je viens de commencer",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-78",
+    "lesson_id": "l-a1-p6",
+    "lemma": "C'est ma première réunion.",
+    "pos": "phrase",
+    "ipa": "[sɛ ma prɛmjɛʁ ʁe.y.niɔ̃]",
+    "zh": "这是我第一次开会。",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-79",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Où est la salle de réunion ?",
+    "pos": "phrase",
+    "ipa": "[u ɛt la sal də ʁe.y.niɔ̃]",
+    "zh": "会议室在哪？—— réunion 的第一个音是 /ʁ/，别念成 /r/",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-80",
+    "lesson_id": "l-a1-p6",
+    "lemma": "Merci pour votre aide.",
+    "pos": "phrase",
+    "ipa": "[mɛʁsi puʁ vɔtʁ ɛd]",
+    "zh": "谢谢您的帮助。—— 同事之间说 Merci pour ton aide 就够",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
     "_id": "fa2-01",
     "lesson_id": "l-a2-v",
     "lemma": "un rendez-vous",
@@ -1350,8 +1950,2008 @@
     "level": "B2"
   },
   {
+    "_id": "fa1-w-001",
+    "lesson_id": "l-a1-v1",
+    "lemma": "le prénom",
+    "pos": "n.m.",
+    "ipa": "[pʁənɛ̃]",
+    "zh": "名字 —— 自我介绍用 Je m'appelle + le prénom；名字前不加冠词",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-002",
+    "lesson_id": "l-a1-v1",
+    "lemma": "le nom",
+    "pos": "n.m.",
+    "ipa": "[nɔ̃]",
+    "zh": "姓 —— 填表时写在 prénom 后面；也可以指「名字」泛指",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-003",
+    "lesson_id": "l-a1-v1",
+    "lemma": "l'âge",
+    "pos": "n.m.",
+    "ipa": "[aʒ]",
+    "zh": "年龄 —— 问年龄 Quel âge avez-vous ?；说年龄时不说 de ans 以外的单位",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-004",
+    "lesson_id": "l-a1-v1",
+    "lemma": "habiter",
+    "pos": "v.",
+    "ipa": "[abi.te]",
+    "zh": "居住 —— J'habite à Paris. 后面跟 à + 城市，不能用 dans",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-005",
+    "lesson_id": "l-a1-v1",
+    "lemma": "travailler",
+    "pos": "v.",
+    "ipa": "[tʁavaje]",
+    "zh": "工作 —— Je travaille dans une école. à 表示地点，dans 表示场所内部",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-006",
+    "lesson_id": "l-a1-v1",
+    "lemma": "la profession",
+    "pos": "n.f.",
+    "ipa": "[pʁɔfɛsjɔ̃]",
+    "zh": "职业 —— 正式说法；日常更常说 le métier",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-007",
+    "lesson_id": "l-a1-v1",
+    "lemma": "célibataire",
+    "pos": "adj.",
+    "ipa": "[selibatɛʁ]",
+    "zh": "单身的 —— 阴性 célibataire 不变；也可用 célibataire pour le dire",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-008",
+    "lesson_id": "l-a1-v1",
+    "lemma": "marié",
+    "pos": "adj.",
+    "ipa": "[maʁje]",
+    "zh": "已婚的 —— 阴性 mariée；结婚动作是 se marier（avec）",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-009",
+    "lesson_id": "l-a1-v1",
+    "lemma": "divorcé",
+    "pos": "adj.",
+    "ipa": "[divɔʁse]",
+    "zh": "离异的 —— 阴性 divorcée；离的动作是 divorcer",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-010",
+    "lesson_id": "l-a1-v1",
+    "lemma": "l'anniversaire",
+    "pos": "n.m.",
+    "ipa": "[ɑ̃ivɛʁsɛ]",
+    "zh": "生日 —— 庆祝生日说 C'est mon anniversaire ; l'anniversaire de… 表示「…的周年/生日」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-011",
+    "lesson_id": "l-a1-v2",
+    "lemma": "la famille",
+    "pos": "n.f.",
+    "ipa": "[famij]",
+    "zh": "家庭 —— 一家人称 une famille；成员称 les membres de la famille",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-012",
+    "lesson_id": "l-a1-v2",
+    "lemma": "le fils",
+    "pos": "n.m.",
+    "ipa": "[fils]",
+    "zh": "儿子 —— 复数 les fils；注意不是 fille 的阴性形式",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-013",
+    "lesson_id": "l-a1-v2",
+    "lemma": "la fille",
+    "pos": "n.f.",
+    "ipa": "[fij]",
+    "zh": "女儿 —— 口语里也可指女孩",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-014",
+    "lesson_id": "l-a1-v2",
+    "lemma": "les parents",
+    "pos": "n.m.pl.",
+    "ipa": "[paʁɑ̃]",
+    "zh": "父母（复数）—— 单个父亲是 le père；也可指「亲属」泛指",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-015",
+    "lesson_id": "l-a1-v2",
+    "lemma": "le couple",
+    "pos": "n.m.",
+    "ipa": "[kupl]",
+    "zh": "一对夫妇、情侣 —— Je vis en couple 表示「我们同居」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-016",
+    "lesson_id": "l-a1-v2",
+    "lemma": "le grand-père",
+    "pos": "n.m.",
+    "ipa": "[ɡʁɑ̃pɛʁ]",
+    "zh": "祖父、外公 —— 复数 les grands-pères；口语常说 pépé / papi",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-017",
+    "lesson_id": "l-a1-v2",
+    "lemma": "la grand-mère",
+    "pos": "n.f.",
+    "ipa": "[ɡʁɑ̃mɛʁ]",
+    "zh": "祖母、外婆 —— 口语常说 mamie",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-018",
+    "lesson_id": "l-a1-v2",
+    "lemma": "le petit-fils",
+    "pos": "n.m.",
+    "ipa": "[pətifils]",
+    "zh": "孙子、外孙 —— 复数 les petits-fils（不加 s 给 fils）",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-019",
+    "lesson_id": "l-a1-v2",
+    "lemma": "la belle-sœur",
+    "pos": "n.f.",
+    "ipa": "[bɛlsœʁ]",
+    "zh": "嫂子、弟媳、姐夫/妹妹的配偶 —— 复数 les belles-sœurs",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-020",
+    "lesson_id": "l-a1-v2",
+    "lemma": "le cousin",
+    "pos": "n.m.",
+    "ipa": "[kuzɛ̃]",
+    "zh": "堂/表兄弟 —— 阴性 la cousine；法语 cousin 不区分堂表",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-021",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le petit-déjeuner",
+    "pos": "n.m.",
+    "ipa": "[pətideʒœʁ]",
+    "zh": "早餐 —— 口语常说 le petit-déj 或 le breakfast / le café",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-022",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le déjeuner",
+    "pos": "n.m.",
+    "ipa": "[deʒœʁ]",
+    "zh": "午餐；也指「午餐时间」—— 动词形式 déjeuner 同时是「吃午饭」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-023",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le dîner",
+    "pos": "n.m.",
+    "ipa": "[dine]",
+    "zh": "晚餐 —— 同形动词 dîner 是「吃晚饭」；正式场合说 le souper 更常见",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-024",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le steak",
+    "pos": "n.m.",
+    "ipa": "[stɛk]",
+    "zh": "牛排 —— 泛指牛排；点单时说 une bavette / un entrecôte 更好懂",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-025",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le poulet",
+    "pos": "n.m.",
+    "ipa": "[pulɛ]",
+    "zh": "鸡（鸡肉）—— grilled 表示烤的；做菜名时不加冠词",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-026",
+    "lesson_id": "l-a1-v3",
+    "lemma": "la crevette",
+    "pos": "n.f.",
+    "ipa": "[kʁəvɛt]",
+    "zh": "虾 —— 复数 les crevettes；常见 la crevette rose",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-027",
+    "lesson_id": "l-a1-v3",
+    "lemma": "l'œuf",
+    "pos": "n.m.",
+    "ipa": "[œf]",
+    "zh": "鸡蛋 —— 复数 les œufs（œ 变成 e）；读音是 /œ/ 不是 /e/",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-028",
+    "lesson_id": "l-a1-v3",
+    "lemma": "le riz",
+    "pos": "n.m.",
+    "ipa": "[ʁi]",
+    "zh": "米饭 —— 不可数，s'il vous plaît 不加 s",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-029",
+    "lesson_id": "l-a1-v3",
+    "lemma": "les pâtes",
+    "pos": "n.f.pl.",
+    "ipa": "[pat]",
+    "zh": "意面 —— 总是复数；les pâtes au pesto 是最常见的点法",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-030",
+    "lesson_id": "l-a1-v3",
+    "lemma": "la salade",
+    "pos": "n.f.",
+    "ipa": "[salad]",
+    "zh": "沙拉；也指生菜 —— 要问清是「沙拉」还是「拌一盘蔬菜」：une salade de...",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-031",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le budget",
+    "pos": "n.m.",
+    "ipa": "[bydʒɛ]",
+    "zh": "预算 —— Il faut gérer le budget 是「得管好预算」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-032",
+    "lesson_id": "l-a1-v4",
+    "lemma": "la monnaie",
+    "pos": "n.f.",
+    "ipa": "[mɔnɛ]",
+    "zh": "零钱、硬币 —— 也指「货币」；法国常说 la monnaie（美式是 change）",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-033",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le ticket",
+    "pos": "n.m.",
+    "ipa": "[tikɛ]",
+    "zh": "小票、收据 —— 超市结账后拿到的那张小票",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-034",
+    "lesson_id": "l-a1-v4",
+    "lemma": "les courses",
+    "pos": "n.f.pl.",
+    "ipa": "[kuʁs]",
+    "zh": "采购、买菜 —— faire les courses 是最高频的「买菜」说法",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-035",
+    "lesson_id": "l-a1-v4",
+    "lemma": "la boutique",
+    "pos": "n.f.",
+    "ipa": "[butik]",
+    "zh": "小店 —— 相比 le magasin（商场/大店）规模更小",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-036",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le solde",
+    "pos": "n.m.",
+    "ipa": "[sɔld]",
+    "zh": "账户余额；结账时的打折额 —— en solde 表示「在打折处理」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-037",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le paiement",
+    "pos": "n.m.",
+    "ipa": "[pɛmɑ̃]",
+    "zh": "付款 —— 动词是 payer；paiement en espèces 是「现金支付」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-038",
+    "lesson_id": "l-a1-v4",
+    "lemma": "dépenser",
+    "pos": "v.",
+    "ipa": "[depɑ̃se]",
+    "zh": "花钱 —— Je dépense beaucoup en vêtements；比 payer 更强调「花掉」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-039",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le pourboire",
+    "pos": "n.m.",
+    "ipa": "[puʁbwaʁ]",
+    "zh": "小费 —— 法国不强制、服务员通常不收；留小费说 donner un pourboire",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-040",
+    "lesson_id": "l-a1-v4",
+    "lemma": "le portemonnaie",
+    "pos": "n.m.",
+    "ipa": "[pɔʁtəmɔnɛ]",
+    "zh": "钱包 —— 零钱钱包是 la monnaie；现代人常说 le portefeuille",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-041",
+    "lesson_id": "l-a1-v5",
+    "lemma": "le soir",
+    "pos": "n.m.",
+    "ipa": "[swɑʁ]",
+    "zh": "晚上 —— 问候语用的是 le bonsoir；名词是 le soir",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-042",
+    "lesson_id": "l-a1-v5",
+    "lemma": "la semaine",
+    "pos": "n.f.",
+    "ipa": "[səmɛn]",
+    "zh": "星期（周）—— la semaine prochaine 是「下周」，注意是 la",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-043",
+    "lesson_id": "l-a1-v5",
+    "lemma": "le mois",
+    "pos": "n.m.",
+    "ipa": "[mwa]",
+    "zh": "月 —— le mois prochain / le mois dernier",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-044",
+    "lesson_id": "l-a1-v5",
+    "lemma": "l'année",
+    "pos": "n.f.",
+    "ipa": "[ane]",
+    "zh": "年 —— l'année prochaine；也说 cette année",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-045",
+    "lesson_id": "l-a1-v5",
+    "lemma": "le dimanche",
+    "pos": "n.m.",
+    "ipa": "[dimaʃ]",
+    "zh": "星期日 —— 法语里星期几都带冠词 le",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-046",
+    "lesson_id": "l-a1-v5",
+    "lemma": "la date",
+    "pos": "n.f.",
+    "ipa": "[dat]",
+    "zh": "日期 —— Quel est le jour de la semaine ? / Quelle est la date ? 是两个不同问法",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-047",
+    "lesson_id": "l-a1-v5",
+    "lemma": "le moment",
+    "pos": "n.m.",
+    "ipa": "[mɔmɑ̃]",
+    "zh": "时刻 —— C'est le bon moment 是「时机正好」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-048",
+    "lesson_id": "l-a1-v5",
+    "lemma": "tôt",
+    "pos": "adv.",
+    "ipa": "[to]",
+    "zh": "早 —— Je me lève tôt；tôt 也可作形容词「早的」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-049",
+    "lesson_id": "l-a1-v5",
+    "lemma": "tard",
+    "pos": "adv.",
+    "ipa": "[taʁ]",
+    "zh": "晚 —— Il arrive tard ; à plus tard 是「回头见」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-050",
+    "lesson_id": "l-a1-v5",
+    "lemma": "toujours",
+    "pos": "adv.",
+    "ipa": "[tuʒuʁ]",
+    "zh": "总是 —— Il est toujours en retard 是「他总是迟到」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-051",
+    "lesson_id": "l-a1-v6",
+    "lemma": "le studio",
+    "pos": "n.m.",
+    "ipa": "[stydjo]",
+    "zh": "单间公寓 —— 法国租房的基本单位，一室一厅",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-052",
+    "lesson_id": "l-a1-v6",
+    "lemma": "la chambre",
+    "pos": "n.f.",
+    "ipa": "[ʃɑ̃bʁ]",
+    "zh": "房间、卧室 —— 也可以指「床位」：un chambre pour la nuit",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-053",
+    "lesson_id": "l-a1-v6",
+    "lemma": "la cuisine",
+    "pos": "n.f.",
+    "ipa": "[kɥizin]",
+    "zh": "厨房 —— 也可指「菜式」：la cuisine française",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-054",
+    "lesson_id": "l-a1-v6",
+    "lemma": "la douche",
+    "pos": "n.f.",
+    "ipa": "[duʃ]",
+    "zh": "淋浴 —— 相关动词 se doucher",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-055",
+    "lesson_id": "l-a1-v6",
+    "lemma": "le lit",
+    "pos": "n.m.",
+    "ipa": "[li]",
+    "zh": "床 —— 卧室是 la chambre à coucher",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-056",
+    "lesson_id": "l-a1-v6",
+    "lemma": "la clé",
+    "pos": "n.f.",
+    "ipa": "[kle]",
+    "zh": "钥匙 —— 复数 les clés；也可以指「答案、关键」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-057",
+    "lesson_id": "l-a1-v6",
+    "lemma": "le propriétaire",
+    "pos": "n.m.",
+    "ipa": "[pʁɔpʁjetɛʁ]",
+    "zh": "房东 —— 租客是 le locataire；这是租房场景的关键词",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-058",
+    "lesson_id": "l-a1-v6",
+    "lemma": "le locataire",
+    "pos": "n.m.",
+    "ipa": "[lɔkataʁ]",
+    "zh": "租客 —— 对面就是房东，别弄反",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-059",
+    "lesson_id": "l-a1-v6",
+    "lemma": "l'électricité",
+    "pos": "n.f.",
+    "ipa": "[elekʁisite]",
+    "zh": "电 —— 口语常说 le courant；开不了电要找房东",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-060",
+    "lesson_id": "l-a1-v6",
+    "lemma": "la fenêtre",
+    "pos": "n.f.",
+    "ipa": "[fənɛtʁ]",
+    "zh": "窗户 —— 复数 les fenêtres；开窗说 ouvrir la fenêtre",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-061",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le train",
+    "pos": "n.m.",
+    "ipa": "[tʁɛ̃]",
+    "zh": "火车 —— 法国人更常说 le TGV（高铁）；动词 prendre le train",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-062",
+    "lesson_id": "l-a1-v7",
+    "lemma": "la voiture",
+    "pos": "n.f.",
+    "ipa": "[vwatyʁ]",
+    "zh": "汽车 —— 也指「车厢」；打车说 prendre un taxi",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-063",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le tramway",
+    "pos": "n.m.",
+    "ipa": "[tʁamwɛ]",
+    "zh": "有轨电车 —— 欧洲多城通行卡 Navette 可以刷",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-064",
+    "lesson_id": "l-a1-v7",
+    "lemma": "l'avion",
+    "pos": "n.m.",
+    "ipa": "[avjɔ̃]",
+    "zh": "飞机 —— 起飞/延误时最常听到的词",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-065",
+    "lesson_id": "l-a1-v7",
+    "lemma": "l'arrêt",
+    "pos": "n.m.",
+    "ipa": "[aʁɛ]",
+    "zh": "（公交）站点 —— Je descends à l'arrêt suivant；动词 s'arrêter",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-066",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le bagage",
+    "pos": "n.m.",
+    "ipa": "[baɡaʒ]",
+    "zh": "行李 —— 单数用不带 s；一堆行李是 des bagages",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-067",
+    "lesson_id": "l-a1-v7",
+    "lemma": "partir",
+    "pos": "v.",
+    "ipa": "[paʁtiʁ]",
+    "zh": "出发、离开 —— Je pars demain à huit heures",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-068",
+    "lesson_id": "l-a1-v7",
+    "lemma": "arriver",
+    "pos": "v.",
+    "ipa": "[aʁive]",
+    "zh": "到达 —— 开头 h 不发音，直接说 J'arrive",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-069",
+    "lesson_id": "l-a1-v7",
+    "lemma": "à pied",
+    "pos": "loc.",
+    "ipa": "[a pje]",
+    "zh": "步行 —— 对应 en voiture / en bus / en métro",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-070",
+    "lesson_id": "l-a1-v7",
+    "lemma": "l'autobus",
+    "pos": "n.m.",
+    "ipa": "[otobys]",
+    "zh": "公交车 —— 市区公交统称 le bus；城际是 l'autocar",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-071",
+    "lesson_id": "l-a1-v8",
+    "lemma": "le mal de tête",
+    "pos": "n.m.",
+    "ipa": "[maldətɛt]",
+    "zh": "头痛 —— 身体不适统一说 J'ai mal à la + 部位",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-072",
+    "lesson_id": "l-a1-v8",
+    "lemma": "la gorge",
+    "pos": "n.f.",
+    "ipa": "[ɡɔʁʒ]",
+    "zh": "喉咙 —— J'ai mal à la gorge 是最常见的感冒主诉",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-073",
+    "lesson_id": "l-a1-v8",
+    "lemma": "le ventre",
+    "pos": "n.m.",
+    "ipa": "[vɑ̃tʁ]",
+    "zh": "肚子 —— 口语也说 le ventre；à Mal à l'estomac 则是胃",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-074",
+    "lesson_id": "l-a1-v8",
+    "lemma": "le bras",
+    "pos": "n.m.",
+    "ipa": "[bʁa]",
+    "zh": "手臂 —— 复数 les bras",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-075",
+    "lesson_id": "l-a1-v8",
+    "lemma": "la jambe",
+    "pos": "n.f.",
+    "ipa": "[ʒɑ̃b]",
+    "zh": "腿 —— 复数 les jambes",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-076",
+    "lesson_id": "l-a1-v8",
+    "lemma": "les yeux",
+    "pos": "n.m.pl.",
+    "ipa": "[jø]",
+    "zh": "眼睛 —— 总是复数，且不发 s；œ 读 /ø/",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-077",
+    "lesson_id": "l-a1-v8",
+    "lemma": "la bouche",
+    "pos": "n.f.",
+    "ipa": "[buʃ]",
+    "zh": "嘴 —— 别和 le bouche（书店老板的绰号）混",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-078",
+    "lesson_id": "l-a1-v8",
+    "lemma": "le nez",
+    "pos": "n.m.",
+    "ipa": "[ne]",
+    "zh": "鼻子 —— 复数 les nez",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-079",
+    "lesson_id": "l-a1-v8",
+    "lemma": "l'oreille",
+    "pos": "n.f.",
+    "ipa": "[ɔʁɛj]",
+    "zh": "耳朵 —— 复数 les oreilles；r 发 /ʁ/",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-080",
+    "lesson_id": "l-a1-v8",
+    "lemma": "guéri",
+    "pos": "adj.",
+    "ipa": "[ɡeri]",
+    "zh": "痊愈的 —— 阴性 guérie；Je suis guéri 是「我好了」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-081",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le bureau",
+    "pos": "n.m.",
+    "ipa": "[byʁo]",
+    "zh": "办公室 —— 也指「桌子、书桌」，看语境",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-082",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le patron",
+    "pos": "n.m.",
+    "ipa": "[patʁɔ̃]",
+    "zh": "老板 —— 口语；正式场合说 le directeur / le supérieur",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-083",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le contrat",
+    "pos": "n.m.",
+    "ipa": "[kɔ̃tʁa]",
+    "zh": "合同 —— 签合同用 signer un contrat；工作合同是 CDI / CDD",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-084",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le salaire",
+    "pos": "n.m.",
+    "ipa": "[salɛʁ]",
+    "zh": "工资 —— 领工资的说法是 toucher son salaire",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-085",
+    "lesson_id": "l-a1-v9",
+    "lemma": "l'horaire",
+    "pos": "n.m.",
+    "ipa": "[ɔʁɛʁ]",
+    "zh": "作息时间表 —— Je travaille de 9h à 18h 是最实用的句型",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-086",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le week-end",
+    "pos": "n.m.",
+    "ipa": "[wikɛnd]",
+    "zh": "周末 —— 法国人说周末带连字符",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-087",
+    "lesson_id": "l-a1-v9",
+    "lemma": "la pause",
+    "pos": "n.f.",
+    "ipa": "[poz]",
+    "zh": "休息、暂停 —— On fait une pause à midi 是「中午休息一下」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-088",
+    "lesson_id": "l-a1-v9",
+    "lemma": "l'apprenti",
+    "pos": "n.m.",
+    "ipa": "[apʁɑ̃ti]",
+    "zh": "学徒 —— 有经验的师傅是 le maître d'apprentissage",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-089",
+    "lesson_id": "l-a1-v9",
+    "lemma": "le projet",
+    "pos": "n.m.",
+    "ipa": "[pʁɔʒɛ]",
+    "zh": "项目 —— 动词是 entreprendre un projet；B1 的 argumenter 也常拿它当主语",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-090",
+    "lesson_id": "l-a1-v9",
+    "lemma": "commencer",
+    "pos": "v.",
+    "ipa": "[kɔmɑ̃se]",
+    "zh": "开始 —— 后面接 à + 不定式：commencer à travailler",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-091",
+    "lesson_id": "l-a1-v10",
+    "lemma": "le ciel",
+    "pos": "n.m.",
+    "ipa": "[sjɛl]",
+    "zh": "天空 —— 天气对话必用：Le ciel est clair",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-092",
+    "lesson_id": "l-a1-v10",
+    "lemma": "la tempête",
+    "pos": "n.f.",
+    "ipa": "[tɑ̃pɛt]",
+    "zh": "暴风雨 —— 风暴等级用 la tempête 级",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-093",
+    "lesson_id": "l-a1-v10",
+    "lemma": "le brouillard",
+    "pos": "n.m.",
+    "ipa": "[bʁujɑʁ]",
+    "zh": "雾 —— 配介词 dans le brouillard 或 sous le brouillard",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-094",
+    "lesson_id": "l-a1-v10",
+    "lemma": "le gel",
+    "pos": "n.m.",
+    "ipa": "[ʒɛl]",
+    "zh": "冰冻、结冰 —— 也指「零下」：les températures sous zéro",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-095",
+    "lesson_id": "l-a1-v10",
+    "lemma": "l'été",
+    "pos": "n.m.",
+    "ipa": "[ete]",
+    "zh": "夏天 —— 季节前用 en：en été",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-096",
+    "lesson_id": "l-a1-v10",
+    "lemma": "l'automne",
+    "pos": "n.m.",
+    "ipa": "[otɔ̃n]",
+    "zh": "秋天 —— 口语常说 à l'automne",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-097",
+    "lesson_id": "l-a1-v10",
+    "lemma": "le printemps",
+    "pos": "n.m.",
+    "ipa": "[pʁɛ̃tɑ̃]",
+    "zh": "春天 —— 也是动词「发芽」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-098",
+    "lesson_id": "l-a1-v10",
+    "lemma": "l'hiver",
+    "pos": "n.m.",
+    "ipa": "[ivɛʁ]",
+    "zh": "冬天 —— en hiver 最常用",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-099",
+    "lesson_id": "l-a1-v10",
+    "lemma": "le pays",
+    "pos": "n.m.",
+    "ipa": "[pei]",
+    "zh": "国家、地区 —— 家乡是 mon pays natal",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-100",
+    "lesson_id": "l-a1-v10",
+    "lemma": "la montagne",
+    "pos": "n.f.",
+    "ipa": "[mɔ̃taɲ]",
+    "zh": "山 —— à la montagne 是「去山里」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-101",
+    "lesson_id": "l-a1-v11",
+    "lemma": "un",
+    "pos": "num.",
+    "ipa": "[œ̃]",
+    "zh": "一 —— 只用于阳性单数阴性数词；阴性是 une，0 是 zéro",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-102",
+    "lesson_id": "l-a1-v11",
+    "lemma": "deux",
+    "pos": "num.",
+    "ipa": "[dø]",
+    "zh": "二 —— 后面名词加 s：deux cafés",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-103",
+    "lesson_id": "l-a1-v11",
+    "lemma": "trois",
+    "pos": "num.",
+    "ipa": "[tʁwa]",
+    "zh": "三 —— 名词不变：trois livres",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-104",
+    "lesson_id": "l-a1-v11",
+    "lemma": "quatre",
+    "pos": "num.",
+    "ipa": "[katʁ]",
+    "zh": "四 —— 数字里含 s 的词要加 s：quatre chats",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-105",
+    "lesson_id": "l-a1-v11",
+    "lemma": "cinq",
+    "pos": "num.",
+    "ipa": "[sɛ̃k]",
+    "zh": "五 —— 元音开头，前面用 un：cinq euros",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-106",
+    "lesson_id": "l-a1-v11",
+    "lemma": "six",
+    "pos": "num.",
+    "ipa": "[sis]",
+    "zh": "六 —— 后面名词加 s：six boîtes（s 不发音）",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-107",
+    "lesson_id": "l-a1-v11",
+    "lemma": "sept",
+    "pos": "num.",
+    "ipa": "[sɛt]",
+    "zh": "七 —— 元音前不加 un：sept enfants",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-108",
+    "lesson_id": "l-a1-v11",
+    "lemma": "huit",
+    "pos": "num.",
+    "ipa": "[ɥit]",
+    "zh": "八 —— 发 /ɥit/，不要读成 /uit/",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-109",
+    "lesson_id": "l-a1-v11",
+    "lemma": "neuf",
+    "pos": "num.",
+    "ipa": "[nœf]",
+    "zh": "九 —— 元音前不加 un：neuf heures",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-110",
+    "lesson_id": "l-a1-v11",
+    "lemma": "dix",
+    "pos": "num.",
+    "ipa": "[dis]",
+    "zh": "十 —— 读 /dis/，但 sixteen / seize 是 /sɛz/",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-111",
+    "lesson_id": "l-a1-v12",
+    "lemma": "le vêtement",
+    "pos": "n.m.",
+    "ipa": "[vɛtmɑ̃]",
+    "zh": "衣服（总称）—— des vêtements；具体那件说 ce vêtement",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-112",
+    "lesson_id": "l-a1-v12",
+    "lemma": "la chemise",
+    "pos": "n.f.",
+    "ipa": "[ʃəmiz]",
+    "zh": "衬衫 —— 睡衣是 la chemise de nuit",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-113",
+    "lesson_id": "l-a1-v12",
+    "lemma": "le pantalon",
+    "pos": "n.m.",
+    "ipa": "[pɑ̃talɔ̃]",
+    "zh": "裤子 —— 总是单数：un pantalon",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-114",
+    "lesson_id": "l-a1-v12",
+    "lemma": "la robe",
+    "pos": "n.f.",
+    "ipa": "[ʁɔb]",
+    "zh": "连衣裙 —— 试衣间说 Je peux l'essayer ?",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-115",
+    "lesson_id": "l-a1-v12",
+    "lemma": "les chaussures",
+    "pos": "n.f.pl.",
+    "ipa": "[ʃot yʁ]",
+    "zh": "鞋 —— 总是复数；一双是 une paire de chaussures",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-116",
+    "lesson_id": "l-a1-v12",
+    "lemma": "le manteau",
+    "pos": "n.m.",
+    "ipa": "[mɑ̃to]",
+    "zh": "大衣、外套 —— 动词 porter un manteau",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-117",
+    "lesson_id": "l-a1-v12",
+    "lemma": "le chapeau",
+    "pos": "n.m.",
+    "ipa": "[ʃapo]",
+    "zh": "帽子 —— 复数 les chapeaux",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-118",
+    "lesson_id": "l-a1-v12",
+    "lemma": "rouge",
+    "pos": "adj.",
+    "ipa": "[ʁuʒ]",
+    "zh": "红色的 —— 阴性 rouge；交通信号灯 un feu rouge",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-119",
+    "lesson_id": "l-a1-v12",
+    "lemma": "bleu",
+    "pos": "adj.",
+    "ipa": "[blø]",
+    "zh": "蓝色的 —— 阴性 bleue；海军蓝是 bleu marine",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w-120",
+    "lesson_id": "l-a1-v12",
+    "lemma": "noir",
+    "pos": "adj.",
+    "ipa": "[nwaʁ]",
+    "zh": "黑色的 —— 阴性 noire；也说 noir 如「我不挑食」",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-001",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Je voudrais envoyer cette lettre à l'étranger.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ɑ̃vwaʁ set lɛtʁ a letʁɑ̃ʒe]",
+    "zh": "我想把这封信寄到国外。—— à l'étranger 用单数泛指「国外」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-002",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Où est le guichet des envois ?",
+    "pos": "phrase",
+    "ipa": "[u ɛt lə ɡiʃɛ des ɑ̃vwa]",
+    "zh": "寄件窗口在哪？—— 法国邮局把窗口按业务分开，这个说法很实用",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-003",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Ça coûte combien, le timbre ?",
+    "pos": "phrase",
+    "ipa": "[sa kut kɔ̃bjɛ̃ lə tɛ̃bʁ]",
+    "zh": "一个邮票多少钱？—— le timbre 是邮票，le timbre-poste 更正式",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-004",
+    "lesson_id": "l-a1-p7",
+    "lemma": "J'ai besoin d'un timbre pour une carte postale.",
+    "pos": "phrase",
+    "ipa": "[ʒe bəzwɛ dœ̃ tɛ̃bʁ puʁ yn kaʁt pɔstal]",
+    "zh": "我需要一张明信片的邮票。—— une carte postale 是明信片",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-005",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Quel est le code postal de cette adresse ?",
+    "pos": "phrase",
+    "ipa": "[kɛl ɛt lə kɔd pɔstal də set adʁɛs]",
+    "zh": "这个地址的邮政编码是多少？—— 法国邮编前四位是省代码",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-006",
+    "lesson_id": "l-a1-p7",
+    "lemma": "C'est en tarif national ou international ?",
+    "pos": "phrase",
+    "ipa": "[sɛ ɑ̃ taʁif nasjɔnal u ɑ̃tɛʁnasjɔnal]",
+    "zh": "这是国内价还是国际价？—— 法国邮局有 zone 1 / zone 2 的差别",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-007",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Je voudrais enregistrer ce paquet.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ɑ̃ʁəjistʁe sə pake]",
+    "zh": "我要寄这个包裹。—— 动词 enregistrer，也可以说 déposer un colis",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-008",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Ça prend combien de temps ?",
+    "pos": "phrase",
+    "ipa": "[sa pʁɑ̃ kɔ̃bjɛ̃ də tɑ̃]",
+    "zh": "要多久？—— 问等待时长最省事的说法",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-009",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Je n'ai pas reçu le colis que j'attends.",
+    "pos": "phrase",
+    "ipa": "[ʒə nɛ pa ʁəsy lə kɔli kə ʒatɑ̃]",
+    "zh": "我在等的包裹没收到。—— 关系从句的入门句式",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-010",
+    "lesson_id": "l-a1-p7",
+    "lemma": "Merci beaucoup, bonne journée !",
+    "pos": "phrase",
+    "ipa": "[mɛʁsi boku ʒuʁne]",
+    "zh": "非常感谢，祝您今天愉快！—— 法国邮局柜员常用这句收尾",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-011",
+    "lesson_id": "l-a1-p8",
+    "lemma": "J'ai mal à la tête.",
+    "pos": "phrase",
+    "ipa": "[ʒɛ mal a la tɛt]",
+    "zh": "我头疼。—— 身体不适万能句型：avoir mal à + 身体部位",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-012",
+    "lesson_id": "l-a1-p8",
+    "lemma": "J'ai mal à la gorge et je suis enrhumé.",
+    "pos": "phrase",
+    "ipa": "[ʒɛ mal a la ɡɔʁʒ e ʒə sɥi ɑ̃ʁyme]",
+    "zh": "我嗓子疼，还感冒了。—— enrhumé 是感冒的形容词",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-013",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Je voudrais prendre un rendez-vous chez le médecin.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ pʁɑ̃dʁ œ̃ ʁɑ̃devu ʃe lə medsɛ̃]",
+    "zh": "我想预约看医生。—— prendre un rendez-vous 是固定搭配",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-014",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Vous avez rendez-vous ?",
+    "pos": "phrase",
+    "ipa": "[vu avɛ ʁɑ̃devu]",
+    "zh": "您预约了吗？—— 医院/诊所前台第一句",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-015",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Je vous prie, asseyez-vous.",
+    "pos": "phrase",
+    "ipa": "[ʒə vu pʁi aseje vu]",
+    "zh": "请坐。—— 医生/前台的标准礼貌用语",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-016",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Depuis quand avez-vous mal ?",
+    "pos": "phrase",
+    "ipa": "[dəpwi kɔ̃ ave vu mal]",
+    "zh": "从什么时候开始疼的？—— depuis + 起点时间",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-017",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Vous avez de la fièvre ?",
+    "pos": "phrase",
+    "ipa": "[vu avɛ də la fjɛʁ]",
+    "zh": "您发烧吗？—— de la fièvre 有省音，不能说 de la la fièvre",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-018",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Je voudrais un certificat médical.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ œ̃ sɛʁtifikat medikal]",
+    "zh": "我想要一份医疗证明（病假条）。—— 上班请病假就靠它",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-019",
+    "lesson_id": "l-a1-p8",
+    "lemma": "C'est combien, la consultation ?",
+    "pos": "phrase",
+    "ipa": "[sɛ kɔ̃bjɛ̃ la kɔ̃syltasjɔ̃]",
+    "zh": "挂号费多少钱？—— 法国看全科医生要先付 consultation",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-020",
+    "lesson_id": "l-a1-p8",
+    "lemma": "Je vais prendre ce médicament.",
+    "pos": "phrase",
+    "ipa": "[ʒə vɛ pʁɑ̃dʁ sə medikamɑ̃]",
+    "zh": "我要开这个药。—— 动词 prendre 在这里不是「吃」而是「开」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-021",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Je voudrais retirer de l'argent.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ʁətiʁ də laʁɑ̃]",
+    "zh": "我想取钱。—— retirer 是「取出」，动词和名词都用它",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-022",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Je voudrais changer des euros en dollars.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ʃɑ̃ʒe de øʁo ɑ̃ dɔlaʁ]",
+    "zh": "我想把欧元换成美元。—— changer A en B 的语序",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-023",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Il y a un distributeur près d'ici ?",
+    "pos": "phrase",
+    "ipa": "[il j a œ̃ distʁibytœʁ pʁɛ disi]",
+    "zh": "附近有 ATM 吗？—— 法国说 distributeur（自动取款机），英式说 cash point",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-024",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Je voudrais ouvrir un compte.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ouvʁi œ̃ kɔ̃t]",
+    "zh": "我想开个账户。—— 正式账户是 compte courant",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-025",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Quelle est la devise ?",
+    "pos": "phrase",
+    "ipa": "[kɛl ɛt la dəviz]",
+    "zh": "货币是什么？—— 也指国家的「国币」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-026",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Je n'ai pas ma carte bancaire.",
+    "pos": "phrase",
+    "ipa": "[ʒə nɛ pa ma kaʁt bankɛʁ]",
+    "zh": "我没带银行卡。—— 银行卡是 carte bancaire / carte de crédit",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-027",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Je peux payer par carte ?",
+    "pos": "phrase",
+    "ipa": "[ʒə pø peje paʁ kaʁt]",
+    "zh": "我能刷卡吗？—— par 后接方式：par carte / en espèces",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-028",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Vous me donnez un reçu, s'il vous plaît.",
+    "pos": "phrase",
+    "ipa": "[vu mə dɔne œ̃ ʁəsy sil vu plɛ]",
+    "zh": "请给我一张凭证。—— 银行柜台常用 receipt 的法语说法",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-029",
+    "lesson_id": "l-a1-p9",
+    "lemma": "C'est gratuit, ce service ?",
+    "pos": "phrase",
+    "ipa": "[sɛ ɡʁatwi sə sɛʁvis]",
+    "zh": "这项服务免费吗？—— gratuit 是免费",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-030",
+    "lesson_id": "l-a1-p9",
+    "lemma": "Merci, bonne journée !",
+    "pos": "phrase",
+    "ipa": "[mɛʁsi bɔn ʒuʁne]",
+    "zh": "谢谢，祝您今天愉快！—— 法国柜员几乎必说的收尾语",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-031",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Je cherche un appartement à louer.",
+    "pos": "phrase",
+    "ipa": "[ʒə ʃɛʁʃ œ̃ apartamɑ̃ a lwe]",
+    "zh": "我要找一套出租公寓。—— à louer 是「出租的」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-032",
+    "lesson_id": "l-a1-p10",
+    "lemma": "C'est combien, par mois ?",
+    "pos": "phrase",
+    "ipa": "[sɛ kɔ̃bjɛ̃ paʁ mwa]",
+    "zh": "一个月多少钱？—— 法国租房报价单位是月租 charges 另算",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-033",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Il y a combien de pièces ?",
+    "pos": "phrase",
+    "ipa": "[il j a kɔ̃bjɛ̃ də pjɛs]",
+    "zh": "有几个房间？—— 房间数说法 pièces，不是 chambres",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-034",
+    "lesson_id": "l-a1-p10",
+    "lemma": "La cuisine est-elle équipée ?",
+    "pos": "phrase",
+    "ipa": "[la kɥizin ɛtɛl ekipe]",
+    "zh": "厨房带设备吗？—— 三十六问句式，读作 est-ce qu'elle",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-035",
+    "lesson_id": "l-a1-p10",
+    "lemma": "L'immeuble est-il près du métro ?",
+    "pos": "phrase",
+    "ipa": "[limœbl ɛtil pʁɛ dy metʁo]",
+    "zh": "这栋楼离地铁近吗？—— 法国人真的很在意离地铁多远",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-036",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Je peux visiter l'appartement ?",
+    "pos": "phrase",
+    "ipa": "[ʒə pø vizite lapartamɑ̃]",
+    "zh": "我能看一下房子吗？—— visiter 是「参观」，看房必备",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-037",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Le loyer est-il compris dans les charges ?",
+    "pos": "phrase",
+    "ipa": "[lə lwa jɛtil kɔ̃pʁi dɛ̃ le ʃaʁʒ]",
+    "zh": "房租含杂费吗？—— charges 指水电、物业等",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-038",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Je préfère un studio.",
+    "pos": "phrase",
+    "ipa": "[ʒə pʁɛfɛʁ œ̃ stydjo]",
+    "zh": "我更想要一个单间。—— 表达偏好用 Je préfère + 名词",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-039",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Quand est-ce que je peux emménager ?",
+    "pos": "phrase",
+    "ipa": "[kɑ̃ ɛskə ʒə pø ɑ̃mənaje]",
+    "zh": "我什么时候能搬进来？—— emménager 才是「搬进」",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-s-040",
+    "lesson_id": "l-a1-p10",
+    "lemma": "Voici mon numéro de téléphone.",
+    "pos": "phrase",
+    "ipa": "[vwasi mɔ̃ nymeʁɔ də tɛlɛfɔn]",
+    "zh": "这是我的电话号码。—— 看房时留给中介或房东，下一句常接 Vous pouvez m'appeler ?",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa2-s-001",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Je voudrais envoyer ce colis en express.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ɑ̃vwaʁ sə kɔli ɑ̃n ɛkspʁɛs]",
+    "zh": "我想寄这个快递（国际快递）。—— express 指优先处理，比 la Poste 普通的快",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-002",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Quel est le tarif pour un envoi vers la Chine ?",
+    "pos": "phrase",
+    "ipa": "[kɛl ɛt lə taʁif puʁ œ̃ ɑ̃vwa vɛʁ la ʃin]",
+    "zh": "寄往中国的邮费是多少？—— tarif 是官方的价目表说法",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-003",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Je voudrais déclarer la valeur de ce colis.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ deklɑʁe la valœʁ də sə kɔli]",
+    "zh": "我想给这个包裹保价。—— 超过一定金额必须申报，否则丢件不赔",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-004",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Il manque la fiche de dépôt.",
+    "pos": "phrase",
+    "ipa": "[il mɑ̃k la fiʃ də depo]",
+    "zh": "缺少寄件单。—— la fiche de dépôt 是寄件时填的单子",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-005",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Je suis venu réclamer un envoi qui n'est pas arrivé.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi vəny ʁeklame œ̃ ɑ̃vwa ki nɛ pa aʁive]",
+    "zh": "我来取一个没送到的包裹。—— réclamer 是「来领取/索赔」",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-006",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Combien de temps le courrier met-il pour arriver ?",
+    "pos": "phrase",
+    "ipa": "[kɔ̃bjɛ̃ də tɑ̃ lə kuʁje mɛtil puʁ aʁive]",
+    "zh": "邮件要多久到？—— met-il 是 mettre 的倒装疑问形式",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-007",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Pouvez-vous me donner une preuve d'envoi ?",
+    "pos": "phrase",
+    "ipa": "[puve vu mə dɔne yn pʁɛv dɑ̃vwa]",
+    "zh": "能给我一张寄件凭证吗？—— 寄重要文件一定索要证明",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-008",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Y a-t-il une boîte aux lettres juste à côté ?",
+    "pos": "phrase",
+    "ipa": "[ja til yn bwat o lɛtʁ ʒyst a kote]",
+    "zh": "旁边有邮箱吗？—— boîte aux lettres 是投信口",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-009",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Je voudrais un carnet de timbres.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ œ̃ kaʁnɛ də tɛ̃bʁ]",
+    "zh": "我要一本集邮册。—— le carnet（册子）在法语里也指小本子",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-010",
+    "lesson_id": "l-a2-p1",
+    "lemma": "Le colis est-il arrivé à destination ?",
+    "pos": "phrase",
+    "ipa": "[lə kɔli ɛtil aʁive a destinasjɔ̃]",
+    "zh": "包裹送到目的地了吗？—— 查询物流时最实用的一句",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-011",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Je voudrais prendre un rendez-vous avec un spécialiste.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ pʁɑ̃dʁ œ̃ ʁɑ̃devu avɛk œ̃ spɛsjalist]",
+    "zh": "我想约专科医生。—— 心内科是 le cardiologue，牙医 le dentiste",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-012",
+    "lesson_id": "l-a2-p2",
+    "lemma": "J'ai de la fièvre depuis trois jours.",
+    "pos": "phrase",
+    "ipa": "[ʒɛ də la fjɛʁ dəpwi tʁwa ʒuʁ]",
+    "zh": "我发烧三天了。—— depuis + 时间段，表示持续",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-013",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Je suis allergique à la pénicilline.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi alɛʁʒik a la penisilin]",
+    "zh": "我对青霉素过敏。—— 过敏史一定要主动说，否则开错药",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-014",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Est-ce que je dois prendre des analyses avant ?",
+    "pos": "phrase",
+    "ipa": "[ɛskə ʒə dwa pʁɑ̃dʁ de zanaliz avɑ̃]",
+    "zh": "我需要先做检查吗？—— des analyses 是「化验」的复数形式",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-015",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Je vous prie de remplir ce formulaire.",
+    "pos": "phrase",
+    "ipa": "[ʒə vu pʁi də ʁɑ̃jɛʁ sə fɔʁjulɛʁ]",
+    "zh": "请填写这张表。—— formulaire 是医院/银行通用表单",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-016",
+    "lesson_id": "l-a2-p2",
+    "lemma": "On m'a dit de passer aux urgences.",
+    "pos": "phrase",
+    "ipa": "[ɔ̃ ma di də pase o zyʁʒɑ̃s]",
+    "zh": "有人让我去急诊。—— les urgences 是急诊科",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-017",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Il faut jeûner avant l'analyse.",
+    "pos": "phrase",
+    "ipa": "[il fo ʒœ̃n avɑ̃ lanaliz]",
+    "zh": "检查前需要禁食。—— jeûner 是禁食；注意 huit heures de jeûne",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-018",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Je voudrais un arrêt de travail.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ œ̃ aʁɛ də tʁavaj]",
+    "zh": "我想要一份病假条。—— 法国生病要给雇主看 arrêt de travail",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-019",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Comment puis-je régler la consultation ?",
+    "pos": "phrase",
+    "ipa": "[kɔ̃mɛ̃ pɥi ʁeɡle la kɔ̃syltasjɔ̃]",
+    "zh": "我怎么付挂号费？—— régler 是「结账、付清」",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-020",
+    "lesson_id": "l-a2-p2",
+    "lemma": "Vous reverrez le Dr Martin dans trois mois.",
+    "pos": "phrase",
+    "ipa": "[vu ʁəvɛʁe lə dɔktɛʁ maʁtɛ̃ dɛ̃ tʁwa mwa]",
+    "zh": "三个月后您再看 Mart 医生。—— 复诊安排；标题缩写是 Dr",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-021",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Je voudrais ouvrir un compte courant.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ ouvʁi œ̃ kɔ̃t kuʁɑ̃]",
+    "zh": "我想开个活期账户。—— compte courant 活期 / compte épargne 储蓄",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-022",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Il me faut un justificatif de domicile.",
+    "pos": "phrase",
+    "ipa": "[il mə fo œ̃ ʒystifikatif də dɔmikil]",
+    "zh": "我需要一份住址证明。—— 开户必交，名字不能是「外星人」",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-023",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Quel est le taux d'intérêt de ce compte ?",
+    "pos": "phrase",
+    "ipa": "[kɛl ɛt lə to dintɛʁɛ də sə kɔ̃t]",
+    "zh": "这个账户的利率是多少？—— le taux 是比率",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-024",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Je voudrais faire un virement.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ fɛʁ ʏ̃ viʁmɑ̃]",
+    "zh": "我想转账。—— 法国跨行转账叫 virement，跨行小额是 virement instantané",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-025",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Sur quel compte puis-je faire le virement ?",
+    "pos": "phrase",
+    "ipa": "[syʁ kɛl kɔ̃t pɥi fɛʁ lə viʁmɑ̃]",
+    "zh": "我可以从哪个账户转？—— puis-je 是第一人称 je 的倒装",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-026",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Puis-je retirer de l'argent à l'étranger ?",
+    "pos": "phrase",
+    "ipa": "[pɥi ʁətiʁ də laʁɑ̃ a letʁɑ̃ʒe]",
+    "zh": "我能在国外取钱吗？—— 境外取现手续费要看银行",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-027",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Ma carte a été bloquée.",
+    "pos": "phrase",
+    "ipa": "[ma kaʁt a ete blokɛ]",
+    "zh": "我的卡被锁了。—— Passé composé + 被动态（être + 过去分词）",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-028",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Je vous prie de déblocer ma carte.",
+    "pos": "phrase",
+    "ipa": "[ʒə vu pʁi də debloke ma kaʁt]",
+    "zh": "请帮我解锁。—— déblocer 是动词加前缀 dé-",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-029",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Je voudrais un relevé de compte.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ œ̃ ʁəlve də kɔ̃t]",
+    "zh": "我要一份对账单。—— le relevé 是「账单、明细」",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-030",
+    "lesson_id": "l-a2-p3",
+    "lemma": "Y a-t-il des frais de tenue de compte ?",
+    "pos": "phrase",
+    "ipa": "[ja til de fʁɛ də tənə də kɔ̃t]",
+    "zh": "有账户管理费吗？—— des frais 是「各项费用」",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-031",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Je suis intéressé par l'appartement du deuxième étage.",
+    "pos": "phrase",
+    "ipa": "[ʒə sɥi intsɛʁese pa lapartamɑ̃ dy dəʒjɛm etɑʒ]",
+    "zh": "我对二楼那套公寓感兴趣。—— 楼层：premier / deuxième / troisième étage",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-032",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Le bail est-il de trois ans ?",
+    "pos": "phrase",
+    "ipa": "[lə baj ɛtil də tʁwa ɑ̃]",
+    "zh": "租约是三年吗？—— le bail 是租约合同；法国标准租约多为 3 年",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-033",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Quelle est la valeur du dépôt de garantie ?",
+    "pos": "phrase",
+    "ipa": "[kɛl ɛt la valœʁ dy depo də ɡaʁɑ̃ti]",
+    "zh": "押金是多少？—— 法国押金通常是月租的一半到一个月",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-034",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Le dépôt de garantie est-il remboursé ?",
+    "pos": "phrase",
+    "ipa": "[lə depo də ɡaʁɑ̃ti ɛtil ʁəmbɔʁse]",
+    "zh": "押金会退吗？—— 若有损坏会扣，remboursé 是被动分词",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-035",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Les charges sont-elles comprises dans le loyer ?",
+    "pos": "phrase",
+    "ipa": "[le ʃaʁʒ sɔtɛl kɔ̃pʁiz dɛ̃ lə lwa]",
+    "zh": "杂费包含在房租里吗？—— charges＝水电物业；不含就要问清楚",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-036",
+    "lesson_id": "l-a2-p4",
+    "lemma": "L'agence me demande une caution.",
+    "pos": "phrase",
+    "ipa": "[laʒɑ̃s mə dəmɑ̃d yn kosɔ̃]",
+    "zh": "中介要我提供担保人。—— caution 是人（担保），押金是 dépôt de garantie",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-037",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Est-ce que le mobilier est compris ?",
+    "pos": "phrase",
+    "ipa": "[ɛskə lə mɔbilyɛʁ ɛt kɔ̃pʁi]",
+    "zh": "家具包含在内吗？—— le mobilier 是家具总称，不可数",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-038",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Je voudrais faire inspecter l'appartement avant de signer.",
+    "pos": "phrase",
+    "ipa": "[ʒə vudʁɛ fɛʁ ɛ̃spektɛ lapartamɑ̃ avɑ̃ də siɲe]",
+    "zh": "我想签约前检查一下房子。—— faire inspecter 是使役结构",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-039",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Y a-t-il des travaux prévus dans l'appartement ?",
+    "pos": "phrase",
+    "ipa": "[ja til de tʁavo pʁevu dɛ̃ lapartamɑ̃]",
+    "zh": "房子有计划中的装修吗？—— les travaux 是施工作业",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-s-040",
+    "lesson_id": "l-a2-p4",
+    "lemma": "Quand commence le préavis ?",
+    "pos": "phrase",
+    "ipa": "[kɑ̃ kɔ̃mɛ̃s lə pʁeavi]",
+    "zh": "退租通知什么时候开始算？—— préavis 是提前通知期，法国租客通常 3 个月",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
     "_id": "fa1-w11",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "bonsoir",
     "pos": "interj.",
     "ipa": "[bɔ̃swaʁ]",
@@ -1361,7 +3961,7 @@
   },
   {
     "_id": "fa1-w12",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "à bientôt",
     "pos": "loc.",
     "ipa": "[a bjɛ̃to]",
@@ -1371,7 +3971,7 @@
   },
   {
     "_id": "fa1-w13",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "mademoiselle",
     "pos": "n.f.",
     "ipa": "[mad mwazɛl]",
@@ -1381,7 +3981,7 @@
   },
   {
     "_id": "fa1-w14",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "monsieur",
     "pos": "n.m.",
     "ipa": "[mə sjø]",
@@ -1391,7 +3991,7 @@
   },
   {
     "_id": "fa1-w15",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "madame",
     "pos": "n.f.",
     "ipa": "[madam]",
@@ -1401,7 +4001,7 @@
   },
   {
     "_id": "fa1-w16",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v1",
     "lemma": "la nationalité",
     "pos": "n.f.",
     "ipa": "[nɑsjɔnalite]",
@@ -1411,7 +4011,7 @@
   },
   {
     "_id": "fa1-w17",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "la mère",
     "pos": "n.f.",
     "ipa": "[mɛʁ]",
@@ -1421,7 +4021,7 @@
   },
   {
     "_id": "fa1-w18",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "le père",
     "pos": "n.m.",
     "ipa": "[pɛʁ]",
@@ -1431,7 +4031,7 @@
   },
   {
     "_id": "fa1-w19",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "le frère",
     "pos": "n.m.",
     "ipa": "[fʁɛʁ]",
@@ -1441,7 +4041,7 @@
   },
   {
     "_id": "fa1-w20",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "la sœur",
     "pos": "n.f.",
     "ipa": "[sœʁ]",
@@ -1451,7 +4051,7 @@
   },
   {
     "_id": "fa1-w21",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "l'enfant",
     "pos": "n.m/f.",
     "ipa": "[ɑ̃fɑ̃]",
@@ -1461,7 +4061,7 @@
   },
   {
     "_id": "fa1-w22",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v2",
     "lemma": "l'ami",
     "pos": "n.m.",
     "ipa": "[ami]",
@@ -1470,108 +4070,8 @@
     "level": "A1"
   },
   {
-    "_id": "fa1-w23",
-    "lesson_id": "l-a1-v",
-    "lemma": "lundi",
-    "pos": "n.m.",
-    "ipa": "[lœ̃di]",
-    "zh": "星期一",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w24",
-    "lesson_id": "l-a1-v",
-    "lemma": "mardi",
-    "pos": "n.m.",
-    "ipa": "[maʁdi]",
-    "zh": "星期二",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w25",
-    "lesson_id": "l-a1-v",
-    "lemma": "mercredi",
-    "pos": "n.m.",
-    "ipa": "[mɛʁkʁədi]",
-    "zh": "星期三",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w26",
-    "lesson_id": "l-a1-v",
-    "lemma": "jeudi",
-    "pos": "n.m.",
-    "ipa": "[ʒødi]",
-    "zh": "星期四",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w27",
-    "lesson_id": "l-a1-v",
-    "lemma": "vendredi",
-    "pos": "n.m.",
-    "ipa": "[vɑ̃dʁədi]",
-    "zh": "星期五",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w28",
-    "lesson_id": "l-a1-v",
-    "lemma": "samedi",
-    "pos": "n.m.",
-    "ipa": "[samdi]",
-    "zh": "星期六",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w29",
-    "lesson_id": "l-a1-v",
-    "lemma": "le matin",
-    "pos": "n.m.",
-    "ipa": "[matɛ̃]",
-    "zh": "早上",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w30",
-    "lesson_id": "l-a1-v",
-    "lemma": "aujourd'hui",
-    "pos": "adv.",
-    "ipa": "[oʒuʁdɥi]",
-    "zh": "今天",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w31",
-    "lesson_id": "l-a1-v",
-    "lemma": "demain",
-    "pos": "adv.",
-    "ipa": "[dəmɛ̃]",
-    "zh": "明天",
-    "column": "word",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-w32",
-    "lesson_id": "l-a1-v",
-    "lemma": "hier",
-    "pos": "adv.",
-    "ipa": "[jɛʁ]",
-    "zh": "昨天",
-    "column": "word",
-    "level": "A1"
-  },
-  {
     "_id": "fa1-w33",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "le lait",
     "pos": "n.m.",
     "ipa": "[lɛ]",
@@ -1581,7 +4081,7 @@
   },
   {
     "_id": "fa1-w34",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "le fromage",
     "pos": "n.m.",
     "ipa": "[fʁɔmaʒ]",
@@ -1591,7 +4091,7 @@
   },
   {
     "_id": "fa1-w35",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "la viande",
     "pos": "n.f.",
     "ipa": "[vjɑ̃d]",
@@ -1601,7 +4101,7 @@
   },
   {
     "_id": "fa1-w36",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "le poisson",
     "pos": "n.m.",
     "ipa": "[pwasɔ̃]",
@@ -1611,7 +4111,7 @@
   },
   {
     "_id": "fa1-w37",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "les légumes",
     "pos": "n.m.pl.",
     "ipa": "[leɡym]",
@@ -1621,7 +4121,7 @@
   },
   {
     "_id": "fa1-w38",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "la pomme",
     "pos": "n.f.",
     "ipa": "[pɔm]",
@@ -1631,7 +4131,7 @@
   },
   {
     "_id": "fa1-w39",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v3",
     "lemma": "le sucre",
     "pos": "n.m.",
     "ipa": "[sykʁ]",
@@ -1641,7 +4141,7 @@
   },
   {
     "_id": "fa1-w40",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v4",
     "lemma": "le magasin",
     "pos": "n.m.",
     "ipa": "[maɡazɛ̃]",
@@ -1651,7 +4151,7 @@
   },
   {
     "_id": "fa1-w41",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v4",
     "lemma": "le prix",
     "pos": "n.m.",
     "ipa": "[pʁi]",
@@ -1661,7 +4161,7 @@
   },
   {
     "_id": "fa1-w42",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v4",
     "lemma": "l'argent",
     "pos": "n.m.",
     "ipa": "[aʁʒɑ̃]",
@@ -1671,7 +4171,7 @@
   },
   {
     "_id": "fa1-w43",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v4",
     "lemma": "payer",
     "pos": "v.",
     "ipa": "[pɛje]",
@@ -1681,7 +4181,7 @@
   },
   {
     "_id": "fa1-w44",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v4",
     "lemma": "la carte",
     "pos": "n.f.",
     "ipa": "[kaʁt]",
@@ -1690,68 +4190,108 @@
     "level": "A1"
   },
   {
-    "_id": "fa1-w45",
-    "lesson_id": "l-a1-v",
-    "lemma": "le métro",
+    "_id": "fa1-w23",
+    "lesson_id": "l-a1-v5",
+    "lemma": "lundi",
     "pos": "n.m.",
-    "ipa": "[metʁo]",
-    "zh": "地铁",
+    "ipa": "[lœ̃di]",
+    "zh": "星期一",
     "column": "word",
     "level": "A1"
   },
   {
-    "_id": "fa1-w46",
-    "lesson_id": "l-a1-v",
-    "lemma": "le bus",
+    "_id": "fa1-w24",
+    "lesson_id": "l-a1-v5",
+    "lemma": "mardi",
     "pos": "n.m.",
-    "ipa": "[bys]",
-    "zh": "公交车",
+    "ipa": "[maʁdi]",
+    "zh": "星期二",
     "column": "word",
     "level": "A1"
   },
   {
-    "_id": "fa1-w47",
-    "lesson_id": "l-a1-v",
-    "lemma": "le taxi",
+    "_id": "fa1-w25",
+    "lesson_id": "l-a1-v5",
+    "lemma": "mercredi",
     "pos": "n.m.",
-    "ipa": "[taksi]",
-    "zh": "出租车",
+    "ipa": "[mɛʁkʁədi]",
+    "zh": "星期三",
     "column": "word",
     "level": "A1"
   },
   {
-    "_id": "fa1-w48",
-    "lesson_id": "l-a1-v",
-    "lemma": "la rue",
-    "pos": "n.f.",
-    "ipa": "[ʁy]",
-    "zh": "街道",
+    "_id": "fa1-w26",
+    "lesson_id": "l-a1-v5",
+    "lemma": "jeudi",
+    "pos": "n.m.",
+    "ipa": "[ʒødi]",
+    "zh": "星期四",
     "column": "word",
     "level": "A1"
   },
   {
-    "_id": "fa1-w49",
-    "lesson_id": "l-a1-v",
-    "lemma": "à gauche",
-    "pos": "loc.",
-    "ipa": "[a ɡoʃ]",
-    "zh": "在左边",
+    "_id": "fa1-w27",
+    "lesson_id": "l-a1-v5",
+    "lemma": "vendredi",
+    "pos": "n.m.",
+    "ipa": "[vɑ̃dʁədi]",
+    "zh": "星期五",
     "column": "word",
     "level": "A1"
   },
   {
-    "_id": "fa1-w50",
-    "lesson_id": "l-a1-v",
-    "lemma": "tout droit",
-    "pos": "loc.",
-    "ipa": "[tu dʁwa]",
-    "zh": "一直往前",
+    "_id": "fa1-w28",
+    "lesson_id": "l-a1-v5",
+    "lemma": "samedi",
+    "pos": "n.m.",
+    "ipa": "[samdi]",
+    "zh": "星期六",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w29",
+    "lesson_id": "l-a1-v5",
+    "lemma": "le matin",
+    "pos": "n.m.",
+    "ipa": "[matɛ̃]",
+    "zh": "早上",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w30",
+    "lesson_id": "l-a1-v5",
+    "lemma": "aujourd'hui",
+    "pos": "adv.",
+    "ipa": "[oʒuʁdɥi]",
+    "zh": "今天",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w31",
+    "lesson_id": "l-a1-v5",
+    "lemma": "demain",
+    "pos": "adv.",
+    "ipa": "[dəmɛ̃]",
+    "zh": "明天",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w32",
+    "lesson_id": "l-a1-v5",
+    "lemma": "hier",
+    "pos": "adv.",
+    "ipa": "[jɛʁ]",
+    "zh": "昨天",
     "column": "word",
     "level": "A1"
   },
   {
     "_id": "fa1-w51",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v6",
     "lemma": "la maison",
     "pos": "n.f.",
     "ipa": "[mɛzɔ̃]",
@@ -1761,7 +4301,7 @@
   },
   {
     "_id": "fa1-w52",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v6",
     "lemma": "la porte",
     "pos": "n.f.",
     "ipa": "[pɔʁt]",
@@ -1771,7 +4311,7 @@
   },
   {
     "_id": "fa1-w53",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v6",
     "lemma": "la table",
     "pos": "n.f.",
     "ipa": "[tabl]",
@@ -1780,8 +4320,68 @@
     "level": "A1"
   },
   {
+    "_id": "fa1-w45",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le métro",
+    "pos": "n.m.",
+    "ipa": "[metʁo]",
+    "zh": "地铁",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w46",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le bus",
+    "pos": "n.m.",
+    "ipa": "[bys]",
+    "zh": "公交车",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w47",
+    "lesson_id": "l-a1-v7",
+    "lemma": "le taxi",
+    "pos": "n.m.",
+    "ipa": "[taksi]",
+    "zh": "出租车",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w48",
+    "lesson_id": "l-a1-v7",
+    "lemma": "la rue",
+    "pos": "n.f.",
+    "ipa": "[ʁy]",
+    "zh": "街道",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w49",
+    "lesson_id": "l-a1-v7",
+    "lemma": "à gauche",
+    "pos": "loc.",
+    "ipa": "[a ɡoʃ]",
+    "zh": "在左边",
+    "column": "word",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-w50",
+    "lesson_id": "l-a1-v7",
+    "lemma": "tout droit",
+    "pos": "loc.",
+    "ipa": "[tu dʁwa]",
+    "zh": "一直往前",
+    "column": "word",
+    "level": "A1"
+  },
+  {
     "_id": "fa1-w54",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v8",
     "lemma": "la tête",
     "pos": "n.f.",
     "ipa": "[tɛt]",
@@ -1791,7 +4391,7 @@
   },
   {
     "_id": "fa1-w55",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v8",
     "lemma": "la main",
     "pos": "n.f.",
     "ipa": "[mɛ̃]",
@@ -1801,7 +4401,7 @@
   },
   {
     "_id": "fa1-w56",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v8",
     "lemma": "malade",
     "pos": "adj.",
     "ipa": "[malad]",
@@ -1811,7 +4411,7 @@
   },
   {
     "_id": "fa1-w57",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v8",
     "lemma": "le médecin",
     "pos": "n.m.",
     "ipa": "[medsɛ̃]",
@@ -1821,7 +4421,7 @@
   },
   {
     "_id": "fa1-w58",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v9",
     "lemma": "l'école",
     "pos": "n.f.",
     "ipa": "[ekɔl]",
@@ -1831,7 +4431,7 @@
   },
   {
     "_id": "fa1-w59",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v9",
     "lemma": "le livre",
     "pos": "n.m.",
     "ipa": "[livʁ]",
@@ -1841,7 +4441,7 @@
   },
   {
     "_id": "fa1-w60",
-    "lesson_id": "l-a1-v",
+    "lesson_id": "l-a1-v9",
     "lemma": "le travail",
     "pos": "n.m.",
     "ipa": "[tʁavaj]",
@@ -1851,7 +4451,7 @@
   },
   {
     "_id": "fa2-w11",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v1",
     "lemma": "une démarche",
     "pos": "n.f.",
     "ipa": "[de maʁʃ]",
@@ -1861,7 +4461,7 @@
   },
   {
     "_id": "fa2-w12",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v1",
     "lemma": "un formulaire",
     "pos": "n.m.",
     "ipa": "[fɔʁmylɛʁ]",
@@ -1871,7 +4471,7 @@
   },
   {
     "_id": "fa2-w13",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v1",
     "lemma": "un dossier",
     "pos": "n.m.",
     "ipa": "[dɔsje]",
@@ -1881,8 +4481,8 @@
   },
   {
     "_id": "fa2-w14",
-    "lesson_id": "l-a2-v",
-    "lemma": " une attestation",
+    "lesson_id": "l-a2-v1",
+    "lemma": "une attestation",
     "pos": "n.f.",
     "ipa": "[atestasjɔ̃]",
     "zh": "证明、凭证",
@@ -1891,7 +4491,7 @@
   },
   {
     "_id": "fa2-w15",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v1",
     "lemma": "un délai",
     "pos": "n.m.",
     "ipa": "[delɛ]",
@@ -1901,7 +4501,7 @@
   },
   {
     "_id": "fa2-w16",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v1",
     "lemma": "disponible",
     "pos": "adj.",
     "ipa": "[disponibl]",
@@ -1911,7 +4511,7 @@
   },
   {
     "_id": "fa2-w17",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "un appartement",
     "pos": "n.m.",
     "ipa": "[apaʁtəmɑ̃]",
@@ -1921,7 +4521,7 @@
   },
   {
     "_id": "fa2-w18",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "le loyer",
     "pos": "n.m.",
     "ipa": "[lwaje]",
@@ -1931,7 +4531,7 @@
   },
   {
     "_id": "fa2-w19",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "le quartier",
     "pos": "n.m.",
     "ipa": "[kaʁtje]",
@@ -1941,7 +4541,7 @@
   },
   {
     "_id": "fa2-w20",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "le voisin",
     "pos": "n.m.",
     "ipa": "[vwazɛ̃]",
@@ -1951,7 +4551,7 @@
   },
   {
     "_id": "fa2-w21",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "meublé",
     "pos": "adj.",
     "ipa": "[mœble]",
@@ -1961,7 +4561,7 @@
   },
   {
     "_id": "fa2-w22",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v2",
     "lemma": "le chauffage",
     "pos": "n.m.",
     "ipa": "[ʃofaʒ]",
@@ -1971,7 +4571,7 @@
   },
   {
     "_id": "fa2-w23",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "un emploi",
     "pos": "n.m.",
     "ipa": "[ɑ̃plwa]",
@@ -1981,7 +4581,7 @@
   },
   {
     "_id": "fa2-w24",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "un collègue",
     "pos": "n.m.",
     "ipa": "[kɔlɛɡ]",
@@ -1991,7 +4591,7 @@
   },
   {
     "_id": "fa2-w25",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "un entretien",
     "pos": "n.m.",
     "ipa": "[ɑ̃tʁətjɛ̃]",
@@ -2001,7 +4601,7 @@
   },
   {
     "_id": "fa2-w26",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "un stage",
     "pos": "n.m.",
     "ipa": "[staʒ]",
@@ -2011,7 +4611,7 @@
   },
   {
     "_id": "fa2-w27",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "un diplôme",
     "pos": "n.m.",
     "ipa": "[diplom]",
@@ -2021,7 +4621,7 @@
   },
   {
     "_id": "fa2-w28",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v3",
     "lemma": "une réunion",
     "pos": "n.f.",
     "ipa": "[ʁeynjɔ̃]",
@@ -2031,7 +4631,7 @@
   },
   {
     "_id": "fa2-w29",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "un itinéraire",
     "pos": "n.m.",
     "ipa": "[itineʁɛʁ]",
@@ -2041,7 +4641,7 @@
   },
   {
     "_id": "fa2-w30",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "une réservation",
     "pos": "n.f.",
     "ipa": "[ʁezɛʁvasjɔ̃]",
@@ -2051,7 +4651,7 @@
   },
   {
     "_id": "fa2-w31",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "une valise",
     "pos": "n.f.",
     "ipa": "[valiz]",
@@ -2061,7 +4661,7 @@
   },
   {
     "_id": "fa2-w32",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "un passeport",
     "pos": "n.m.",
     "ipa": "[paspɔʁ]",
@@ -2071,7 +4671,7 @@
   },
   {
     "_id": "fa2-w33",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "un vol",
     "pos": "n.m.",
     "ipa": "[vɔl]",
@@ -2081,7 +4681,7 @@
   },
   {
     "_id": "fa2-w34",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v4",
     "lemma": "un péage",
     "pos": "n.m.",
     "ipa": "[peaʒ]",
@@ -2091,7 +4691,7 @@
   },
   {
     "_id": "fa2-w35",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v5",
     "lemma": "une douleur",
     "pos": "n.f.",
     "ipa": "[dulœʁ]",
@@ -2101,7 +4701,7 @@
   },
   {
     "_id": "fa2-w36",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v5",
     "lemma": "la fièvre",
     "pos": "n.f.",
     "ipa": "[fjɛvʁ]",
@@ -2111,7 +4711,7 @@
   },
   {
     "_id": "fa2-w37",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v5",
     "lemma": "une ordonnance",
     "pos": "n.f.",
     "ipa": "[ɔʁdɔnɑ̃s]",
@@ -2121,7 +4721,7 @@
   },
   {
     "_id": "fa2-w38",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v5",
     "lemma": "un médicament",
     "pos": "n.m.",
     "ipa": "[medikamɑ̃]",
@@ -2131,7 +4731,7 @@
   },
   {
     "_id": "fa2-w39",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v5",
     "lemma": "une clinique",
     "pos": "n.f.",
     "ipa": "[klinik]",
@@ -2141,7 +4741,7 @@
   },
   {
     "_id": "fa2-w40",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v6",
     "lemma": "une remise",
     "pos": "n.f.",
     "ipa": "[ʁəmiz]",
@@ -2151,7 +4751,7 @@
   },
   {
     "_id": "fa2-w41",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v6",
     "lemma": "une caisse",
     "pos": "n.f.",
     "ipa": "[kɛs]",
@@ -2161,7 +4761,7 @@
   },
   {
     "_id": "fa2-w42",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v6",
     "lemma": "un reçu",
     "pos": "n.m.",
     "ipa": "[ʁəsy]",
@@ -2171,7 +4771,7 @@
   },
   {
     "_id": "fa2-w43",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v6",
     "lemma": "échanger",
     "pos": "v.",
     "ipa": "[eʃɑ̃ʒe]",
@@ -2181,7 +4781,7 @@
   },
   {
     "_id": "fa2-w44",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v6",
     "lemma": "un emballage",
     "pos": "n.m.",
     "ipa": "[ɑ̃balɑʒ]",
@@ -2191,7 +4791,7 @@
   },
   {
     "_id": "fa2-w45",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v7",
     "lemma": "un loisir",
     "pos": "n.m.",
     "ipa": "[lwaziʁ]",
@@ -2201,7 +4801,7 @@
   },
   {
     "_id": "fa2-w46",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v7",
     "lemma": "un spectacle",
     "pos": "n.m.",
     "ipa": "[spɛktakl]",
@@ -2211,7 +4811,7 @@
   },
   {
     "_id": "fa2-w47",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v7",
     "lemma": "une sortie",
     "pos": "n.f.",
     "ipa": "[sɔʁti]",
@@ -2221,7 +4821,7 @@
   },
   {
     "_id": "fa2-w48",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v7",
     "lemma": "un voyage",
     "pos": "n.m.",
     "ipa": "[vwajaʒ]",
@@ -2231,7 +4831,7 @@
   },
   {
     "_id": "fa2-w49",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v7",
     "lemma": "la lecture",
     "pos": "n.f.",
     "ipa": "[lɛktyʁ]",
@@ -2241,7 +4841,7 @@
   },
   {
     "_id": "fa2-w50",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v8",
     "lemma": "la pluie",
     "pos": "n.f.",
     "ipa": "[plɥi]",
@@ -2251,7 +4851,7 @@
   },
   {
     "_id": "fa2-w51",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v8",
     "lemma": "la neige",
     "pos": "n.f.",
     "ipa": "[nɛʒ]",
@@ -2261,7 +4861,7 @@
   },
   {
     "_id": "fa2-w52",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v8",
     "lemma": "le vent",
     "pos": "n.m.",
     "ipa": "[vɑ̃]",
@@ -2271,7 +4871,7 @@
   },
   {
     "_id": "fa2-w53",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v8",
     "lemma": "le soleil",
     "pos": "n.m.",
     "ipa": "[sɔlɛj]",
@@ -2281,7 +4881,7 @@
   },
   {
     "_id": "fa2-w54",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v8",
     "lemma": "nuageux",
     "pos": "adj.",
     "ipa": "[nɥaʒø]",
@@ -2291,7 +4891,7 @@
   },
   {
     "_id": "fa2-w55",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "une habitude",
     "pos": "n.f.",
     "ipa": "[abitɥd]",
@@ -2301,7 +4901,7 @@
   },
   {
     "_id": "fa2-w56",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "une envie",
     "pos": "n.f.",
     "ipa": "[ɑ̃vi]",
@@ -2311,7 +4911,7 @@
   },
   {
     "_id": "fa2-w57",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "un avis",
     "pos": "n.m.",
     "ipa": "[avi]",
@@ -2321,7 +4921,7 @@
   },
   {
     "_id": "fa2-w58",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "une raison",
     "pos": "n.f.",
     "ipa": "[ʁɛzɔ̃]",
@@ -2331,7 +4931,7 @@
   },
   {
     "_id": "fa2-w59",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "un problème",
     "pos": "n.m.",
     "ipa": "[pʁɔblɛm]",
@@ -2341,7 +4941,7 @@
   },
   {
     "_id": "fa2-w60",
-    "lesson_id": "l-a2-v",
+    "lesson_id": "l-a2-v9",
     "lemma": "une solution",
     "pos": "n.f.",
     "ipa": "[solysjɔ̃]",
@@ -2350,10 +4950,30 @@
     "level": "A2"
   },
   {
+    "_id": "fa1-p27",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Il est quelle heure ?",
+    "pos": "phrase",
+    "ipa": "[il ɛ kɛl œʁ]",
+    "zh": "现在几点？——口语最常用",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-p39",
+    "lesson_id": "l-a1-p2",
+    "lemma": "Où est la gare, s'il vous plaît ?",
+    "pos": "phrase",
+    "ipa": "[u ɛ la ɡaʁ sil vu plɛ]",
+    "zh": "请问火车站在哪儿？",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
     "_id": "fa1-p21",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "Comment ça va ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[kɔmɑ̃ sa va]",
     "zh": "你好吗？——熟人间日常问候",
     "column": "phrase",
@@ -2361,9 +4981,9 @@
   },
   {
     "_id": "fa1-p22",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "Ça va bien, merci.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sa va bjɛ̃ mɛʁsi]",
     "zh": "我很好，谢谢。",
     "column": "phrase",
@@ -2371,9 +4991,9 @@
   },
   {
     "_id": "fa1-p23",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "Quel est votre nom ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[kɛl ɛ vɔtʁ nɔ̃]",
     "zh": "您叫什么名字？——较正式",
     "column": "phrase",
@@ -2381,9 +5001,9 @@
   },
   {
     "_id": "fa1-p24",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "D'où venez-vous ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[du vəne vu]",
     "zh": "您来自哪里？",
     "column": "phrase",
@@ -2391,9 +5011,9 @@
   },
   {
     "_id": "fa1-p25",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "J'habite en Chine.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒabit ɑ̃ ʃin]",
     "zh": "我住在中国。",
     "column": "phrase",
@@ -2401,39 +5021,19 @@
   },
   {
     "_id": "fa1-p26",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "Je suis chinois / chinoise.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə sɥi ʃinwa / ʃinwaz]",
     "zh": "我是中国人（男/女）。",
     "column": "phrase",
     "level": "A1"
   },
   {
-    "_id": "fa1-p27",
-    "lesson_id": "l-a1-p",
-    "lemma": "Il est quelle heure ?",
-    "pos": "loc.",
-    "ipa": "[il ɛ kɛl œʁ]",
-    "zh": "现在几点？——口语最常用",
-    "column": "phrase",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-p28",
-    "lesson_id": "l-a1-p",
-    "lemma": "C'est mon anniversaire.",
-    "pos": "loc.",
-    "ipa": "[sɛ mɔ̃ nanivɛʁsɛʁ]",
-    "zh": "今天是我的生日。",
-    "column": "phrase",
-    "level": "A1"
-  },
-  {
     "_id": "fa1-p29",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "Bonne nuit !",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[bɔn nɥi]",
     "zh": "晚安！",
     "column": "phrase",
@@ -2441,59 +5041,39 @@
   },
   {
     "_id": "fa1-p30",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p11",
     "lemma": "À demain !",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[a dəmɛ̃]",
     "zh": "明天见！",
     "column": "phrase",
     "level": "A1"
   },
   {
-    "_id": "fa1-p31",
-    "lesson_id": "l-a1-p",
-    "lemma": "Je t'aime.",
-    "pos": "loc.",
-    "ipa": "[ʒə tɛm]",
-    "zh": "我爱你。",
-    "column": "phrase",
-    "level": "A1"
-  },
-  {
-    "_id": "fa1-p32",
-    "lesson_id": "l-a1-p",
-    "lemma": "Félicitations !",
-    "pos": "loc.",
-    "ipa": "[felisitasjɔ̃]",
-    "zh": "恭喜！",
+    "_id": "fa1-p40",
+    "lesson_id": "l-a1-p11",
+    "lemma": "Merci beaucoup !",
+    "pos": "phrase",
+    "ipa": "[mɛʁsi bokup]",
+    "zh": "非常感谢！",
     "column": "phrase",
     "level": "A1"
   },
   {
     "_id": "fa1-p33",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p12",
     "lemma": "Bon appétit !",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[bɔn apeti]",
     "zh": "祝你好胃口！——开饭前必说",
     "column": "phrase",
     "level": "A1"
   },
   {
-    "_id": "fa1-p34",
-    "lesson_id": "l-a1-p",
-    "lemma": "Santé !",
-    "pos": "loc.",
-    "ipa": "[sɑ̃te]",
-    "zh": "干杯！——碰杯时说",
-    "column": "phrase",
-    "level": "A1"
-  },
-  {
     "_id": "fa1-p35",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p12",
     "lemma": "Je voudrais un café.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə vudʁɛ œ̃ kafe]",
     "zh": "我想要一杯咖啡。",
     "column": "phrase",
@@ -2501,9 +5081,9 @@
   },
   {
     "_id": "fa1-p36",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p12",
     "lemma": "L'addition, s'il vous plaît.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ladisjɔ̃ sil vu plɛ]",
     "zh": "请结账。",
     "column": "phrase",
@@ -2511,9 +5091,9 @@
   },
   {
     "_id": "fa1-p37",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p12",
     "lemma": "C'est délicieux !",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sɛ delisjø]",
     "zh": "太好吃了！",
     "column": "phrase",
@@ -2521,39 +5101,59 @@
   },
   {
     "_id": "fa1-p38",
-    "lesson_id": "l-a1-p",
+    "lesson_id": "l-a1-p12",
     "lemma": "Je n'ai pas faim.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə ne pa fɛ̃]",
     "zh": "我不饿。",
     "column": "phrase",
     "level": "A1"
   },
   {
-    "_id": "fa1-p39",
-    "lesson_id": "l-a1-p",
-    "lemma": "Où est la gare, s'il vous plaît ?",
-    "pos": "loc.",
-    "ipa": "[u ɛ la ɡaʁ sil vu plɛ]",
-    "zh": "请问火车站在哪儿？",
+    "_id": "fa1-p28",
+    "lesson_id": "l-a1-p13",
+    "lemma": "C'est mon anniversaire.",
+    "pos": "phrase",
+    "ipa": "[sɛ mɔ̃ nanivɛʁsɛʁ]",
+    "zh": "今天是我的生日。",
     "column": "phrase",
     "level": "A1"
   },
   {
-    "_id": "fa1-p40",
-    "lesson_id": "l-a1-p",
-    "lemma": "Merci beaucoup !",
-    "pos": "loc.",
-    "ipa": "[mɛʁsi bokup]",
-    "zh": "非常感谢！",
+    "_id": "fa1-p31",
+    "lesson_id": "l-a1-p13",
+    "lemma": "Je t'aime.",
+    "pos": "phrase",
+    "ipa": "[ʒə tɛm]",
+    "zh": "我爱你。",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-p32",
+    "lesson_id": "l-a1-p13",
+    "lemma": "Félicitations !",
+    "pos": "phrase",
+    "ipa": "[felisitasjɔ̃]",
+    "zh": "恭喜！",
+    "column": "phrase",
+    "level": "A1"
+  },
+  {
+    "_id": "fa1-p34",
+    "lesson_id": "l-a1-p13",
+    "lemma": "Santé !",
+    "pos": "phrase",
+    "ipa": "[sɑ̃te]",
+    "zh": "干杯！——碰杯时说",
     "column": "phrase",
     "level": "A1"
   },
   {
     "_id": "fa2-p21",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Ça ne fait rien.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sa nə fɛ ʁjɛ̃]",
     "zh": "没关系。",
     "column": "phrase",
@@ -2561,9 +5161,9 @@
   },
   {
     "_id": "fa2-p22",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Je vous en prie.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə vuz ɑ̃ pʁi]",
     "zh": "不客气（回应感谢）。",
     "column": "phrase",
@@ -2571,9 +5171,9 @@
   },
   {
     "_id": "fa2-p23",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Pouvez-vous m'aider ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[puve vu mede]",
     "zh": "您能帮我一下吗？",
     "column": "phrase",
@@ -2581,9 +5181,9 @@
   },
   {
     "_id": "fa2-p24",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Je cherche…",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə ʃɛʁʃ]",
     "zh": "我在找……——买东西、找路都好用",
     "column": "phrase",
@@ -2591,9 +5191,9 @@
   },
   {
     "_id": "fa2-p25",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "C'est à quel prix ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sɛ a kɛl pʁi]",
     "zh": "这个什么价？",
     "column": "phrase",
@@ -2601,9 +5201,9 @@
   },
   {
     "_id": "fa2-p26",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Vous acceptez la carte ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[vu aksɛpte la kaʁt]",
     "zh": "可以刷卡吗？",
     "column": "phrase",
@@ -2611,9 +5211,9 @@
   },
   {
     "_id": "fa2-p27",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p5",
     "lemma": "Je voudrais changer cet article.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə vudʁɛ ʃɑ̃ʒe sɛt aʁtikl]",
     "zh": "我想换这件商品。",
     "column": "phrase",
@@ -2621,9 +5221,9 @@
   },
   {
     "_id": "fa2-p28",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Il faut que je parte.",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[il fo kə ʒə paʁt]",
     "zh": "我得走了。",
     "column": "phrase",
@@ -2631,9 +5231,9 @@
   },
   {
     "_id": "fa2-p29",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Je suis en train de…",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ʒə sɥi ɑ̃ tʁɛ̃ də]",
     "zh": "我正在……——强调动作进行中",
     "column": "phrase",
@@ -2641,29 +5241,19 @@
   },
   {
     "_id": "fa2-p30",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Ça fait longtemps que…",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sa fɛ lɔ̃tɑ̃ kə]",
     "zh": "……已经很久了",
     "column": "phrase",
     "level": "A2"
   },
   {
-    "_id": "fa2-p31",
-    "lesson_id": "l-a2-p",
-    "lemma": "Je me demande si…",
-    "pos": "loc.",
-    "ipa": "[ʒə mə dəmɑ̃d si]",
-    "zh": "我想知道是否……",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
     "_id": "fa2-p32",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Tu veux qu'on se retrouve ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ty vø kɔ̃ sə ʁətʁuv]",
     "zh": "我们要不要碰个面？",
     "column": "phrase",
@@ -2671,69 +5261,19 @@
   },
   {
     "_id": "fa2-p33",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Ça te convient ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[sa tə kɔ̃vjɛ̃]",
     "zh": "这样你方便吗？——约时间用",
     "column": "phrase",
     "level": "A2"
   },
   {
-    "_id": "fa2-p34",
-    "lesson_id": "l-a2-p",
-    "lemma": "J'ai du mal à…",
-    "pos": "loc.",
-    "ipa": "[ʒe dy mal a]",
-    "zh": "我做……有点困难",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
-    "_id": "fa2-p35",
-    "lesson_id": "l-a2-p",
-    "lemma": "Je n'y peux rien.",
-    "pos": "loc.",
-    "ipa": "[ʒə ni pø ʁjɛ̃]",
-    "zh": "我无能为力。",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
-    "_id": "fa2-p36",
-    "lesson_id": "l-a2-p",
-    "lemma": "Autant valoir attendre.",
-    "pos": "loc.",
-    "ipa": "[otɑ̃ valwaʁ atɑ̃dʁ]",
-    "zh": "还是等等比较好。",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
-    "_id": "fa2-p37",
-    "lesson_id": "l-a2-p",
-    "lemma": "Le temps passe vite.",
-    "pos": "loc.",
-    "ipa": "[lə tɑ̃ pas vit]",
-    "zh": "时间过得真快。",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
-    "_id": "fa2-p38",
-    "lesson_id": "l-a2-p",
-    "lemma": "Je préfère rester à la maison.",
-    "pos": "loc.",
-    "ipa": "[ʒə pʁefɛʁ ʁəste a la mɛzɔ̃]",
-    "zh": "我更想待在家里。",
-    "column": "phrase",
-    "level": "A2"
-  },
-  {
     "_id": "fa2-p39",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "Qu'est-ce que tu fais comme loisir ?",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[kɛs kə ty fɛ kɔm lwaziʁ]",
     "zh": "你有什么业余爱好？",
     "column": "phrase",
@@ -2741,11 +5281,71 @@
   },
   {
     "_id": "fa2-p40",
-    "lesson_id": "l-a2-p",
+    "lesson_id": "l-a2-p6",
     "lemma": "On pourrait…",
-    "pos": "loc.",
+    "pos": "phrase",
     "ipa": "[ɔ̃ puʁɛ]",
     "zh": "我们可以……——提建议的委婉说法",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p31",
+    "lesson_id": "l-a2-p7",
+    "lemma": "Je me demande si…",
+    "pos": "phrase",
+    "ipa": "[ʒə mə dəmɑ̃d si]",
+    "zh": "我想知道是否……",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p34",
+    "lesson_id": "l-a2-p7",
+    "lemma": "J'ai du mal à…",
+    "pos": "phrase",
+    "ipa": "[ʒe dy mal a]",
+    "zh": "我做……有点困难",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p35",
+    "lesson_id": "l-a2-p7",
+    "lemma": "Je n'y peux rien.",
+    "pos": "phrase",
+    "ipa": "[ʒə ni pø ʁjɛ̃]",
+    "zh": "我无能为力。",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p36",
+    "lesson_id": "l-a2-p7",
+    "lemma": "Autant valoir attendre.",
+    "pos": "phrase",
+    "ipa": "[otɑ̃ valwaʁ atɑ̃dʁ]",
+    "zh": "还是等等比较好。",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p37",
+    "lesson_id": "l-a2-p7",
+    "lemma": "Le temps passe vite.",
+    "pos": "phrase",
+    "ipa": "[lə tɑ̃ pas vit]",
+    "zh": "时间过得真快。",
+    "column": "phrase",
+    "level": "A2"
+  },
+  {
+    "_id": "fa2-p38",
+    "lesson_id": "l-a2-p7",
+    "lemma": "Je préfère rester à la maison.",
+    "pos": "phrase",
+    "ipa": "[ʒə pʁefɛʁ ʁəste a la mɛzɔ̃]",
+    "zh": "我更想待在家里。",
     "column": "phrase",
     "level": "A2"
   }

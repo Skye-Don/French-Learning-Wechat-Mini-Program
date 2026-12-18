@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
 }
-.search__icon { font-size: 30rpx; color: var(--c-ink-3); margin-right: 12rpx; line-height: 1; }
+.search__icon { width: 30rpx; height: 30rpx; margin-right: 12rpx; flex: 0 0 30rpx; }
 .search__input { flex: 1; font-size: 26rpx; color: var(--c-ink); }
 .search__ph { color: #B9BFC9; }
 .search__clear {
@@ -241,6 +241,8 @@
   font-size: 46rpx;
   line-height: 108rpx;
 }
+/* 空态图标：敞口收纳盒（灰描边） */
+.nores__ico { width: 48rpx; height: 48rpx; }
 .nores__fr {
   font-size: 38rpx;
   font-style: italic;
@@ -281,6 +283,7 @@
   transition: transform 0.1s ease, background 0.1s ease;
 }
 .newbtn--press { transform: scale(0.98); background: var(--c-blue-soft); }
-.newbtn__plus { font-size: 32rpx; color: var(--c-blue); line-height: 1; }
+/* 加号图标：Icon Set v1.2 · icon-func-plus（白底深蓝版） */
+.newbtn__plus-img { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .newbtn__fr { font-size: 25rpx; font-weight: 500; color: var(--c-blue); }
 .newbtn__zh { font-size: 19rpx; color: var(--c-ink-3); }

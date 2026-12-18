@@ -8,7 +8,7 @@
     </view>
 
     <view class="doc__title serif">用户服务协议</view>
-    <view class="doc__meta">版本号：V1.0　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
+    <view class="doc__meta">版本号：V1.1.6　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
 
     <view class="clause">
       <view class="clause__h">一、协议的适用范围</view>

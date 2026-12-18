@@ -47,27 +47,27 @@
   <view class="px mt-4">
     <view class="quick">
       <view class="quick__btn quick__btn--primary" bindtap="goNew">
-        <view class="quick__plus">＋</view>
+        <view class="quick__plus"><image class="quick__ico" src="/assets/icons/func/icon-func-plus-on@3x.png" mode="aspectFit" /></view>
         <view class="quick__text">Nouveau corpus</view>
         <view class="quick__zh">Nouveau corpus</view>
       </view>
       <view class="quick__btn" bindtap="goList">
-        <view class="quick__plus">☰</view>
+        <view class="quick__plus"><image class="quick__ico" src="/assets/icons/func/icon-func-list@3x.png" mode="aspectFit" /></view>
         <view class="quick__text">Corpus</view>
         <view class="quick__zh">Corpus & révision</view>
       </view>
       <view class="quick__btn" bindtap="goGrammar">
-        <view class="quick__plus">§</view>
+        <view class="quick__plus"><image class="quick__ico" src="/assets/icons/module/icon-module-grammar@3x.png" mode="aspectFit" /></view>
         <view class="quick__text">Grammaire</view>
         <view class="quick__zh">Grammaire</view>
       </view>
       <view class="quick__btn" bindtap="goAudio">
-        <view class="quick__plus">🎙</view>
+        <view class="quick__plus"><image class="quick__ico" src="/assets/icons/admin/icon-admin-mic@3x.png" mode="aspectFit" /></view>
         <view class="quick__text">Audio</view>
         <view class="quick__zh">Enregistrer la voix</view>
       </view>
       <view class="quick__btn" bindtap="goCards">
-        <view class="quick__plus">▤</view>
+        <view class="quick__plus"><image class="quick__ico" src="/assets/icons/func/icon-func-cards@3x.png" mode="aspectFit" /></view>
         <view class="quick__text">Cartes</view>
         <view class="quick__zh">Cartes & expressions</view>
       </view>

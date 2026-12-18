@@ -5,6 +5,10 @@
       {
         "type": "folder",
         "value": "assets/proto"
+      },
+      {
+        "type": "folder",
+        "value": "assets/icons-src"
       }
     ],
     "include": []

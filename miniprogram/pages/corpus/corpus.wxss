@@ -21,25 +21,12 @@
   padding: 0 30rpx;
   border: 1rpx solid var(--c-line);
 }
-.search__icon {
-  width: 26rpx;
-  height: 26rpx;
-  border: 3rpx solid var(--c-ink-3);
-  border-radius: 50%;
-  position: relative;
+/* 放大镜：改用设计师图标（Icon Set v1.2 · icon-func-search #6B7280） */
+.search__icon-img {
+  width: 30rpx;
+  height: 30rpx;
   margin-right: 20rpx;
-  flex-shrink: 0;
-}
-.search__icon::after {
-  content: '';
-  position: absolute;
-  right: -10rpx;
-  bottom: -8rpx;
-  width: 14rpx;
-  height: 3rpx;
-  background: var(--c-ink-3);
-  transform: rotate(45deg);
-  border-radius: 2rpx;
+  flex: 0 0 30rpx;
 }
 .search__input {
   flex: 1;

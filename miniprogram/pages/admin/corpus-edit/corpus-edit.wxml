@@ -241,7 +241,7 @@
         </view>
 
         <view class="media__add" bindtap="chooseMedia" hover-class="media__add--press">
-          <view class="media__plus">＋</view>
+          <image class="media__plus-img" src="/assets/icons/func/icon-func-plus@3x.png" mode="aspectFit" />
           <view class="media__hint">Image / vidéo</view>
           <view class="media__hint2">Image / Vidéo</view>
         </view>
