@@ -60,6 +60,12 @@
   color: #fff;
   text-transform: uppercase;
 }
+/* 无昵称时的中性剪影占位（白色描边，压在深蓝渐变圆底上） */
+.avatar__placeholder {
+  width: 84rpx;
+  height: 84rpx;
+  opacity: .92;
+}
 .head__name {
   margin-top: 24rpx;
   font-size: 48rpx;

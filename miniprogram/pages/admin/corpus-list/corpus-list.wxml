@@ -167,7 +167,7 @@
   <!-- 新建入口：挪进流程末尾，不再悬浮遮挡操作按钮 -->
   <view class="px mt-4">
     <view class="newbtn" catchtap="goNew" hover-class="newbtn--press" hover-stay-time="60">
-      <text class="newbtn__plus">＋</text>
+      <image class="newbtn__plus-img" src="/assets/icons/func/icon-func-plus@3x.png" mode="aspectFit" />
       <text class="newbtn__fr">Nouveau corpus</text>
       <text class="newbtn__zh">Nouveau corpus</text>
     </view>

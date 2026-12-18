@@ -147,7 +147,7 @@
 
   <!-- 新建入口 -->
   <view class="fabnew" bindtap="goNew" hover-class="fabnew--press" hover-stay-time="60">
-    <text class="fabnew__plus">＋</text>
+    <image class="fabnew__plus-img" src="/assets/icons/func/icon-func-plus-on@3x.png" mode="aspectFit" />
     <text>Nouvelle carte</text>
   </view>
 </view>
