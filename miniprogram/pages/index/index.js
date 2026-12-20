@@ -16,7 +16,7 @@ Page({
     progressPct: 0,
     daily: null,
     dailyMeta: {},
-    reviewCount: 15,
+    reviewCount: 0,
   },
 
   onLoad() {
@@ -67,10 +67,11 @@ Page({
   },
 
   async fetchAll() {
-    const [profileRes, summaryRes, dailyRes] = await Promise.all([
+    const [profileRes, summaryRes, dailyRes, dueRes] = await Promise.all([
       api.getUserProfile(),
       api.getTodaySummary(),
       api.dailyCorpus(),
+      api.getDueCards(),
     ])
 
     if (profileRes.code === 0) {
@@ -87,10 +88,14 @@ Page({
 
     const daily = dailyRes.code === 0 ? dailyRes.data : null
 
+    /* 待复习数与复习页共用 getDueCards，两处数字必然一致 */
+    const reviewCount = dueRes && dueRes.code === 0 ? (dueRes.data.total || 0) : 0
+
     this.setData({
       loading: false,
       summary,
       progressPct: pct,
+      reviewCount,
       daily,
       dailyMeta: daily
         ? {

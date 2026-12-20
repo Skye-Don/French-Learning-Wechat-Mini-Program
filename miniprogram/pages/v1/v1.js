@@ -15,6 +15,7 @@ const api = require('../../services/api')
 const D = require('../../services/v1-data')
 const audioPlayer = require('../../utils/audio')
 const { normalize, same } = require('../../utils/normalize')
+const { buildOptions } = require('../../utils/quiz')
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2']
 const KEYS = ['A', 'B', 'C', 'D']
@@ -36,11 +37,20 @@ Page({
 
     keys: KEYS,
 
-    // 复习
+    // 复习（四选一 + 答错翻转放大 + Prochain 3 秒锁定）
     reviewCards: [],
     revIndex: 0,
     revKnown: 0,
     revAgain: 0,
+    revLoading: false,
+    revOptions: [],        // [{ key, text, correct }]
+    revPicked: -1,
+    revAnswered: false,
+    revRight: false,
+    revZoom: false,        // 答错后卡片放大居中 + 灰黑遮罩
+    revFlipped: false,     // 放大后翻到背面
+    revLock: 0,            // Prochain 剩余锁定秒数（0 = 已解锁）
+    revScored: false,
 
     // 语法练习（配套练习仍在本页）
     // 练习
@@ -186,41 +196,113 @@ Page({
 
   retryQuiz() { this.startQuiz(this.data.targetLevel) },
 
-  /* ---------- 及时复习 ---------- */
-  startReview() {
-    // 演示数据：优先「上次答错」，再「昨天学过」。真机版可由 study/summary 扩展
-    const cards = [
-      { fr: 'je voudrais', zh: '我想要（条件式，比 je veux 委婉）', tag: '昨天学过', weak: false },
-      { fr: "s'il vous plaît", zh: '请（对陌生人用 vous 版）', tag: '上次答错 · 优先复习', weak: true },
-      { fr: 'bien cuite', zh: '烤透的（法棍口感，阴性与 baguette 一致）', tag: '昨天学过', weak: false },
-      { fr: "l'addition", zh: '账单（餐厅结账用）', tag: '3 天前', weak: false },
-      { fr: 'au revoir', zh: '再见', tag: '上次答错 · 优先复习', weak: true },
-    ]
-    this.setData({ reviewCards: cards, revIndex: 0, revKnown: 0, revAgain: 0, revFlipped: false })
+  /* ---------- 及时复习（真实数据 + 四选一） ---------- */
+  async startReview() {
+    this.setData({ revLoading: true, revIndex: 0, revKnown: 0, revAgain: 0 })
+    const res = await api.getDueCards()
+    const list = res && res.code === 0 ? (res.data.list || []) : []
+    this.setData({ reviewCards: list, revLoading: false })
+    if (list.length) this.loadReview(0)
   },
 
-  /* 复习翻卡：点卡片或点「还是没印象」都翻到背面看释义 */
+  /** 载入第 i 张复习卡并生成四选一 */
+  loadReview(i) {
+    const card = this.data.reviewCards[i]
+    if (!card) return
+    this.clearLock()
+    this.setData({
+      revIndex: i,
+      revOptions: buildOptions(card, this.data.reviewCards),
+      revPicked: -1,
+      revAnswered: false,
+      revRight: false,
+      revZoom: false,
+      revFlipped: false,
+      revLock: 0,
+      revScored: false,
+    })
+  },
+
+  /** 选一个选项：答对标绿；答错选中标红 + 正确标绿 + 卡片放大翻面 + Prochain 锁 3 秒 */
+  pickReview(e) {
+    if (this.data.revAnswered) return
+    const idx = Number(e.currentTarget.dataset.idx)
+    const opt = this.data.revOptions[idx]
+    if (!opt) return
+    const right = opt.correct
+    this.setData({
+      revPicked: idx,
+      revAnswered: true,
+      revRight: right,
+      /* 答错：卡片放大居中 + 灰黑遮罩 + 翻到背面看释义 */
+      revZoom: !right,
+      revFlipped: !right,
+    })
+    if (!right) this.startLock(3)
+  },
+
+  /** Prochain 锁定倒计时：促使学生至少看 3 秒记住这个词 */
+  startLock(sec) {
+    this.clearLock()
+    this.setData({ revLock: sec })
+    this._lockTimer = setInterval(() => {
+      const left = this.data.revLock - 1
+      if (left <= 0) {
+        this.clearLock()
+        this.setData({ revLock: 0 })
+      } else {
+        this.setData({ revLock: left })
+      }
+    }, 1000)
+  },
+
+  clearLock() {
+    if (this._lockTimer) {
+      clearInterval(this._lockTimer)
+      this._lockTimer = null
+    }
+  },
+
+  /** 放大态下轻触卡片可翻回正面 / 再翻到背面 */
   flipReview() {
+    if (!this.data.revAnswered) return
     this.setData({ revFlipped: !this.data.revFlipped })
   },
 
-  reviewMark(e) {
-    const known = e.currentTarget.dataset.known === 'true'
-    const i = this.data.revIndex
-
-    // 「还是没印象」：先翻到背面看中文释义，让学习者确认这张卡到底说什么，再计入统计
-    if (!known && !this.data.revFlipped) {
-      this.setData({ revFlipped: true })
+  /** Prochain · 下一条（答错时需等 3 秒解锁） */
+  nextReview() {
+    if (!this.data.revAnswered) {
+      this.toast('Veuillez choisir une réponse · 请先作答')
       return
     }
-
-    const knownN = this.data.revKnown + (known ? 1 : 0)
-    const againN = this.data.revAgain + (known ? 0 : 1)
+    if (this.data.revLock > 0) return
+    this.scoreReview()
+    const i = this.data.revIndex
     if (i < this.data.reviewCards.length - 1) {
-      this.setData({ revIndex: i + 1, revKnown: knownN, revAgain: againN, revFlipped: false })
+      this.loadReview(i + 1)
     } else {
-      this.setData({ view: 'reviewSummary', revKnown: knownN, revAgain: againN, revFlipped: false })
+      this.clearLock()
+      this.setData({ view: 'reviewSummary' })
     }
+  },
+
+  /** Dernier · 上一条（只回看，不重复计分） */
+  prevReview() {
+    if (this.data.revIndex <= 0) return
+    this.loadReview(this.data.revIndex - 1)
+  },
+
+  /** 记录本题结果（同一张卡只计一次） */
+  scoreReview() {
+    const { reviewCards, revIndex, revRight, revScored } = this.data
+    const card = reviewCards[revIndex]
+    if (!card || revScored) return
+    this.setData({ revScored: true })
+    api.submitReview(card._id, revRight)
+    this.setData({
+      revKnown: this.data.revKnown + (revRight ? 1 : 0),
+      revAgain: this.data.revAgain + (revRight ? 0 : 1),
+    })
   },
 
 
@@ -228,6 +310,7 @@ Page({
 
   onUnload() {
     audioPlayer.stop()
+    this.clearLock()
   },
 
   /* ---------- 配套练习（5 题） ---------- */

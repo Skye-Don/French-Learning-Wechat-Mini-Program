@@ -25,11 +25,11 @@
     <view class="done__stats">
       <view class="done__stat">
         <view class="done__statNum blue">{{knownCount}}</view>
-        <view class="done__statLabel">认识</view>
+        <view class="done__statLabel">答对</view>
       </view>
       <view class="done__stat">
         <view class="done__statNum red">{{unknownCount}}</view>
-        <view class="done__statLabel">还不熟</view>
+        <view class="done__statLabel">答错</view>
       </view>
       <view class="done__stat">
         <view class="done__statNum">{{streak}}</view>
@@ -47,12 +47,12 @@
     </view>
 
     <view class="done__actions">
-      <view class="btn btn--yes btn--block" bindtap="restart">再过一遍不熟的</view>
+      <view class="btn btn--yes btn--block" bindtap="restart">再过一遍答错的</view>
       <view class="btn btn--ghost btn--block mt-2" bindtap="goBack">返回课程列表</view>
     </view>
   </view>
 
-  <!-- 卡片 -->
+  <!-- 答题 -->
   <block wx:else>
     <view class="progressWrap">
       <view class="progressWrap__x" bindtap="confirmQuit">×</view>
@@ -63,11 +63,16 @@
       <view class="progressWrap__quit" bindtap="confirmQuit">退出</view>
     </view>
 
+    <!-- 题干卡：作答前只显示法语；作答后可轻触翻面看详解 -->
     <view class="stage">
-      <view class="card3d {{flipped ? 'card3d--flipped' : ''}}" bindtap="flip">
+      <view
+        class="card3d {{flipped ? 'card3d--flipped' : ''}}"
+        bindtap="flip"
+        hover-class="{{answered ? 'card3d--press' : ''}}"
+        hover-stay-time="60"
+      >
         <!-- 正面 -->
         <view class="face face--front">
-          <!-- 单词显示词性，短语显示类型徽标 -->
           <view wx:if="{{isPhrase}}" class="face__pos face__pos--phrase">Phrase · 短语</view>
           <view wx:else class="face__pos">{{card.pos}}</view>
           <view class="face__lemma serif">{{card.lemma}}</view>
@@ -82,24 +87,64 @@
             </view>
             <text class="face__audioLabel">Écouter</text>
           </view>
-          <view class="face__hint">轻触翻面</view>
+          <view class="face__hint">{{answered ? '轻触翻面看详解' : '选出正确的中文意思'}}</view>
         </view>
         <!-- 背面 -->
         <view class="face face--back">
+          <view class="face__backLemma serif">{{card.lemma}}</view>
           <view class="face__zh">{{card.zh}}</view>
           <view wx:if="{{card.corpus}}" class="face__ex">
             <view class="face__exLabel">真实例句</view>
             <view class="face__exText serif">{{card.corpus.original_text}}</view>
             <view class="face__exZh">{{card.corpus.translation}}</view>
           </view>
-          <view class="face__hint">轻触翻回</view>
+          <view class="face__hint">轻触翻回正面</view>
         </view>
       </view>
     </view>
 
-    <view class="actions">
-      <view class="btn btn--no actions__btn" data-known="{{false}}" bindtap="mark">还不认识</view>
-      <view class="btn btn--yes actions__btn" data-known="{{true}}" bindtap="mark">认识</view>
+    <!-- 四个选项 -->
+    <view class="opts">
+      <view
+        wx:for="{{options}}"
+        wx:key="key"
+        class="opt {{answered ? (item.correct ? 'opt--right' : (picked === index ? 'opt--wrong' : 'opt--dim')) : ''}}"
+        data-idx="{{index}}"
+        bindtap="pick"
+        hover-class="{{answered ? '' : 'opt--press'}}"
+        hover-stay-time="80"
+      >
+        <text class="opt__k">{{item.key}}</text>
+        <text class="opt__t">{{item.text}}</text>
+        <text wx:if="{{answered && item.correct}}" class="opt__mark">✓</text>
+        <text wx:elif="{{answered && picked === index}}" class="opt__mark">✕</text>
+      </view>
     </view>
+
+    <!-- 作答后弹出 Prochain / Dernier -->
+    <view wx:if="{{answered}}" class="qact fade-up">
+      <view
+        wx:if="{{index > 0}}"
+        class="qact__btn qact__btn--sub"
+        bindtap="prev"
+        hover-class="qact__btn--press"
+        hover-stay-time="80"
+      >
+        <text class="qact__fr">Dernier</text>
+        <text class="qact__zh">上一条</text>
+      </view>
+      <view
+        class="qact__btn qact__btn--main"
+        bindtap="next"
+        hover-class="qact__btn--press"
+        hover-stay-time="80"
+      >
+        <text class="qact__fr">Prochain</text>
+        <text class="qact__zh">下一条</text>
+      </view>
+    </view>
+
+    <!-- 答对不提示（无意义）；答错指出正确答案；未作答时提示选择 -->
+    <view wx:if="{{!answered || !isRight}}" class="foot px">{{answered ? 'La bonne réponse est en vert · 绿色的是正确答案' : 'Choisissez une réponse · 选一个答案'}}</view>
   </block>
 </view>
