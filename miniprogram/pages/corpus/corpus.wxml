@@ -7,7 +7,7 @@
   <!-- 搜索 -->
   <view class="px mt-3">
     <view class="search">
-      <view class="search__icon"></view>
+      <image class="search__icon-img" src="/assets/icons/func/icon-func-search@3x.png" mode="aspectFit" />
       <input
         class="search__input"
         placeholder="搜法语原文或中文"
