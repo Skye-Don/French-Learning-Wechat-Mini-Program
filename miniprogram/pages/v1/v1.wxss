@@ -134,7 +134,7 @@
 /* ---------- 复习 ---------- */
 .revhead__fr { font-size: 44rpx; color: var(--c-blue); }
 .revhead__zh { margin-top: 6rpx; font-size: 22rpx; color: var(--c-ink-3); }
-.revcard { background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg); padding: 44rpx 30rpx; min-height: 360rpx; box-shadow: var(--sh-md); display: flex; flex-direction: column; transition: transform .16s ease; }
+.revcard { background: #fff; border: 1rpx solid var(--c-line); border-radius: var(--r-lg); padding: 36rpx 30rpx; min-height: 300rpx; box-shadow: var(--sh-md); display: flex; flex-direction: column; transition: transform .16s ease; }
 .revcard--press { transform: scale(.985); }
 .revcard--flipped { background: linear-gradient(160deg, #FFFDF9 0%, #FBF7F0 100%); border-color: rgba(23,57,107,.14); }
 .revcard__tag { display: inline-block; align-self: flex-start; font-size: 20rpx; color: var(--c-blue-mid); background: var(--c-blue-soft); padding: 6rpx 18rpx; border-radius: var(--r-pill); }
@@ -168,3 +168,82 @@
   background: rgba(23,24,28,.9); color: #fff; font-size: 23rpx; line-height: 1.5;
   text-align: center; z-index: 999;
 }
+
+/* ============ 复习四选一（V1.1.7） ============ */
+.revcard__ipa { margin-top: 16rpx; font-size: 25rpx; color: var(--c-ink-3); text-align: center; letter-spacing: 1rpx; }
+.revcard__ex {
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  background: rgba(23, 57, 107, .045);
+  border-radius: var(--r-md);
+}
+.revcard__exText { font-size: 27rpx; color: var(--c-ink); line-height: 1.5; text-align: center; }
+.revcard__exZh { margin-top: 10rpx; font-size: 22rpx; color: var(--c-ink-3); line-height: 1.55; text-align: center; }
+
+/* 答错：卡片放大居中，四周灰黑半透明遮罩（仍隐约可见背景） */
+.revmask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(18, 20, 24, .78);
+  z-index: 20;
+}
+.revstage { position: relative; z-index: 21; transition: transform .28s cubic-bezier(.4, 0, .2, 1); }
+.revstage--zoom { transform: scale(1.08); transform-origin: center center; }
+
+/* 四个选项 */
+.ropts { display: flex; flex-direction: column; gap: 16rpx; }
+.ropt {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  min-height: 96rpx;
+  padding: 20rpx 26rpx;
+  background: #fff;
+  border: 1.5rpx solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
+  transition: background .16s ease, border-color .16s ease, opacity .16s ease;
+}
+.ropt--press { background: #F3F6FA; }
+.ropt__k {
+  flex: 0 0 48rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 1.5rpx solid var(--c-line);
+  background: var(--c-cream);
+  color: var(--c-ink-3);
+  font-size: 22rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ropt__t { flex: 1; font-size: 28rpx; color: var(--c-ink); line-height: 1.45; }
+.ropt__mark { flex: 0 0 auto; font-size: 30rpx; font-weight: 600; line-height: 1; }
+
+/* 答对：标绿 */
+.ropt--right { background: #EDF4F0; border-color: #6E9E86; }
+.ropt--right .ropt__k { background: #4F7F68; border-color: #4F7F68; color: #fff; }
+.ropt--right .ropt__t { color: #2F5746; font-weight: 600; }
+.ropt--right .ropt__mark { color: #4F7F68; }
+
+/* 答错：选中项标红 */
+.ropt--wrong { background: var(--c-red-soft); border-color: var(--c-red); }
+.ropt--wrong .ropt__k { background: var(--c-red); border-color: var(--c-red); color: #fff; }
+.ropt--wrong .ropt__t { color: #9C3A2F; }
+.ropt--wrong .ropt__mark { color: var(--c-red); }
+
+/* 未选中的干扰项：退后 */
+.ropt--dim { opacity: .42; }
+
+/* Prochain 锁定态：置灰 + 不可点 */
+.qact__btn--locked {
+  background: #C8CDD6;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* 复习答错时：选项与操作栏浮在遮罩之上，保证仍可点按 */
+.revstage { position: relative; z-index: 21; }
+.ropts, .qact { position: relative; z-index: 22; }

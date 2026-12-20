@@ -140,7 +140,7 @@
 
   <view wx:if="{{showAbout}}" class="px mt-3">
     <view class="about">
-      <view class="about__title serif">FrancEtude 法语小站 V1.1.6</view>
+      <view class="about__title serif">FrancEtude 法语小站 V1.1.7</view>
       <view class="about__text">
         给法语学习者的一小块真实语境。所有语料来自真实生活采编，逐条标注来源、场景、语域与文化背景，不编造例句。
       </view>
@@ -178,7 +178,7 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
 
   <!-- 头像授权引导：无有效头像时进页面弹一次，用微信官方 chooseAvatar 能力授权，
        弹过一次后写本地标记不再打扰。默认先显示字母头像兜底。 -->

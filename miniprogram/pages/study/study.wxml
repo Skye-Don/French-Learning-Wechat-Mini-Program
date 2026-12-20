@@ -75,5 +75,5 @@
     <view class="btn btn--ghost btn--block" bindtap="goReviewAll">Réviser · 复习待学卡片</view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
 </view>

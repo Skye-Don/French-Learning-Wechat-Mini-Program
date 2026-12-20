@@ -281,6 +281,52 @@ async function getModuleCards(column, level) {
   return { code: 0, data: { list, groups, total: list.length } }
 }
 
+/* 及时复习：真实待复习卡片（Mock）
+   数据源 = db.card_progress（已学过的卡）。
+   排序：「上次答错」优先 → 「已到期」→ 「最近学过」。
+   首页计数与复习页共用本函数，保证两处数字一致。 */
+async function getDueCards(limit) {
+  await delay(140)
+  const db = readDB()
+  const progress = db.card_progress || {}
+  const ids = Object.keys(progress)
+  if (!ids.length) return { code: 0, data: { list: [], total: 0, learnedTotal: 0 } }
+
+  const now = Date.now()
+  const rows = []
+  ids.forEach((cardId) => {
+    const card = (db.flashcards || []).find((c) => c._id === cardId)
+    if (!card) return
+    const p = progress[cardId] || {}
+    const dueAt = p.next_review_at ? new Date(p.next_review_at).getTime() : 0
+    const isDue = !dueAt || dueAt <= now
+    const wrong = p.known === false
+    const rank = wrong ? 0 : (isDue ? 1 : 2)
+    const corpus = (db.corpora || []).find((x) => x._id === card.corpus_id)
+    rows.push({
+      rank,
+      updatedAt: p.updated_at ? new Date(p.updated_at).getTime() : 0,
+      card: {
+        ...card,
+        corpus: corpus ? { _id: corpus._id, original_text: corpus.original_text, translation: corpus.translation } : null,
+      },
+    })
+  })
+
+  rows.sort((a, b) => (a.rank !== b.rank ? a.rank - b.rank : b.updatedAt - a.updatedAt))
+
+  let picked = rows.filter((r) => r.rank <= 1)
+  if (!picked.length) picked = rows
+  const cap = Math.min(Number(limit) || 50, 100)
+  const list = picked.slice(0, cap).map((r) => ({
+    ...r.card,
+    weak: r.rank === 0,
+    tag: r.rank === 0 ? '上次答错 · 优先复习' : (r.rank === 1 ? '已到期 · 该复习了' : '最近学过'),
+  }))
+
+  return { code: 0, data: { list, total: list.length, learnedTotal: rows.length } }
+}
+
 async function submitReview(cardId, known) {
   await delay(90)
   const db = readDB()
@@ -752,6 +798,7 @@ module.exports = {
   adminSaveCard,
   adminDeleteCard,
   submitReview,
+  getDueCards,
   checkin,
   getTodaySummary,
   getCheckins,

@@ -117,40 +117,106 @@
     </view>
   </block>
 
-  <!-- ============ 及时复习 ============ -->
+  <!-- ============ 及时复习（四选一 + 答错翻转放大 + Prochain 3 秒锁定） ============ -->
   <block wx:elif="{{view === 'review'}}">
     <nav-bar title="Révision" back="{{true}}" />
-    <view class="px mt-4">
-      <view class="revhead">
-        <view class="revhead__fr serif">Révision</view>
-        <view class="revhead__zh">及时复习 · {{revIndex + 1}} / {{reviewCards.length}}</view>
-      </view>
+
+    <!-- 加载 -->
+    <view wx:if="{{revLoading}}" class="px mt-4">
+      <view class="skeleton" style="height:460rpx;border-radius:36rpx;"></view>
     </view>
-    <view class="px mt-4" wx:if="{{reviewCards.length}}">
-      <view class="revcard fade-up {{revFlipped ? 'revcard--flipped' : ''}}" bindtap="flipReview" hover-class="revcard--press" hover-stay-time="60">
-        <view class="revcard__tag {{reviewCards[revIndex].weak ? 'revcard__tag--weak' : ''}}">{{reviewCards[revIndex].tag}}</view>
-        <block wx:if="{{!revFlipped}}">
-          <view class="revcard__fr serif">{{reviewCards[revIndex].fr}}</view>
-          <view class="revcard__hint">想不起来？轻触卡片看释义</view>
-        </block>
-        <block wx:else>
-          <view class="revcard__backfr serif">{{reviewCards[revIndex].fr}}</view>
-          <view class="revcard__zh">{{reviewCards[revIndex].zh}}</view>
-          <view class="revcard__hint">轻触卡片回到正面</view>
-        </block>
-      </view>
+
+    <!-- 无待复习 -->
+    <view wx:elif="{{!reviewCards.length}}" class="px mt-5">
+      <empty-state
+        iconSrc="/assets/icons/func/icon-func-empty@3x.png"
+        text="今天没有要复习的卡片"
+        hint="先去学一点新内容，复习会自动排上"
+        actionText="去学习"
+        bind:action="goStudy"
+      />
     </view>
-    <view class="px mt-5 qact" wx:if="{{reviewCards.length}}">
-      <view class="qact__btn qact__btn--sub" data-known="{{false}}" bindtap="reviewMark" hover-class="qact__btn--press">
-        <text class="qact__fr">À revoir</text>
-        <text class="qact__zh">{{revFlipped ? '还是没记住' : '还是没印象'}}</text>
+
+    <block wx:else>
+      <view class="px mt-4">
+        <view class="revhead">
+          <view class="revhead__fr serif">Révision</view>
+          <view class="revhead__zh">及时复习 · {{revIndex + 1}} / {{reviewCards.length}}</view>
+        </view>
       </view>
-      <view class="qact__btn qact__btn--main qact__btn--yes" data-known="{{true}}" bindtap="reviewMark" hover-class="qact__btn--press">
-        <text class="qact__fr">Compris !</text>
-        <text class="qact__zh">想起来了</text>
+
+      <!-- 答错时的灰黑遮罩：卡片之外的区域压暗，仍隐约可见背景 -->
+      <view wx:if="{{revZoom}}" class="revmask"></view>
+
+      <!-- 卡片：答错后放大居中并翻到背面 -->
+      <view class="px mt-4 revstage {{revZoom ? 'revstage--zoom' : ''}}">
+        <view
+          class="revcard fade-up {{revFlipped ? 'revcard--flipped' : ''}}"
+          bindtap="flipReview"
+          hover-class="revcard--press"
+          hover-stay-time="60"
+        >
+          <view class="revcard__tag {{reviewCards[revIndex].weak ? 'revcard__tag--weak' : ''}}">{{reviewCards[revIndex].tag}}</view>
+          <block wx:if="{{!revFlipped}}">
+            <view class="revcard__fr serif">{{reviewCards[revIndex].lemma}}</view>
+            <view wx:if="{{reviewCards[revIndex].ipa}}" class="revcard__ipa">{{reviewCards[revIndex].ipa}}</view>
+            <view class="revcard__hint">{{revAnswered ? '轻触翻面看详解' : '选出正确的中文意思'}}</view>
+          </block>
+          <block wx:else>
+            <view class="revcard__backfr serif">{{reviewCards[revIndex].lemma}}</view>
+            <view class="revcard__zh">{{reviewCards[revIndex].zh}}</view>
+            <view wx:if="{{reviewCards[revIndex].corpus}}" class="revcard__ex">
+              <view class="revcard__exText serif">{{reviewCards[revIndex].corpus.original_text}}</view>
+              <view class="revcard__exZh">{{reviewCards[revIndex].corpus.translation}}</view>
+            </view>
+            <view class="revcard__hint">轻触翻回正面</view>
+          </block>
+        </view>
       </view>
-    </view>
-    <view class="foot px">今天还剩 {{reviewCards.length - revIndex - 1}} 张待复习 · 按「上次答错 → 昨天学过」优先排序</view>
+
+      <!-- 四个选项 -->
+      <view class="px mt-4 ropts">
+        <view
+          wx:for="{{revOptions}}"
+          wx:key="key"
+          class="ropt {{revAnswered ? (item.correct ? 'ropt--right' : (revPicked === index ? 'ropt--wrong' : 'ropt--dim')) : ''}}"
+          data-idx="{{index}}"
+          bindtap="pickReview"
+          hover-class="{{revAnswered ? '' : 'ropt--press'}}"
+          hover-stay-time="80"
+        >
+          <text class="ropt__k">{{item.key}}</text>
+          <text class="ropt__t">{{item.text}}</text>
+          <text wx:if="{{revAnswered && item.correct}}" class="ropt__mark">✓</text>
+          <text wx:elif="{{revAnswered && revPicked === index}}" class="ropt__mark">✕</text>
+        </view>
+      </view>
+
+      <!-- 作答后弹出 Prochain / Dernier；答错时 Prochain 锁 3 秒 -->
+      <view wx:if="{{revAnswered}}" class="px mt-5 qact fade-up">
+        <view
+          wx:if="{{revIndex > 0}}"
+          class="qact__btn qact__btn--sub"
+          bindtap="prevReview"
+          hover-class="qact__btn--press"
+          hover-stay-time="80"
+        >
+          <text class="qact__fr">Dernier</text>
+          <text class="qact__zh">上一条</text>
+        </view>
+        <view
+          class="qact__btn qact__btn--main {{revLock > 0 ? 'qact__btn--locked' : ''}}"
+          bindtap="nextReview"
+          hover-class="{{revLock > 0 ? '' : 'qact__btn--press'}}"
+          hover-stay-time="80"
+        >
+          <text class="qact__fr">Prochain</text>
+          <text class="qact__zh">{{revLock > 0 ? '再看 ' + revLock + ' 秒' : '下一条'}}</text>
+        </view>
+      </view>
+
+      <view class="foot px">{{revAnswered ? (revRight ? 'Bonne réponse · 答对了' : 'Regardez bien la carte · 认真看一下这张卡') : 'Choisissez une réponse · 选一个答案'}}</view>
+    </block>
   </block>
 
   <!-- ============ 复习小结 ============ -->
@@ -162,8 +228,8 @@
       <view class="summary__zh">复习过的卡片下次出现的时间已经往后推了。明天首页的复习按钮还会给你留一批。</view>
       <view class="nums">
         <view class="nums__i"><view class="nums__n">{{reviewCards.length}}</view><view class="nums__l">复习卡片</view></view>
-        <view class="nums__i"><view class="nums__n">{{revKnown}}</view><view class="nums__l">记得</view></view>
-        <view class="nums__i"><view class="nums__n r">{{revAgain}}</view><view class="nums__l">要继续看</view></view>
+        <view class="nums__i"><view class="nums__n">{{revKnown}}</view><view class="nums__l">答对</view></view>
+        <view class="nums__i"><view class="nums__n r">{{revAgain}}</view><view class="nums__l">答错</view></view>
       </view>
     </view>
     <view class="px mt-5">

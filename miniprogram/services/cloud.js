@@ -85,6 +85,8 @@ module.exports = {
   /* 学习模块用：按 column（word/phrase）+ level 取卡 */
   getModuleCards: (column, level) => call('study', { action: 'moduleCards', column, level }),
   submitReview: (cardId, known) => call('study', { action: 'review', cardId, known }),
+  /* 及时复习：真实待复习卡片（首页计数与复习页共用，保证数字一致） */
+  getDueCards: (limit) => call('study', { action: 'dueCards', limit }),
 
   checkin: () => call('study', { action: 'checkin' }),
   getTodaySummary: () => call('study', { action: 'summary' }),

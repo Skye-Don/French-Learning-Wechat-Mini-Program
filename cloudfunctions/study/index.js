@@ -181,6 +181,84 @@ exports.main = async (event) => {
         return ok({ list, groups, total: list.length })
       }
 
+      /* 及时复习：取真实待复习卡片（V1.1.7）
+         数据源 = 用户自己的 flashcard_progress（已学过的卡）。
+         排序：「上次答错」优先 → 「已到期」→ 「最近学过」。
+         首页计数与复习页共用本接口，保证两处数字永远一致。 */
+      case 'dueCards': {
+        const limit = Math.min(Number(event.limit) || 50, 100)
+        const progressRes = await db
+          .collection('flashcard_progress')
+          .where({ openid: OPENID })
+          .limit(1000)
+          .get()
+        const progress = progressRes.data || []
+        if (!progress.length) return ok({ list: [], total: 0 })
+
+        const cardIds = progress.map((p) => p.card_id)
+        const cardsRes = await db
+          .collection('flashcards')
+          .where({ _id: _.in(cardIds) })
+          .limit(1000)
+          .get()
+        const cardMap = {}
+        ;(cardsRes.data || []).forEach((c) => { cardMap[c._id] = c })
+
+        const corpusIds = (cardsRes.data || []).map((c) => c.corpus_id).filter(Boolean)
+        const corpusMap = {}
+        if (corpusIds.length) {
+          const cRes = await db
+            .collection('authentic_corpora')
+            .where({ _id: _.in(corpusIds) })
+            .field({ original_text: true, translation: true })
+            .limit(1000)
+            .get()
+          ;(cRes.data || []).forEach((c) => { corpusMap[c._id] = c })
+        }
+
+        const now = Date.now()
+        const rows = []
+        progress.forEach((p) => {
+          const card = cardMap[p.card_id]
+          if (!card) return
+          const dueAt = p.next_review_at ? new Date(p.next_review_at).getTime() : 0
+          const isDue = !dueAt || dueAt <= now
+          const wrong = p.known === false
+          /* 优先级：答错(0) → 已到期(1) → 其余(2) */
+          const rank = wrong ? 0 : (isDue ? 1 : 2)
+          rows.push({
+            rank,
+            dueAt: dueAt || 0,
+            updatedAt: p.updated_at ? new Date(p.updated_at).getTime() : 0,
+            card: {
+              ...card,
+              corpus: corpusMap[card.corpus_id] || null,
+              progress: {
+                known: p.known,
+                reps: p.reps || 0,
+                next_review_at: p.next_review_at || null,
+              },
+            },
+          })
+        })
+
+        rows.sort((a, b) => {
+          if (a.rank !== b.rank) return a.rank - b.rank
+          return b.updatedAt - a.updatedAt
+        })
+
+        /* 只给「答错」和「已到期」的卡；没有就回落到最近学过的，保证复习页不为空 */
+        let picked = rows.filter((r) => r.rank <= 1)
+        if (!picked.length) picked = rows
+        const list = picked.slice(0, limit).map((r) => ({
+          ...r.card,
+          weak: r.rank === 0,
+          tag: r.rank === 0 ? '上次答错 · 优先复习' : (r.rank === 1 ? '已到期 · 该复习了' : '最近学过'),
+        }))
+
+        return ok({ list, total: list.length, learnedTotal: rows.length })
+      }
+
       case 'review': {
         const { cardId, known } = event
         if (!cardId) return fail(400, '缺少 cardId')
