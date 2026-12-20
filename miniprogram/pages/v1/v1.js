@@ -1,6 +1,6 @@
 /**
  * V1 多视图页面 —— 用一个 Page 承载等级测试与复习，视图间靠 data.view 切换。
- * 视图：levelSelect / levelIntro / levelQuiz / levelResult /
+ * 视图：levelIntro / levelQuiz / levelResult /
  *       review / reviewSummary / exercise / exerciseSummary
  *
  * V1.1.2.1：发音与语法已拆成独立页（module-pronunciation / module-grammar），
@@ -15,26 +15,16 @@ const api = require('../../services/api')
 const D = require('../../services/v1-data')
 const audioPlayer = require('../../utils/audio')
 const { normalize, same } = require('../../utils/normalize')
-const { levelIcon } = require('../../utils/level-icon')
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2']
-const LV_META = {
-  A1: { line: 'Bonjour, un café !', desc: '活下来：点单、问路', status: '免测试 · 直接开始' },
-  A2: { line: 'On se voit à midi ?', desc: '日常闲聊，约人见面', status: '需通过测试解锁' },
-  B1: { line: 'Ça vaut le détour.', desc: '讲清一件事的来龙去脉', status: '需通过测试解锁' },
-  B2: { line: "Je n'y avais pas pensé.", desc: '听懂言外之意', status: '需通过测试解锁' },
-}
 const KEYS = ['A', 'B', 'C', 'D']
 
 Page({
   data: {
-    view: 'levelSelect',
+    view: 'levelIntro',
     topPad: 80,
     level: 'A1',            // 当前已解锁的最高等级 claimLevel
     targetLevel: 'A2',      // 本次要测的等级
-
-    // 等级选择
-    levelCards: [],
 
     // 答题
     bank: [],               // 当前题库
@@ -44,8 +34,6 @@ Page({
     quizDone: false,        // 是否已提交
     result: null,           // { correct, wrong, passed, list:[...] }
 
-    // 字典
-    lvTitles: D.LV_TITLES,
     keys: KEYS,
 
     // 复习
@@ -73,7 +61,7 @@ Page({
     this.setData({ topPad: (g.statusBarHeight || 20) + (g.navBarHeight || 44) })
     const level = (g.user && g.user.level) || 'A1'
     // 允许外部指定起始视图：?view=levelIntro&lv=A2 / ?view=review
-    const view = options.view || 'levelSelect'
+    const view = options.view || 'levelIntro'
     const lv = options.lv || level
     this.setData({ level, targetLevel: this.defaultTarget(level) })
     this.open(view, lv)
@@ -87,15 +75,13 @@ Page({
   /* ---------- 视图切换 ---------- */
   open(view, lv) {
     this.setData({ view })
-    if (view === 'levelSelect') this.buildLevelCards()
-    else if (view === 'levelIntro') this.setData({ targetLevel: lv || this.data.targetLevel })
+    if (view === 'levelIntro') this.setData({ targetLevel: lv || this.data.targetLevel })
     else if (view === 'levelQuiz') this.startQuiz(this.data.targetLevel)
     else if (view === 'review') this.startReview()
     else if (view === 'exercise') this.startExercise()
     wx.pageScrollTo({ scrollTop: 0, duration: 0 })
   },
 
-  backToSelect() { this.open('levelSelect') },
   goView(e) {
     const v = e.currentTarget.dataset.view
     const lv = e.currentTarget.dataset.lv
@@ -106,43 +92,6 @@ Page({
     this.setData({ toastText: msg })
     clearTimeout(this._tt)
     this._tt = setTimeout(() => this.setData({ toastText: '' }), 1600)
-  },
-
-  /* ---------- 等级选择 ---------- */
-  buildLevelCards() {
-    const claimIdx = LEVELS.indexOf(this.data.level)
-    const cards = LEVELS.map((code) => {
-      const idx = LEVELS.indexOf(code)
-      const unlocked = idx <= claimIdx
-      return {
-        code,
-        icon: levelIcon(code),          // 等级图标（4 刻度柱），徽章里与字母并排
-        ...LV_META[code],
-        unlocked,
-        statusText: unlocked ? (idx === 0 ? '免测试 · 直接开始' : '已解锁') : '未解锁 · 需测试',
-      }
-    })
-    this.setData({ levelCards: cards })
-  },
-
-  pickLevel(e) {
-    const code = e.currentTarget.dataset.code
-    const idx = LEVELS.indexOf(code)
-    const claimIdx = LEVELS.indexOf(this.data.level)
-    if (idx <= claimIdx) {
-      // 已解锁：回学习页，带上等级
-      const g = getApp().globalData
-      g.pendingLevel = code
-      wx.switchTab({ url: '/pages/study/study' })
-      return
-    }
-    // 未解锁：必须是从当前等级升一级
-    if (idx !== claimIdx + 1) {
-      this.toast('请先通过前一级的测试')
-      return
-    }
-    this.setData({ targetLevel: code })
-    this.open('levelIntro', code)
   },
 
   startQuizTarget() { this.open('levelQuiz', this.data.targetLevel) },
@@ -233,6 +182,7 @@ Page({
     g.pendingLevel = this.data.level
     wx.switchTab({ url: '/pages/study/study' })
   },
+  goStudy() { this.startLearning() },
 
   retryQuiz() { this.startQuiz(this.data.targetLevel) },
 

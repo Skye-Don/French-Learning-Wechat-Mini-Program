@@ -69,6 +69,7 @@
   line-height: 1.25;
 }
 .section__zh {
+  font-weight: 600;
   margin-top: 2rpx;
   font-size: 20rpx;
   color: var(--c-ink-3);
@@ -112,6 +113,7 @@
   line-height: 1.25;
 }
 .hubintro__zh {
+  font-weight: 600;
   margin-top: 8rpx;
   font-size: 23rpx;
   color: var(--c-ink-3);

@@ -39,18 +39,18 @@
 /* ============ 一、A1 词汇 12 课 ============ */
 
 const A1_VOCAB_LESSONS = [
-  { _id: 'l-a1-v1', level: 'A1', order: 11, title: 'Identité & présentation', subtitle: 'A1 身份与介绍 · 16 个词', card_count: 16 },
-  { _id: 'l-a1-v2', level: 'A1', order: 12, title: 'La famille', subtitle: 'A1 家庭与亲戚 · 16 个词', card_count: 16 },
-  { _id: 'l-a1-v3', level: 'A1', order: 13, title: 'Nourriture & boissons', subtitle: 'A1 食物与饮品 · 17 个词', card_count: 17 },
-  { _id: 'l-a1-v4', level: 'A1', order: 14, title: 'Argent & achats', subtitle: 'A1 金钱与购物 · 15 个词', card_count: 15 },
-  { _id: 'l-a1-v5', level: 'A1', order: 15, title: 'Temps & dates', subtitle: 'A1 时间与日期 · 20 个词', card_count: 20 },
-  { _id: 'l-a1-v6', level: 'A1', order: 16, title: 'Logement & maison', subtitle: 'A1 居住与家里 · 13 个词', card_count: 13 },
-  { _id: 'l-a1-v7', level: 'A1', order: 17, title: 'Les transports', subtitle: 'A1 交通与出行 · 16 个词', card_count: 16 },
-  { _id: 'l-a1-v8', level: 'A1', order: 18, title: 'Santé & corps', subtitle: 'A1 健康与身体 · 14 个词', card_count: 14 },
-  { _id: 'l-a1-v9', level: 'A1', order: 19, title: 'Travail & activités', subtitle: 'A1 工作与日常 · 13 个词', card_count: 13 },
-  { _id: 'l-a1-v10', level: 'A1', order: 20, title: 'Nature & météo', subtitle: 'A1 自然与天气 · 10 个词', card_count: 10 },
-  { _id: 'l-a1-v11', level: 'A1', order: 21, title: 'Nombres & quantités', subtitle: 'A1 数字 1–10 · 10 个词', card_count: 10 },
-  { _id: 'l-a1-v12', level: 'A1', order: 22, title: 'Vêtements & couleurs', subtitle: 'A1 衣物与颜色 · 10 个词', card_count: 10 },
+  { _id: 'l-a1-v1', level: 'A1', order: 11, title: 'Identité & présentation', subtitle: 'A1 · Identité et présentation (16)', card_count: 16 },
+  { _id: 'l-a1-v2', level: 'A1', order: 12, title: 'La famille', subtitle: 'A1 · Famille et parents (16)', card_count: 16 },
+  { _id: 'l-a1-v3', level: 'A1', order: 13, title: 'Nourriture & boissons', subtitle: 'A1 · Nourriture et boissons (17)', card_count: 17 },
+  { _id: 'l-a1-v4', level: 'A1', order: 14, title: 'Argent & achats', subtitle: 'A1 · Argent et achats (15)', card_count: 15 },
+  { _id: 'l-a1-v5', level: 'A1', order: 15, title: 'Temps & dates', subtitle: 'A1 · Temps et dates (20)', card_count: 20 },
+  { _id: 'l-a1-v6', level: 'A1', order: 16, title: 'Logement & maison', subtitle: 'A1 · Logement (13)', card_count: 13 },
+  { _id: 'l-a1-v7', level: 'A1', order: 17, title: 'Les transports', subtitle: 'A1 · Transports (16)', card_count: 16 },
+  { _id: 'l-a1-v8', level: 'A1', order: 18, title: 'Santé & corps', subtitle: 'A1 · Santé et corps (14)', card_count: 14 },
+  { _id: 'l-a1-v9', level: 'A1', order: 19, title: 'Travail & activités', subtitle: 'A1 · Travail et activités (13)', card_count: 13 },
+  { _id: 'l-a1-v10', level: 'A1', order: 20, title: 'Nature & météo', subtitle: 'A1 · Nature et météo (10)', card_count: 10 },
+  { _id: 'l-a1-v11', level: 'A1', order: 21, title: 'Nombres & quantités', subtitle: 'A1 · Nombres 1–10 (10)', card_count: 10 },
+  { _id: 'l-a1-v12', level: 'A1', order: 22, title: 'Vêtements & couleurs', subtitle: 'A1 · Vêtements et couleurs (10)', card_count: 10 },
 ]
 
 const A1_VOCAB = [
@@ -203,15 +203,15 @@ const A1_VOCAB = [
 
 const SCENE_LESSONS = [
   /* — A1 场景：能问、能应付一个动作 — */
-  { _id: 'l-a1-p7', level: 'A1', order: 23, title: 'À la poste', subtitle: 'A1 邮局：寄信与邮票 · 10 条', card_count: 10 },
-  { _id: 'l-a1-p8', level: 'A1', order: 24, title: 'Chez le médecin', subtitle: 'A1 看医生：说症状 · 10 条', card_count: 10 },
-  { _id: 'l-a1-p9', level: 'A1', order: 25, title: 'À la banque', subtitle: 'A1 银行：取钱与换汇 · 10 条', card_count: 10 },
-  { _id: 'l-a1-p10', level: 'A1', order: 26, title: 'Chercher un logement', subtitle: 'A1 找住处：看房问价 · 10 条', card_count: 10 },
+  { _id: 'l-a1-p7', level: 'A1', order: 23, title: 'À la poste', subtitle: 'A1 · La poste : lettres et timbres (10)', card_count: 10 },
+  { _id: 'l-a1-p8', level: 'A1', order: 24, title: 'Chez le médecin', subtitle: 'A1 · Chez le médecin : les symptômes (10)', card_count: 10 },
+  { _id: 'l-a1-p9', level: 'A1', order: 25, title: 'À la banque', subtitle: 'A1 · À la banque : retrait et change (10)', card_count: 10 },
+  { _id: 'l-a1-p10', level: 'A1', order: 26, title: 'Chercher un logement', subtitle: 'A1 · Chercher un logement (10)', card_count: 10 },
   /* — A2 场景：能把事办完 — */
-  { _id: 'l-a2-p1', level: 'A2', order: 5, title: 'À la poste : envois et services', subtitle: 'A2 邮局：挂号、保价与查件 · 10 条', card_count: 10 },
-  { _id: 'l-a2-p2', level: 'A2', order: 6, title: 'À l\'hôpital : le parcours de soins', subtitle: 'A2 就医：挂号、检查与病假条 · 10 条', card_count: 10 },
-  { _id: 'l-a2-p3', level: 'A2', order: 7, title: 'À la banque : compte et virements', subtitle: 'A2 银行：开户、转账与对账单 · 10 条', card_count: 10 },
-  { _id: 'l-a2-p4', level: 'A2', order: 8, title: 'Signer un bail : propriétaire et dépôt', subtitle: 'A2 租房：签约、押金与租约 · 10 条', card_count: 10 },
+  { _id: 'l-a2-p1', level: 'A2', order: 5, title: 'À la poste : envois et services', subtitle: 'A2 · La poste : recommandé et suivi (10)', card_count: 10 },
+  { _id: 'l-a2-p2', level: 'A2', order: 6, title: 'À l\'hôpital : le parcours de soins', subtitle: 'A2 · Santé : rendez-vous et arrêt de travail (10)', card_count: 10 },
+  { _id: 'l-a2-p3', level: 'A2', order: 7, title: 'À la banque : compte et virements', subtitle: 'A2 · Banque : compte et virements (10)', card_count: 10 },
+  { _id: 'l-a2-p4', level: 'A2', order: 8, title: 'Signer un bail : propriétaire et dépôt', subtitle: 'A2 · Location : bail et dépôt (10)', card_count: 10 },
 ]
 
 const SCENE_CARDS = [

@@ -28,21 +28,21 @@
 /* ============ 一、新增课程（15 门） ============ */
 
 const lessonsV115Merge = [
-  { _id: 'l-a1-p11', level: 'A1', order: 27, title: 'Premiers échanges', subtitle: 'A1 打招呼与自我介绍 · 9 条', card_count: 9, corpus_ids: [] },
-  { _id: 'l-a1-p12', level: 'A1', order: 28, title: 'Au café et au restaurant', subtitle: 'A1 咖啡馆与餐厅 · 5 条', card_count: 5, corpus_ids: [] },
-  { _id: 'l-a1-p13', level: 'A1', order: 29, title: 'Bonnes occasions', subtitle: 'A1 节日与祝福 · 4 条', card_count: 4, corpus_ids: [] },
-  { _id: 'l-a2-v1', level: 'A2', order: 9, title: 'Administration & démarches', subtitle: 'A2 办事流程与材料 · 6 个词', card_count: 6, corpus_ids: [] },
-  { _id: 'l-a2-v2', level: 'A2', order: 10, title: 'Logement : location & entretien', subtitle: 'A2 租房与维修 · 6 个词', card_count: 6, corpus_ids: [] },
-  { _id: 'l-a2-v3', level: 'A2', order: 11, title: 'Travail et études', subtitle: 'A2 求职与学业 · 6 个词', card_count: 6, corpus_ids: [] },
-  { _id: 'l-a2-v4', level: 'A2', order: 12, title: 'Voyager et s\'organiser', subtitle: 'A2 出行与预订 · 6 个词', card_count: 6, corpus_ids: [] },
-  { _id: 'l-a2-v5', level: 'A2', order: 13, title: 'Santé : symptômes et médicaments', subtitle: 'A2 症状与用药 · 5 个词', card_count: 5, corpus_ids: [] },
-  { _id: 'l-a2-v6', level: 'A2', order: 14, title: 'Argent et achats', subtitle: 'A2 付款与换货 · 5 个词', card_count: 5, corpus_ids: [] },
-  { _id: 'l-a2-v7', level: 'A2', order: 15, title: 'Loisirs et culture', subtitle: 'A2 休闲与文化 · 5 个词', card_count: 5, corpus_ids: [] },
-  { _id: 'l-a2-v8', level: 'A2', order: 16, title: 'Météo et saisons', subtitle: 'A2 天气与季节 · 5 个词', card_count: 5, corpus_ids: [] },
-  { _id: 'l-a2-v9', level: 'A2', order: 17, title: 'Habitudes et opinions', subtitle: 'A2 习惯与看法 · 6 个词', card_count: 6, corpus_ids: [] },
-  { _id: 'l-a2-p5', level: 'A2', order: 18, title: 'En magasin et au comptoir', subtitle: 'A2 商店与柜台 · 7 条', card_count: 7, corpus_ids: [] },
-  { _id: 'l-a2-p6', level: 'A2', order: 19, title: 'Sortir et se retrouver', subtitle: 'A2 出门与约见 · 7 条', card_count: 7, corpus_ids: [] },
-  { _id: 'l-a2-p7', level: 'A2', order: 20, title: 'Le temps et les limites', subtitle: 'A2 时间与局限 · 6 条', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a1-p11', level: 'A1', order: 27, title: 'Premiers échanges', subtitle: 'A1 · Salutations et présentation (9)', card_count: 9, corpus_ids: [] },
+  { _id: 'l-a1-p12', level: 'A1', order: 28, title: 'Au café et au restaurant', subtitle: 'A1 · Café et restaurant (5)', card_count: 5, corpus_ids: [] },
+  { _id: 'l-a1-p13', level: 'A1', order: 29, title: 'Bonnes occasions', subtitle: 'A1 · Fêtes et vœux (4)', card_count: 4, corpus_ids: [] },
+  { _id: 'l-a2-v1', level: 'A2', order: 9, title: 'Administration & démarches', subtitle: 'A2 · Démarches et documents (6)', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a2-v2', level: 'A2', order: 10, title: 'Logement : location & entretien', subtitle: 'A2 · Location et réparations (6)', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a2-v3', level: 'A2', order: 11, title: 'Travail et études', subtitle: 'A2 · Emploi et études (6)', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a2-v4', level: 'A2', order: 12, title: 'Voyager et s\'organiser', subtitle: 'A2 · Voyage et réservation (6)', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a2-v5', level: 'A2', order: 13, title: 'Santé : symptômes et médicaments', subtitle: 'A2 · Symptômes et médicaments (5)', card_count: 5, corpus_ids: [] },
+  { _id: 'l-a2-v6', level: 'A2', order: 14, title: 'Argent et achats', subtitle: 'A2 · Paiement et échange (5)', card_count: 5, corpus_ids: [] },
+  { _id: 'l-a2-v7', level: 'A2', order: 15, title: 'Loisirs et culture', subtitle: 'A2 · Loisirs et culture (5)', card_count: 5, corpus_ids: [] },
+  { _id: 'l-a2-v8', level: 'A2', order: 16, title: 'Météo et saisons', subtitle: 'A2 · Météo et saisons (5)', card_count: 5, corpus_ids: [] },
+  { _id: 'l-a2-v9', level: 'A2', order: 17, title: 'Habitudes et opinions', subtitle: 'A2 · Habitudes et opinions (6)', card_count: 6, corpus_ids: [] },
+  { _id: 'l-a2-p5', level: 'A2', order: 18, title: 'En magasin et au comptoir', subtitle: 'A2 · Magasin et comptoir (7)', card_count: 7, corpus_ids: [] },
+  { _id: 'l-a2-p6', level: 'A2', order: 19, title: 'Sortir et se retrouver', subtitle: 'A2 · Sortir et se retrouver (7)', card_count: 7, corpus_ids: [] },
+  { _id: 'l-a2-p7', level: 'A2', order: 20, title: 'Le temps et les limites', subtitle: 'A2 · Temps et limites (6)', card_count: 6, corpus_ids: [] },
 ]
 
 /* ============ 二、归位后的卡片（140 张） ============ */

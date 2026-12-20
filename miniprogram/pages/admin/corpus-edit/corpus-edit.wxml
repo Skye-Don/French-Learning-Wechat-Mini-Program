@@ -46,18 +46,6 @@
       </view>
 
       <view class="field">
-        <view class="field__label">Titre court</view>
-        <input
-          class="field__input"
-          data-key="title"
-          value="{{form.title}}"
-          placeholder="Ex. : Commande au café ｜ Laissez vide pour générer depuis le texte"
-          placeholder-class="field__ph"
-          bindinput="onField"
-        />
-      </view>
-
-      <view class="field">
         <view class="field__label">Scène d'usage <text class="req">obligatoire</text></view>
         <input
           class="field__input"
@@ -114,19 +102,6 @@
             data-code="{{item}}"
             bindtap="onPickLevel"
           >{{item}}</view>
-        </view>
-      </view>
-
-      <view class="field">
-        <view class="field__label">Variété de français</view>
-        <view class="chips">
-          <view
-            wx:for="{{varieties}}"
-            wx:key="code"
-            class="chip {{form.language_variety === item.code ? 'chip--on' : ''}}"
-            data-code="{{item.code}}"
-            bindtap="onPickVariety"
-          ><flag-dot code="{{item.code}}" label="{{item.label}}" size="sm" /></view>
         </view>
       </view>
 

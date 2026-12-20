@@ -72,7 +72,7 @@ Page({
     const base = rows.filter((c) => {
       if (st && c.review_status !== st) return false
       if (!kw) return true
-      const hay = `${c.original_text || ''} ${c.title || ''} ${c.translation || ''}`.toLowerCase()
+      const hay = `${c.original_text || ''} ${c.translation || ''}`.toLowerCase()
       return hay.indexOf(kw) > -1
     })
 
@@ -198,7 +198,7 @@ Page({
     const { id, title } = e.currentTarget.dataset
     wx.showModal({
       title: 'Supprimer',
-      content: `确认删除「${title}」？此操作不可撤销。`,
+      content: `Supprimer « ${title} » ? Cette action est irréversible.`,
       confirmText: '删除',
       confirmColor: '#D8483A',
       success: async (r) => {

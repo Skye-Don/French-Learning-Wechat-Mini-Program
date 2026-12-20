@@ -11,20 +11,20 @@
  */
 
 const extendedLessons = [
-  { _id: 'l-a1-v', level: 'A1', order: 3, title: 'Les mots du quotidien', subtitle: 'A1 高频词 20 选（上）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p', level: 'A1', order: 4, title: 'Les phrases de survie', subtitle: 'A1 生存句式 20 选（下）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a2-v', level: 'A2', order: 3, title: 'Les mots qui servent', subtitle: 'A2 日常高频词（上）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a2-p', level: 'A2', order: 4, title: 'Les phrases du quotidien', subtitle: 'A2 日常句式（下）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-b1-v', level: 'B1', order: 3, title: 'Nuancer son propos', subtitle: 'B1 让表达更准确的词（上）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-b1-p', level: 'B1', order: 4, title: 'Argumenter sans avoir l\'air fâché', subtitle: 'B1 委婉论证句式（下）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-b2-v', level: 'B2', order: 3, title: 'Le vocabulaire de l\'analyse', subtitle: 'B2 分析与评论词汇（上）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-b2-p', level: 'B2', order: 4, title: 'Prendre position avec finesse', subtitle: 'B2 高级立场表达（下）', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p1', level: 'A1', order: 5, title: 'À la boulangerie', subtitle: 'A1 面包店与早市 · 10 条', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p2', level: 'A1', order: 6, title: 'En ville', subtitle: 'A1 问路与城市生活 · 12 条', card_count: 12, corpus_ids: [] },
-  { _id: 'l-a1-p3', level: 'A1', order: 7, title: 'Chez moi', subtitle: 'A1 家里与日常安排 · 10 条', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p4', level: 'A1', order: 8, title: 'Le temps qu\'il fait', subtitle: 'A1 天气与四季 · 10 条', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p5', level: 'A1', order: 9, title: 'Faire connaissance', subtitle: 'A1 认识新朋友 · 10 条', card_count: 10, corpus_ids: [] },
-  { _id: 'l-a1-p6', level: 'A1', order: 10, title: 'Premier jour au bureau', subtitle: 'A1 上班第一周 · 10 条', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-v', level: 'A1', order: 3, title: 'Les mots du quotidien', subtitle: 'A1 · Mots essentiels (20)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p', level: 'A1', order: 4, title: 'Les phrases de survie', subtitle: 'A1 · Phrases de survie (20)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a2-v', level: 'A2', order: 3, title: 'Les mots qui servent', subtitle: 'A2 · Mots du quotidien', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a2-p', level: 'A2', order: 4, title: 'Les phrases du quotidien', subtitle: 'A2 · Phrases du quotidien', card_count: 10, corpus_ids: [] },
+  { _id: 'l-b1-v', level: 'B1', order: 3, title: 'Nuancer son propos', subtitle: 'B1 · Nuancer son propos', card_count: 10, corpus_ids: [] },
+  { _id: 'l-b1-p', level: 'B1', order: 4, title: 'Argumenter sans avoir l\'air fâché', subtitle: 'B1 · Argumenter avec tact', card_count: 10, corpus_ids: [] },
+  { _id: 'l-b2-v', level: 'B2', order: 3, title: 'Le vocabulaire de l\'analyse', subtitle: 'B2 · Vocabulaire de l’analyse', card_count: 10, corpus_ids: [] },
+  { _id: 'l-b2-p', level: 'B2', order: 4, title: 'Prendre position avec finesse', subtitle: 'B2 · Prendre position avec finesse', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p1', level: 'A1', order: 5, title: 'À la boulangerie', subtitle: 'A1 · Boulangerie et marché (10)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p2', level: 'A1', order: 6, title: 'En ville', subtitle: 'A1 · Se repérer en ville (12)', card_count: 12, corpus_ids: [] },
+  { _id: 'l-a1-p3', level: 'A1', order: 7, title: 'Chez moi', subtitle: 'A1 · Maison et quotidien (10)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p4', level: 'A1', order: 8, title: 'Le temps qu\'il fait', subtitle: 'A1 · Temps et saisons (10)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p5', level: 'A1', order: 9, title: 'Faire connaissance', subtitle: 'A1 · Faire connaissance (10)', card_count: 10, corpus_ids: [] },
+  { _id: 'l-a1-p6', level: 'A1', order: 10, title: 'Premier jour au bureau', subtitle: 'A1 · Premier jour au bureau (10)', card_count: 10, corpus_ids: [] },
 ]
 
 /* ============ A1 · 词汇 ============ */
