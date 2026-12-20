@@ -1,7 +1,6 @@
 [
   {
     "_id": "c001",
-    "title": "在咖啡馆点一杯咖啡",
     "original_text": "Bonjour, je voudrais un café, s'il vous plaît.",
     "translation": "你好，我想要一杯咖啡，谢谢。",
     "source_type": "real_life",
@@ -40,7 +39,6 @@
   },
   {
     "_id": "c002",
-    "title": "吃完要结账怎么说",
     "original_text": "L'addition, s'il vous plaît.",
     "translation": "请结账。",
     "source_type": "real_life",
@@ -75,7 +73,6 @@
   },
   {
     "_id": "c003",
-    "title": "面包店要一根烤透的法棍",
     "original_text": "Une baguette, bien cuite, s'il vous plaît.",
     "translation": "一根法棍，烤透一点，谢谢。",
     "source_type": "real_life",
@@ -110,7 +107,6 @@
   },
   {
     "_id": "c004",
-    "title": "在地铁站找出口",
     "original_text": "Excusez-moi, où est la sortie ?",
     "translation": "打扰一下，请问出口在哪？",
     "source_type": "real_life",
@@ -149,7 +145,6 @@
   },
   {
     "_id": "c005",
-    "title": "火车站买一张去里昂的票",
     "original_text": "Je voudrais un billet pour Lyon, demain matin.",
     "translation": "我想要一张明天早上到里昂的票。",
     "source_type": "real_life",
@@ -188,7 +183,6 @@
   },
   {
     "_id": "c006",
-    "title": "市场问价",
     "original_text": "C'est combien, les tomates ?",
     "translation": "西红柿多少钱？",
     "source_type": "real_life",
@@ -223,7 +217,6 @@
   },
   {
     "_id": "c007",
-    "title": "邮局买邮票",
     "original_text": "Bonjour, vous avez des timbres ?",
     "translation": "你好，你们有邮票吗？",
     "source_type": "real_life",
@@ -257,7 +250,6 @@
   },
   {
     "_id": "c008",
-    "title": "找最近的药房",
     "original_text": "Je cherche la pharmacie la plus proche.",
     "translation": "我在找最近的药房。",
     "source_type": "real_life",
@@ -292,7 +284,6 @@
   },
   {
     "_id": "c009",
-    "title": "能不能刷卡",
     "original_text": "Je peux payer par carte ?",
     "translation": "我可以刷卡吗？",
     "source_type": "real_life",
@@ -327,7 +318,6 @@
   },
   {
     "_id": "c010",
-    "title": "餐厅问有没有两人的位子",
     "original_text": "Bonsoir, vous avez une table pour deux ?",
     "translation": "晚上好，有两人桌吗？",
     "source_type": "real_life",
@@ -362,7 +352,6 @@
   },
   {
     "_id": "c011",
-    "title": "地铁停运迟到了怎么道歉",
     "original_text": "Désolé pour le retard, le métro était bloqué.",
     "translation": "抱歉迟到了，地铁停运了。",
     "source_type": "real_life",
@@ -401,7 +390,6 @@
   },
   {
     "_id": "c012",
-    "title": "打电话预约医生",
     "original_text": "Bonjour, je voudrais prendre rendez-vous avec le docteur Martin.",
     "translation": "你好，我想预约马丁医生。",
     "source_type": "real_life",
@@ -436,7 +424,6 @@
   },
   {
     "_id": "c013",
-    "title": "试衣服怎么问",
     "original_text": "Est-ce que je peux essayer cette veste ?",
     "translation": "我可以试穿这件外套吗？",
     "source_type": "real_life",
@@ -474,7 +461,6 @@
   },
   {
     "_id": "c014",
-    "title": "超市结账问总价",
     "original_text": "Ça fait combien en tout ?",
     "translation": "一共多少钱？",
     "source_type": "real_life",
@@ -509,7 +495,6 @@
   },
   {
     "_id": "c015",
-    "title": "工作里说「出了点意外」",
     "original_text": "Je suis navré, mais il y a eu un contretemps.",
     "translation": "非常抱歉，中间出了点意外状况。",
     "source_type": "real_life",
@@ -548,7 +533,6 @@
   },
   {
     "_id": "c016",
-    "title": "请对方明天回电",
     "original_text": "Pourriez-vous me rappeler demain matin ?",
     "translation": "您明天上午能给我回个电话吗？",
     "source_type": "real_life",
@@ -583,7 +567,6 @@
   },
   {
     "_id": "c017",
-    "title": "会议里说「原则同意，细节待定」",
     "original_text": "On est d'accord sur le principe, il reste des détails à régler.",
     "translation": "原则上我们是一致的，还有些细节要敲定。",
     "source_type": "real_life",
@@ -618,7 +601,6 @@
   },
   {
     "_id": "c018",
-    "title": "年轻人说「这也太疯了吧」",
     "original_text": "C'est ouf, ce truc !",
     "translation": "这东西也太夸张了吧！",
     "source_type": "slang",
@@ -653,7 +635,6 @@
   },
   {
     "_id": "c019",
-    "title": "「我懒得动」",
     "original_text": "J'ai la flemme.",
     "translation": "我懒得动。",
     "source_type": "slang",
@@ -688,7 +669,6 @@
   },
   {
     "_id": "c020",
-    "title": "催人「你到底来不来」",
     "original_text": "Tu viens ou quoi ?",
     "translation": "你到底来不来？",
     "source_type": "slang",
@@ -723,7 +703,6 @@
   },
   {
     "_id": "c021",
-    "title": "「行，回头见」",
     "original_text": "Ça marche, à plus !",
     "translation": "行，回头见！",
     "source_type": "slang",
@@ -762,7 +741,6 @@
   },
   {
     "_id": "c022",
-    "title": "「他太招人烦了」",
     "original_text": "Il est trop relou.",
     "translation": "他太烦人了。",
     "source_type": "slang",
@@ -796,7 +774,6 @@
   },
   {
     "_id": "c023",
-    "title": "「我累垮了」",
     "original_text": "Je suis crevé, je vais me coucher.",
     "translation": "我累垮了，去睡了。",
     "source_type": "slang",
@@ -831,7 +808,6 @@
   },
   {
     "_id": "c024",
-    "title": "「明天联系？」",
     "original_text": "On se capte demain ?",
     "translation": "明天联系一下？",
     "source_type": "slang",
@@ -866,7 +842,6 @@
   },
   {
     "_id": "c025",
-    "title": "「这事有点棘手」",
     "original_text": "C'est chaud, cette histoire.",
     "translation": "这事儿有点棘手。",
     "source_type": "slang",
@@ -900,7 +875,6 @@
   },
   {
     "_id": "c026",
-    "title": "「总之就这样吧」",
     "original_text": "Bref, voilà quoi.",
     "translation": "总之，就这样吧。",
     "source_type": "slang",
@@ -939,7 +913,6 @@
   },
   {
     "_id": "c027",
-    "title": "口语省略：「你看到那玩意儿了吗」",
     "original_text": "T'as vu le truc ?",
     "translation": "你看到那玩意儿了吗？",
     "source_type": "slang",
@@ -974,7 +947,6 @@
   },
   {
     "_id": "c028",
-    "title": "短信缩写 mdr",
     "original_text": "Mdr, j'y crois pas !",
     "translation": "笑死，我不敢相信！",
     "source_type": "slang",
@@ -1009,7 +981,6 @@
   },
   {
     "_id": "c029",
-    "title": "一条真实的法国工作短信",
     "original_text": "Slt ! Bcp de taf today, on se voit demain ?",
     "translation": "嗨！今天活儿超多，明天见？",
     "source_type": "slang",
@@ -1052,18 +1023,17 @@
   },
   {
     "_id": "c030",
-    "title": "魁北克：在便利店等你",
-    "original_text": "T'es où là ? Je t'attends au dépanneur.",
-    "translation": "你现在在哪？我在便利店等你。",
+    "original_text": "Où es-tu ? Je t'attends à l'épicerie.",
+    "translation": "你在哪儿？我在超市等你。",
     "source_type": "real_life",
-    "source_name": "蒙特利尔街角便利店 · 教师采编",
+    "source_name": "巴黎街角超市 · 教师采编",
     "source_url": "",
-    "context_scene": "蒙特利尔，朋友约在便利店门口",
-    "language_variety": "QC",
+    "context_scene": "巴黎，朋友约在超市门口",
+    "language_variety": "FR",
     "cefr_level": "A2",
     "topic_tags": [
-      "地区变体",
-      "日常"
+      "日常",
+      "电话"
     ],
     "media_urls": [],
     "authenticity_score": 4.9,
@@ -1072,12 +1042,12 @@
     "annotation": {
       "vocab": [
         {
-          "w": "le dépanneur",
-          "t": "便利店 —— 魁北克特有说法，简称 le dép，法国说 l'épicerie / la supérette"
+          "w": "l'épicerie",
+          "t": "食品杂货店、小超市 —— 法国日常说法，也可用 la supérette"
         }
       ],
-      "grammar": "T'es où là ? 把 là 加在句尾表「此刻」，魁北克口语尤其爱加 là。",
-      "culture": "魁北克法语保留了大量古法语词：dépanneur、char（车）、blonde（女友）。当地人被称为 Québécois。"
+      "grammar": "T'es où ? 是 Tu es où 的口语缩略，句尾可加 là 表此刻：Où es-tu là ?",
+      "culture": "法国人约见面常用 Je t'attends à…（我在…等你），épicerie 和 supérette 都是常见的街边小超市。"
     },
     "is_sensitive": false,
     "publish_date": "2026-09-26",
@@ -1087,17 +1057,16 @@
   },
   {
     "_id": "c031",
-    "title": "魁北克：我女朋友去逛街了",
-    "original_text": "Ma blonde est allée magasiner.",
+    "original_text": "Ma copine est allée faire du shopping.",
     "translation": "我女朋友去逛街了。",
     "source_type": "real_life",
-    "source_name": "蒙特利尔家庭对话 · 教师采编",
+    "source_name": "巴黎家庭对话 · 教师采编",
     "source_url": "",
-    "context_scene": "魁北克人聊家常",
-    "language_variety": "QC",
+    "context_scene": "法国人聊家常",
+    "language_variety": "FR",
     "cefr_level": "A2",
     "topic_tags": [
-      "地区变体"
+      "日常"
     ],
     "media_urls": [],
     "authenticity_score": 5,
@@ -1106,16 +1075,12 @@
     "annotation": {
       "vocab": [
         {
-          "w": "ma blonde",
-          "t": "我的女朋友 —— 魁北克特有，法国人说 ma copine；注意不是「金发女郎」"
-        },
-        {
-          "w": "magasiner",
-          "t": "逛街购物 —— 魁北克动词，法国说 faire du shopping"
+          "w": "faire du shopping",
+          "t": "去逛街购物 —— 法国口语标准说法，也可用 faire les courses 专指采购日用品"
         }
       ],
-      "grammar": "être allé + 动词不定式（省略 pour）：est allée magasiner，魁北克口语常见。",
-      "culture": "这是区分「法国法语」和「魁北克法语」的经典例句，两个词在法国都不这么说。"
+      "grammar": "être allé + 动词不定式：est allée faire du shopping，aller 后直接接动词原形表目的。",
+      "culture": "法国人说女朋友用 ma copine / ma petite amie；faire du shopping 是逛街最自然的表达。"
     },
     "is_sensitive": false,
     "publish_date": "2026-09-27",
@@ -1125,18 +1090,17 @@
   },
   {
     "_id": "c032",
-    "title": "比利时：七十欧",
-    "original_text": "Ça coûte septante euros.",
+    "original_text": "Ça coûte soixante-dix euros.",
     "translation": "这个要七十欧。",
     "source_type": "real_life",
-    "source_name": "布鲁塞尔电器店 · 教师采编",
+    "source_name": "巴黎电器店 · 教师采编",
     "source_url": "",
-    "context_scene": "比利时商店问价",
-    "language_variety": "BE",
+    "context_scene": "法国商店问价",
+    "language_variety": "FR",
     "cefr_level": "A1",
     "topic_tags": [
-      "地区变体",
-      "数字"
+      "数字",
+      "购物"
     ],
     "media_urls": [],
     "authenticity_score": 4.9,
@@ -1145,12 +1109,12 @@
     "annotation": {
       "vocab": [
         {
-          "w": "septante",
-          "t": "七十 —— 比利时/瑞士用法，法国说 soixante-dix（60+10）"
+          "w": "soixante-dix",
+          "t": "七十 —— 法国标准数字，60+10 的合成写法"
         }
       ],
-      "grammar": "比利时数字体系更规整：septante(70)、nonante(90)；瑞士还多一个 huitante(80)。",
-      "culture": "法国人算 70 = 60+10、80 = 4×20、90 = 4×20+10，比利时人觉得这很不合理，这是两国人经典互怼话题。"
+      "grammar": "法国数字体系：70 = soixante-dix（60+10），80 = quatre-vingts（4×20），90 = quatre-vingt-dix。",
+      "culture": "法国人算 70 = 60+10、80 = 4×20，和英语/德语的数字逻辑不同，初学者最容易在这里卡壳。"
     },
     "is_sensitive": false,
     "publish_date": "2026-09-27",
@@ -1160,18 +1124,17 @@
   },
   {
     "_id": "c033",
-    "title": "比利时：下大雨了",
-    "original_text": "Il tombe une drache, prends ton parapluie.",
+    "original_text": "Il pleut à verse, prends ton parapluie.",
     "translation": "下大雨了，带上伞。",
     "source_type": "slang",
-    "source_name": "布鲁塞尔街头对话 · 教师采编",
+    "source_name": "巴黎街头对话 · 教师采编",
     "source_url": "",
     "context_scene": "出门前家人提醒",
-    "language_variety": "BE",
+    "language_variety": "FR",
     "cefr_level": "B1",
     "topic_tags": [
-      "地区变体",
-      "天气"
+      "天气",
+      "日常"
     ],
     "media_urls": [],
     "authenticity_score": 4.8,
@@ -1180,12 +1143,12 @@
     "annotation": {
       "vocab": [
         {
-          "w": "une drache",
-          "t": "倾盆大雨 —— 比利时瓦隆区方言词，法国人基本听不懂"
+          "w": "pleuvoir à verse",
+          "t": "倾盆大雨 —— 法国标准说法，同义还有 il tombe des cordes"
         }
       ],
-      "grammar": "Il tombe + 名词（雨），比 Il pleut 更有画面感；法国也说 il tombe des cordes。",
-      "culture": "布鲁塞尔天气以阴雨著称，drache 是当地人日常必备词，也是识别「比利时人」的暗号。"
+      "grammar": "Il pleut à verse = 雨下得很大；à verse 是固定副词短语，修饰下雨的强度。",
+      "culture": "法国天气多变，出门带伞是常态；il pleut à verse / il tombe des cordes 都是形容瓢泼大雨的地道表达。"
     },
     "is_sensitive": false,
     "publish_date": "2026-09-28",
@@ -1195,18 +1158,17 @@
   },
   {
     "_id": "c034",
-    "title": "瑞士：八十法郎",
-    "original_text": "Le fromage est à huitante francs.",
-    "translation": "这奶酪八十法郎。",
+    "original_text": "Le fromage est à quatre-vingts euros.",
+    "translation": "这奶酪八十欧元。",
     "source_type": "real_life",
-    "source_name": "洛桑集市 · 教师采编",
+    "source_name": "巴黎市场 · 教师采编",
     "source_url": "",
-    "context_scene": "瑞士法语区市场问价",
-    "language_variety": "CH",
+    "context_scene": "法国法语区市场问价",
+    "language_variety": "FR",
     "cefr_level": "A2",
     "topic_tags": [
-      "地区变体",
-      "数字"
+      "数字",
+      "购物"
     ],
     "media_urls": [],
     "authenticity_score": 4.8,
@@ -1215,12 +1177,12 @@
     "annotation": {
       "vocab": [
         {
-          "w": "huitante",
-          "t": "八十 —— 瑞士法语区用法，法国说 quatre-vingts"
+          "w": "quatre-vingts",
+          "t": "八十 —— 法国标准数字，4×20；注意 s 只在 80 单独出现时保留"
         }
       ],
-      "grammar": "être à + 价格 = 卖多少钱：C'est à combien ? / C'est à 5 euros.",
-      "culture": "瑞士法语区：huitante(80)、nonante(90)、septante(70)。注意日内瓦周边有些地区仍说 quatre-vingts。"
+      "grammar": "être à + 价格 = 卖多少钱：C'est à combien ? / C'est à 5 euros. 四位数内 huit 后不加 s（quatre-vingt-un）。",
+      "culture": "法国市场买奶酪按公斤或整块计价；quatre-vingts 是法国数字里最特别的一个，4×20 的维基系统源自二十进制。"
     },
     "is_sensitive": false,
     "publish_date": "2026-09-28",
@@ -1230,7 +1192,6 @@
   },
   {
     "_id": "c035",
-    "title": "新闻：「交通罢工影响大巴黎地区通行」",
     "original_text": "La grève des transports perturbe la circulation en Île-de-France.",
     "translation": "交通罢工扰乱了大巴黎地区的通行。",
     "source_type": "news",
@@ -1269,7 +1230,6 @@
   },
   {
     "_id": "c036",
-    "title": "新闻：「奥赛博物馆办印象派特展」",
     "original_text": "Le musée d'Orsay accueille une exposition consacrée à l'impressionnisme.",
     "translation": "奥赛博物馆正在举办一场印象派特展。",
     "source_type": "news",
@@ -1308,7 +1268,6 @@
   },
   {
     "_id": "c037",
-    "title": "「话虽如此，问题还在」",
     "original_text": "Il n'empêche que la question reste entière.",
     "translation": "话虽如此，问题依然没有解决。",
     "source_type": "real_life",
@@ -1343,7 +1302,6 @@
   },
   {
     "_id": "c038",
-    "title": "「换句话说，我们在原地打转」",
     "original_text": "Autrement dit, on tourne en rond.",
     "translation": "换句话说，我们在原地打转。",
     "source_type": "real_life",

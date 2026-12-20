@@ -1,46 +1,6 @@
 <view class="page">
-  <!-- ============ 等级选择 ============ -->
-  <block wx:if="{{view === 'levelSelect'}}">
-    <view class="head px">
-      <view class="head__fr serif">Choisissez votre niveau</view>
-      <view class="head__zh">你在哪个水平？</view>
-      <view class="head__hint">A2 及以上需先通过 10 道语法测试 · 答对 8 道解锁</view>
-    </view>
-
-    <view class="px mt-4">
-      <view class="lvgrid">
-        <view
-          wx:for="{{levelCards}}"
-          wx:key="code"
-          class="lvcard {{item.unlocked ? '' : 'lvcard--locked'}}"
-          data-code="{{item.code}}"
-          bindtap="pickLevel"
-          hover-class="lvcard--press"
-          hover-stay-time="80"
-        >
-          <view class="lvcard__top">
-            <view class="lvcode lvcode--{{item.code}}">
-              <image class="lvcode__ico" src="{{item.icon}}" mode="aspectFit" />
-              <text class="lvcode__t">{{item.code}}</text>
-            </view>
-            <view wx:if="{{!item.unlocked}}" class="pixlock" aria-label="未解锁">
-              <view class="pixlock__body">
-                <view class="pixlock__shackle"></view>
-                <view class="pixlock__hole"></view>
-              </view>
-            </view>
-          </view>
-          <view class="lvcard__fr serif">{{item.line}}</view>
-          <view class="lvcard__zh">{{item.desc}}</view>
-          <view class="lvcard__foot">{{item.statusText}}</view>
-        </view>
-      </view>
-    </view>
-    <view class="foot px">当前已解锁：{{level}} {{lvTitles[level]}}</view>
-  </block>
-
   <!-- ============ 测试说明 ============ -->
-  <block wx:elif="{{view === 'levelIntro'}}">
+  <block wx:if="{{view === 'levelIntro'}}">
     <nav-bar title="Test de niveau" back="{{true}}" />
     <view class="px mt-4">
       <view class="intro">
@@ -97,10 +57,14 @@
       </view>
     </view>
 
-    <view class="px mt-4 bar-acts">
-      <view wx:if="{{qIndex > 0}}" class="btn btn--ghost" bindtap="prevQuestion">Précédent</view>
-      <view class="btn btn--primary grow" bindtap="nextQuestion">
-        {{qIndex === bank.length - 1 ? 'Voir le résultat · 看结果' : 'Question suivante · 下一题'}}
+    <view class="px mt-4 qact">
+      <view wx:if="{{qIndex > 0}}" class="qact__btn qact__btn--sub" bindtap="prevQuestion" hover-class="qact__btn--press">
+        <text class="qact__fr">Précédent</text>
+        <text class="qact__zh">上一题</text>
+      </view>
+      <view class="qact__btn qact__btn--main" bindtap="nextQuestion" hover-class="qact__btn--press">
+        <text class="qact__fr">{{qIndex === bank.length - 1 ? 'Voir le résultat' : 'Question suivante'}}</text>
+        <text class="qact__zh">{{qIndex === bank.length - 1 ? '查看结果' : '下一题'}}</text>
       </view>
     </view>
   </block>
@@ -137,10 +101,19 @@
       </view>
     </view>
 
-    <view class="px mt-5 bar-acts">
-      <view wx:if="{{result.passed}}" class="btn btn--primary grow" bindtap="startLearning">Commencer à apprendre · 开始学习</view>
-      <view wx:else class="btn btn--primary grow" bindtap="retryQuiz">Réessayer · 再试一次</view>
-      <view class="btn btn--ghost" bindtap="backToSelect">选等级</view>
+    <view class="px mt-5 qact qact--stack">
+      <view wx:if="{{result.passed}}" class="qact__btn qact__btn--main qact__btn--full" bindtap="startLearning" hover-class="qact__btn--press">
+        <text class="qact__fr">Commencer à apprendre</text>
+        <text class="qact__zh">进入学习主页</text>
+      </view>
+      <view wx:else class="qact__btn qact__btn--main qact__btn--full" bindtap="retryQuiz" hover-class="qact__btn--press">
+        <text class="qact__fr">Réessayer</text>
+        <text class="qact__zh">再试一次</text>
+      </view>
+      <view class="qact__btn qact__btn--sub qact__btn--full" bindtap="goStudy" hover-class="qact__btn--press">
+        <text class="qact__fr">Retour aux études</text>
+        <text class="qact__zh">回到学习主页</text>
+      </view>
     </view>
   </block>
 
@@ -167,9 +140,15 @@
         </block>
       </view>
     </view>
-    <view class="px mt-5 bar-acts" wx:if="{{reviewCards.length}}">
-      <view class="btn btn--no grow" data-known="{{false}}" bindtap="reviewMark">{{revFlipped ? '还是没记住' : '还是没印象'}}</view>
-      <view class="btn btn--yes grow" data-known="{{true}}" bindtap="reviewMark">想起来了</view>
+    <view class="px mt-5 qact" wx:if="{{reviewCards.length}}">
+      <view class="qact__btn qact__btn--sub" data-known="{{false}}" bindtap="reviewMark" hover-class="qact__btn--press">
+        <text class="qact__fr">À revoir</text>
+        <text class="qact__zh">{{revFlipped ? '还是没记住' : '还是没印象'}}</text>
+      </view>
+      <view class="qact__btn qact__btn--main qact__btn--yes" data-known="{{true}}" bindtap="reviewMark" hover-class="qact__btn--press">
+        <text class="qact__fr">Compris !</text>
+        <text class="qact__zh">想起来了</text>
+      </view>
     </view>
     <view class="foot px">今天还剩 {{reviewCards.length - revIndex - 1}} 张待复习 · 按「上次答错 → 昨天学过」优先排序</view>
   </block>
@@ -188,7 +167,7 @@
       </view>
     </view>
     <view class="px mt-5">
-      <view class="btn btn--primary btn--block" bindtap="backToSelect">回到等级</view>
+      <view class="btn btn--primary btn--block" bindtap="goStudy">回到学习</view>
     </view>
   </block>
 
@@ -231,9 +210,15 @@
         </view>
       </view>
     </view>
-    <view class="px mt-4 bar-acts">
-      <view wx:if="{{!exChecked}}" class="btn btn--primary grow" bindtap="checkEx">Vérifier · 验证答案</view>
-      <view wx:else class="btn btn--primary grow" bindtap="nextEx">{{exIndex === exercises.length - 1 ? 'Voir le résumé · 看小结' : 'Question suivante · 下一题'}}</view>
+    <view class="px mt-4 qact">
+      <view wx:if="{{!exChecked}}" class="qact__btn qact__btn--main qact__btn--full" bindtap="checkEx" hover-class="qact__btn--press">
+        <text class="qact__fr">Vérifier</text>
+        <text class="qact__zh">验证答案</text>
+      </view>
+      <view wx:else class="qact__btn qact__btn--main qact__btn--full" bindtap="nextEx" hover-class="qact__btn--press">
+        <text class="qact__fr">{{exIndex === exercises.length - 1 ? 'Voir le résumé' : 'Question suivante'}}</text>
+        <text class="qact__zh">{{exIndex === exercises.length - 1 ? '查看小结' : '下一题'}}</text>
+      </view>
     </view>
   </block>
 

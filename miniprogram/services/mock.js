@@ -389,8 +389,7 @@ async function getAuthenticCorpora(params = {}) {
     list = list.filter(
       (c) =>
         c.original_text.toLowerCase().includes(k) ||
-        (c.translation || '').includes(keyword) ||
-        (c.title || '').includes(keyword)
+        (c.translation || '').includes(keyword)
     )
   }
   list = list.slice().sort((a, b) => (b.publish_date || '').localeCompare(a.publish_date || ''))
@@ -626,7 +625,7 @@ async function adminListCorpora(params = {}) {
   if (status) list = list.filter((c) => c.review_status === status)
   if (keyword) {
     const k = keyword.toLowerCase()
-    list = list.filter((c) => c.original_text.toLowerCase().includes(k) || (c.title || '').includes(keyword))
+    list = list.filter((c) => c.original_text.toLowerCase().includes(k))
   }
   list.sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''))
   return { code: 0, data: pageOf(list, page, pageSize) }

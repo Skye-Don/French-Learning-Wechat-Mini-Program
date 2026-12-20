@@ -100,7 +100,7 @@
         class="crow"
       >
         <view class="crow__main">
-          <view class="crow__title">{{item.title}}</view>
+          <view class="crow__title serif">{{item.original_text}}</view>
           <view class="crow__meta">
             <text class="tag tag--mini">{{item.typeLabel}}</text>
             <text class="tag tag--mini tag--line lvchip lvchip--{{item.cefr_level}}">{{item.cefr_level}}</text>
@@ -115,7 +115,7 @@
             class="cop"
             data-id="{{item._id}}"
             data-status="{{item.review_status}}"
-            data-title="{{item.title}}"
+            data-title="{{item.original_text}}"
             catchtap="onReview"
             hover-class="cop--press"
             hover-stay-time="60"
@@ -134,7 +134,7 @@
           <view
             class="cop cop--danger"
             data-id="{{item._id}}"
-            data-title="{{item.title}}"
+            data-title="{{item.original_text}}"
             catchtap="onDelete"
             hover-class="cop--press"
             hover-stay-time="60"

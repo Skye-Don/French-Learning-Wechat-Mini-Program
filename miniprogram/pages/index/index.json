@@ -1,7 +1,6 @@
 {
   "usingComponents": {
-    "empty-state": "/components/empty-state/empty-state",
-    "flag-dot": "/components/flag-dot/flag-dot"
+    "empty-state": "/components/empty-state/empty-state"
   },
   "navigationStyle": "custom",
   "enablePullDownRefresh": true,

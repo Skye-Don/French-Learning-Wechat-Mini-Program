@@ -44,9 +44,9 @@ Page({
     wx.navigateTo({ url: '/pages/login/login' })
   },
 
-  /* V1 等级切换入口 */
+  /* 等级入口：学习主页顶部已有完整等级卡片，直接回学习页 */
   goLevelSelect() {
-    wx.navigateTo({ url: '/pages/v1/v1?view=levelSelect' })
+    wx.switchTab({ url: '/pages/study/study' })
   },
 
   async onLogout() {
