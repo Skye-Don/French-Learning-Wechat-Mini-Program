@@ -144,6 +144,7 @@
       </view>
     </view>
 
-    <view class="foot px">{{answered ? (isRight ? 'Bonne réponse · 答对了' : 'La bonne réponse est en vert · 绿色的是正确答案') : 'Choisissez une réponse · 选一个答案'}}</view>
+    <!-- 答对不提示（无意义）；答错指出正确答案；未作答时提示选择 -->
+    <view wx:if="{{!answered || !isRight}}" class="foot px">{{answered ? 'La bonne réponse est en vert · 绿色的是正确答案' : 'Choisissez une réponse · 选一个答案'}}</view>
   </block>
 </view>

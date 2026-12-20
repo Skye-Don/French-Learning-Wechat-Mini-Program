@@ -129,6 +129,7 @@
     <!-- 无待复习 -->
     <view wx:elif="{{!reviewCards.length}}" class="px mt-5">
       <empty-state
+        large
         iconSrc="/assets/icons/func/icon-func-empty@3x.png"
         text="今天没有要复习的卡片"
         hint="先去学一点新内容，复习会自动排上"

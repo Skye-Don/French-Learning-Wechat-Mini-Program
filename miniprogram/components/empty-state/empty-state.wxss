@@ -26,3 +26,25 @@
   font-size: 26rpx;
   font-weight: 500;
 }
+
+/* large：整体放大一档（复习空态等需要更醒目的场景） */
+.empty--large .empty__ico {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: var(--sp-4);
+}
+.empty--large .empty__text {
+  font-size: 32rpx;
+}
+.empty--large .empty__hint {
+  font-size: 26rpx;
+  margin-top: 16rpx;
+  max-width: 560rpx;
+}
+.empty--large .empty__action {
+  margin-top: 44rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 48rpx;
+  font-size: 30rpx;
+}

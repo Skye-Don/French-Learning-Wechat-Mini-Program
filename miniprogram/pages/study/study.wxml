@@ -48,6 +48,13 @@
           <text class="lvcard__state">{{item.stateText}}</text>
           <text class="lvcard__arrow">›</text>
         </view>
+
+        <!-- 未解锁：像素锁浮层（最上层，不随内容虚化变淡） -->
+        <view wx:if="{{!item.actionable}}" class="pixlock" aria-label="未解锁">
+          <view class="pixlock__shackle"></view>
+          <view class="pixlock__body"></view>
+          <view class="pixlock__hole"></view>
+        </view>
       </view>
     </view>
   </view>
