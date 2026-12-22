@@ -3,11 +3,12 @@ const dict = require('../../../utils/dict')
 
 /* 状态 tab：法语主标。计数单独拉一份全量，不能从当前筛选结果里数 ——
    否则「待审核」在别的 tab 下永远是 0，用户就以为没有待审内容。 */
+/* V1.1.7 简化审核：状态收敛到 4 态，tab 与云端 STATUS_FLOW 对齐。
+   归档里的条目才能物理删除（见 wxml 的 Supprimer 按钮），故单列 Archivé。 */
 const TABS = [
   { code: '', label: 'Tous' },
   { code: 'draft', label: 'Brouillon' },
-  { code: 'collected', label: 'Collecté' },
-  { code: 'expert_review', label: 'À réviser' },
+  { code: 'pending', label: 'En attente' },
   { code: 'published', label: 'Publié' },
   { code: 'archived', label: 'Archivé' },
 ]
@@ -163,9 +164,11 @@ Page({
     const { id, status, title } = e.currentTarget.dataset
     const isPublished = status === 'published'
 
+    /* V1.1.7 单层审核：管理员一人，通过即发布，不再逐层流转。
+       已发布 → 撤回为草稿 / 归档；其余（草稿/待审核）→ 通过并发布 / 退回草稿 / 归档。 */
     const actions = isPublished
       ? ['撤回为草稿', '归档']
-      : ['通过，进入下一环节', '退回草稿', '驳回并归档']
+      : ['审核通过并发布', '退回草稿', '归档']
 
     wx.vibrateShort && wx.vibrateShort({ type: 'light' })
 
@@ -197,8 +200,8 @@ Page({
   onDelete(e) {
     const { id, title } = e.currentTarget.dataset
     wx.showModal({
-      title: 'Supprimer',
-      content: `Supprimer « ${title} » ? Cette action est irréversible.`,
+      title: 'Suppression définitive',
+      content: `Supprimer définitivement « ${title} » ? Cette action est irréversible.`,
       confirmText: '删除',
       confirmColor: '#D8483A',
       success: async (r) => {

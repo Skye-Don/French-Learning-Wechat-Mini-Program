@@ -124,11 +124,7 @@
 .row__status--published { background: #E6F0E9; color: #2E7D4F; }
 .row__status--draft { background: #F2EEE7; color: #9AA0AB; }
 .row__status--archived { background: #F7E9E8; color: #C0564A; }
-.row__status--collected,
-.row__status--expert_review,
-.row__status--authenticity_check,
-.row__status--culture_review,
-.row__status--copyright_check { background: #FBF3E3; color: #A87C33; }
+.row__status--pending { background: #FBF3E3; color: #A87C33; }
 
 .row__text {
   margin-top: 12rpx;

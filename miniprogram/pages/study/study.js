@@ -68,8 +68,8 @@ Page({
         ...(LEVEL_META[code] || {}),
         state: i < curIdx ? 'done' : (i === curIdx ? 'current' : 'next'),
         stateText: i < curIdx ? '已通过' : (i === curIdx ? '当前水平' : '未解锁'),
-        /* 只有当前水平与下一级可点；更高级别需先解锁 */
-        actionable: i <= curIdx + 1,
+        /* 只有当前水平与已通过的可直接进入；高于当前的一律加锁，需测试解锁 */
+        actionable: i <= curIdx,
       })),
       summary: summaryRes.code === 0 ? summaryRes.data : this.data.summary,
     })

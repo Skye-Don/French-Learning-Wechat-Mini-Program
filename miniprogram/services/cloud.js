@@ -66,6 +66,8 @@ module.exports = {
   },
   updatePreferences: (patch) => call('auth', { action: 'updatePreferences', patch }),
   optInSensitive: (value) => call('auth', { action: 'optInSensitive', value }),
+  /* 订阅消息：用户每授权一次记一条下发额度（一次性订阅，用掉需再授权） */
+  recordSubscribe: (delta) => call('auth', { action: 'recordSubscribe', delta: delta || 1 }),
   /* V1：解锁等级（分数不落库，只持久化等级） */
   claimLevel: async (level) => {
     const res = await call('auth', { action: 'claimLevel', level })

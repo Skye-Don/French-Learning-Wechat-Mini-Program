@@ -160,13 +160,34 @@
 }
 .lvcard--lock { background: #FCFBF8; }
 
+/* 未解锁浮层：锁 + 解锁引导，整体居中于卡片，不随内容虚化 */
+.lvlock-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+.lvlock-hint {
+  font-size: 19rpx;
+  color: var(--c-blue);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  padding: 0 16rpx;
+  letter-spacing: 0.5rpx;
+}
+
 /* 像素风锁：硬边方块拼出，无圆角、无模糊阴影。
    浮在卡片最上层，不跟着内容一起虚化/降透明。 */
 .pixlock {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
   width: 76rpx;
   height: 70rpx;
   z-index: 5;

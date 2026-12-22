@@ -249,7 +249,8 @@ Page({
   },
 
   async submitReview() {
-    await this.submit('collected', '已提交审核')
+    // V1.1.7：单层审核，提交即进入待审核（pending），不再逐层流转
+    await this.submit('pending', '已提交审核')
   },
 
   async submit(status, toast) {

@@ -22,9 +22,8 @@ Page({
     if (res.code === 0) {
       wx.showToast({ title: '设置好了', icon: 'success' })
       setTimeout(() => {
-        const pages = getCurrentPages()
-        if (pages.length > 1) wx.navigateBack()
-        else wx.switchTab({ url: '/pages/index/index' })
+        // 新用户完成偏好设置后直达等级选择页（A1 可进，其余测试解锁）
+        wx.switchTab({ url: '/pages/study/study' })
       }, 500)
     } else {
       this.setData({ submitting: false })

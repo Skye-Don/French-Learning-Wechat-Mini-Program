@@ -44,6 +44,8 @@ function buildInitialDB() {
       daily_goal: 10,
       reminder_enabled: false,
       reminder_time: '20:00',
+      subscribe_quota: 0,
+      subscribe_total: 0,
       onboarded: false,
     },
     checkins: [],
@@ -149,6 +151,16 @@ async function updatePreferences(patch) {
 
 async function optInSensitive(value) {
   return updatePreferences({ sensitive_opt_in: !!value, onboarded: true })
+}
+
+/* 订阅消息：本地仅累计额度计数，真实下发在云端定时函数 */
+async function recordSubscribe(delta) {
+  await delay(80)
+  const db = readDB()
+  db.prefs.subscribe_quota = (db.prefs.subscribe_quota || 0) + (delta || 1)
+  db.prefs.subscribe_total = (db.prefs.subscribe_total || 0) + (delta || 1)
+  writeDB(db)
+  return { code: 0, data: db.prefs }
 }
 
 const LEVEL_ORDER = { A1: 0, A2: 1, B1: 2, B2: 3 }
@@ -650,9 +662,7 @@ async function adminDashboard() {
     data: {
       corpusTotal: db.corpora.length,
       published: byStatus.published || 0,
-      pendingReview: db.corpora.filter(
-        (c) => c.review_status !== 'published' && c.review_status !== 'draft' && c.review_status !== 'archived'
-      ).length,
+      pendingReview: db.corpora.filter((c) => c.review_status === 'pending').length,
       learners: db.users.length,
       activeToday: new Set(db.records.filter((r) => (r.created_at || '').slice(0, 10) === today).map((r) => r.user_id)).size,
       byStatus,
@@ -715,15 +725,10 @@ async function adminDeleteCorpus(id) {
   return { code: 0, data: true }
 }
 
-const STATUS_FLOW = [
-  'draft',
-  'collected',
-  'authenticity_check',
-  'expert_review',
-  'culture_review',
-  'copyright_check',
-  'published',
-]
+/* V1.1.7 简化审核：与云端 admin/index.js 保持一致，4 态一步到位。
+   draft 草稿 / pending 待审核 / published 审核通过 / archived 归档。
+   保留此常量仅为兼容旧代码引用；实际审核决策见下方 adminAdvanceStatus。 */
+const STATUS_FLOW = ['draft', 'pending', 'published', 'archived']
 
 async function adminAdvanceStatus(id, decision = 'pass', comment = '') {
   await delay(220)
@@ -732,13 +737,13 @@ async function adminAdvanceStatus(id, decision = 'pass', comment = '') {
   if (!item) return { code: 404, message: '不存在' }
   const from = item.review_status
   let to = from
+  /* 单层审核：pass 直接发布，return 退回草稿，reject 归档（归档后可物理删除）。 */
   if (decision === 'return') {
     to = 'draft'
   } else if (decision === 'reject') {
     to = 'archived'
   } else {
-    const idx = STATUS_FLOW.indexOf(from)
-    to = idx > -1 && idx < STATUS_FLOW.length - 1 ? STATUS_FLOW[idx + 1] : 'published'
+    to = 'published'
   }
   item.review_status = to
   item.updated_at = nowISO()
@@ -788,6 +793,7 @@ module.exports = {
   getUserProfile,
   updatePreferences,
   optInSensitive,
+  recordSubscribe,
   claimLevel,
   getLevels,
   getLessons,

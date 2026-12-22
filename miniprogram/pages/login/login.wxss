@@ -31,8 +31,8 @@
   margin-top: 64rpx;
 }
 .slogan__t {
-  font-size: 42rpx;
-  line-height: 1.5;
+  font-size: 34rpx;
+  line-height: 1.55;
   color: var(--c-ink);
 }
 .slogan__d {

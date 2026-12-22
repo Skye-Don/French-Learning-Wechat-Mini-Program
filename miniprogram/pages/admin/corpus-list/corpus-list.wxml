@@ -109,9 +109,12 @@
           </view>
         </view>
 
-        <!-- 底部操作栏：常驻，横向平分，绝不溢出 -->
+        <!-- 底部操作栏：常驻，横向平分，绝不溢出。
+             V1.1.7：物理删除只在「归档」里出现 —— 归档档再删才是真删除，
+             草稿/待审核/已发布统一用「Réviser → 归档」走软归档。 -->
         <view class="crow__ops">
           <view
+            wx:if="{{item.review_status !== 'archived'}}"
             class="cop"
             data-id="{{item._id}}"
             data-status="{{item.review_status}}"
@@ -132,6 +135,7 @@
             <text class="cop__t">Modifier</text>
           </view>
           <view
+            wx:if="{{item.review_status === 'archived'}}"
             class="cop cop--danger"
             data-id="{{item._id}}"
             data-title="{{item.original_text}}"
@@ -139,7 +143,7 @@
             hover-class="cop--press"
             hover-stay-time="60"
           >
-            <text class="cop__t">Supprimer</text>
+            <text class="cop__t">Supprimer définitivement</text>
           </view>
         </view>
       </view>
