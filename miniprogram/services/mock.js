@@ -22,11 +22,14 @@ function buildInitialDB() {
   return {
     corpora: seed.corpora.map((c) => ({
       ...c,
+      /* 演示数据默认已放行；与真云 status 口径对齐 */
+      status: c.status || 'approved',
+      review_status: c.review_status || 'published',
       created_at: ts,
       updated_at: ts,
     })),
     lessons: seed.lessons,
-    flashcards: seed.flashcards,
+    flashcards: seed.flashcards.map((c) => ({ ...c, status: c.status || 'approved' })),
     users: [
       {
         _id: 'u_demo',
@@ -257,7 +260,9 @@ async function getModuleCards(column, level) {
     lessonTitle[l._id] = l.title || l._id
     lessonSub[l._id] = l.subtitle || ''
   })
-  let list = (db.flashcards || []).map((c) => ({
+  let list = (db.flashcards || [])
+    .filter((c) => (c.status || 'approved') === 'approved')
+    .map((c) => ({
     id: c._id,
     lemma: c.lemma || '',
     pos: c.pos || '',
@@ -307,7 +312,7 @@ async function getDueCards(limit) {
   const now = Date.now()
   const rows = []
   ids.forEach((cardId) => {
-    const card = (db.flashcards || []).find((c) => c._id === cardId)
+    const card = (db.flashcards || []).find((c) => c._id === cardId && (c.status || 'approved') === 'approved')
     if (!card) return
     const p = progress[cardId] || {}
     const dueAt = p.next_review_at ? new Date(p.next_review_at).getTime() : 0
@@ -437,7 +442,7 @@ async function getAuthenticCorpora(params = {}) {
   await delay(200)
   const db = readDB()
   const { sourceType, level, variety, keyword, page = 1, pageSize = 10 } = params
-  let list = db.corpora.filter((c) => c.review_status === 'published')
+  let list = db.corpora.filter((c) => (c.status || 'approved') === 'approved')
   if (!db.prefs.sensitive_opt_in) list = list.filter((c) => !c.is_sensitive)
   if (sourceType) list = list.filter((c) => c.source_type === sourceType)
   if (level) list = list.filter((c) => c.cefr_level === level)
@@ -460,7 +465,7 @@ async function getCorpusDetail(id) {
   const item = db.corpora.find((c) => c._id === id)
   if (!item) return { code: 404, message: '语料不存在' }
   const related = db.corpora
-    .filter((c) => c._id !== id && c.review_status === 'published' && c.source_type === item.source_type)
+    .filter((c) => c._id !== id && (c.status || 'approved') === 'approved' && c.source_type === item.source_type)
     .slice(0, 3)
   return { code: 0, data: { corpus: item, related } }
 }
@@ -468,7 +473,7 @@ async function getCorpusDetail(id) {
 async function dailyCorpus() {
   await delay(140)
   const db = readDB()
-  const pool = db.corpora.filter((c) => c.review_status === 'published')
+  const pool = db.corpora.filter((c) => (c.status || 'approved') === 'approved')
   if (!pool.length) return { code: 0, data: null }
   // 以日期为种子，保证当天稳定
   const seedNum = Number(beijingDate().replace(/-/g, ''))
@@ -526,6 +531,8 @@ async function adminListCards() {
     lessonTitle: lessonTitle[c.lesson_id] || (c.lesson_id || ''),
     level: c.level || lessonLevel[c.lesson_id] || 'A1',
     audio: c.audio || '',
+    status: c.status || 'pending',
+    topic: c.topic || '',
   }))
   const counts = { all: list.length, word: 0, phrase: 0 }
   const levelCounts = {}
@@ -575,7 +582,7 @@ async function adminSaveCard(payload) {
     return { code: 0, data: { id } }
   }
   const newId = 'f' + Date.now().toString(36)
-  db.flashcards.push({ _id: newId, ...rec })
+  db.flashcards.push({ _id: newId, status: 'pending', ...rec })
   writeDB(db)
   return { code: 0, data: { id: newId } }
 }
@@ -586,6 +593,19 @@ async function adminDeleteCard(id) {
   db.flashcards = (db.flashcards || []).filter((x) => x._id !== id)
   writeDB(db)
   return { code: 0, data: true }
+}
+
+async function adminReviewCard(id, decision = 'pass') {
+  await delay(140)
+  const db = readDB()
+  const card = (db.flashcards || []).find((x) => x._id === id)
+  if (!card) return { code: 404, message: '闪卡不存在' }
+  const from = card.status || 'pending'
+  const to = decision === 'pass' ? 'approved' : 'pending'
+  card.status = to
+  card.reviewed_at = nowISO()
+  writeDB(db)
+  return { code: 0, data: { _id: id, status: to, from } }
 }
 
 /* 音频（mock）：本地内存模拟，值为 { url, at } */
@@ -709,6 +729,7 @@ async function adminSaveCorpus(payload) {
     _id: 'c_' + Date.now(),
     ...payload,
     review_status: payload.review_status || 'draft',
+    status: 'pending',
     created_at: ts,
     updated_at: ts,
   }
@@ -746,6 +767,8 @@ async function adminAdvanceStatus(id, decision = 'pass', comment = '') {
     to = 'published'
   }
   item.review_status = to
+  /* 统一审核口径：审核通过即放行（学员端可见），否则隐藏 */
+  item.status = to === 'published' ? 'approved' : 'pending'
   item.updated_at = nowISO()
   item.reviewer_id = 'admin_demo'
   item.review_basis = comment || `人工${decision === 'pass' ? '通过' : decision === 'reject' ? '驳回' : '退回'}`
@@ -803,6 +826,7 @@ module.exports = {
   adminGetCard,
   adminSaveCard,
   adminDeleteCard,
+  adminReviewCard,
   submitReview,
   getDueCards,
   checkin,

@@ -162,6 +162,7 @@ module.exports = {
   adminGetCard: (id) => adminCall({ action: 'cardGet', id }),
   adminSaveCard: (payload) => adminCall({ action: 'cardSave', ...payload }),
   adminDeleteCard: (id) => adminCall({ action: 'cardRemove', id }),
+  adminReviewCard: (id, decision) => adminCall({ action: 'cardReview', id, decision }),
   adminAudioList: () => adminCall({ action: 'audioList' }),
   adminSaveAudio: (kind, id, audio) => adminCall({ action: 'audioSave', kind, id, audio }),
   adminRemoveUser: (id) => adminCall({ action: 'removeUser', id }),

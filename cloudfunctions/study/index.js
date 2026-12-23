@@ -55,7 +55,7 @@ exports.main = async (event) => {
       case 'levels': {
         const levels = await db.collection('levels').orderBy('order', 'asc').get()
         const lessonsRes = await db.collection('lessons').get()
-        const cardsRes = await db.collection('flashcards').get()
+        const cardsRes = await db.collection('flashcards').where({ status: 'approved' }).get()
         const progressRes = await db.collection('flashcard_progress').where({ openid: OPENID }).get()
         const learnedIds = new Set(progressRes.data.map((p) => p.card_id))
 
@@ -80,7 +80,7 @@ exports.main = async (event) => {
         let q = db.collection('lessons')
         if (event.level) q = q.where({ level: event.level })
         const lessonsRes = await q.orderBy('order', 'asc').get()
-        const cardsRes = await db.collection('flashcards').get()
+        const cardsRes = await db.collection('flashcards').where({ status: 'approved' }).get()
         const progressRes = await db.collection('flashcard_progress').where({ openid: OPENID }).get()
         const learnedIds = new Set(progressRes.data.map((p) => p.card_id))
 
@@ -98,7 +98,7 @@ exports.main = async (event) => {
       case 'flashcards': {
         const { lessonId } = event
         if (!lessonId) return fail(400, '缺少 lessonId')
-        const cardsRes = await db.collection('flashcards').where({ lesson_id: lessonId }).get()
+        const cardsRes = await db.collection('flashcards').where({ lesson_id: lessonId, status: 'approved' }).get()
         const progressRes = await db.collection('flashcard_progress').where({ openid: OPENID }).get()
         const pMap = {}
         progressRes.data.forEach((p) => { pMap[p.card_id] = p })
@@ -108,7 +108,7 @@ exports.main = async (event) => {
         if (corpusIds.length) {
           const cRes = await db
             .collection('authentic_corpora')
-            .where({ _id: _.in(corpusIds) })
+            .where({ _id: _.in(corpusIds), status: 'approved' })
             .field({ original_text: true, translation: true })
             .get()
           cRes.data.forEach((c) => { corpusMap[c._id] = c })
@@ -127,7 +127,7 @@ exports.main = async (event) => {
          不传 column 返回全部；不传 level 返回该列全部等级。 */
       case 'moduleCards': {
         const { column, level } = event
-        const where = {}
+        const where = { status: 'approved' }
         if (column === 'word' || column === 'phrase') where.column = column
         const cardsRes = await db.collection('flashcards').where(where).limit(1000).get()
         const lessonsRes = await db.collection('lessons').limit(200).get()
@@ -198,7 +198,7 @@ exports.main = async (event) => {
         const cardIds = progress.map((p) => p.card_id)
         const cardsRes = await db
           .collection('flashcards')
-          .where({ _id: _.in(cardIds) })
+          .where({ _id: _.in(cardIds), status: 'approved' })
           .limit(1000)
           .get()
         const cardMap = {}
@@ -209,7 +209,7 @@ exports.main = async (event) => {
         if (corpusIds.length) {
           const cRes = await db
             .collection('authentic_corpora')
-            .where({ _id: _.in(corpusIds) })
+            .where({ _id: _.in(corpusIds), status: 'approved' })
             .field({ original_text: true, translation: true })
             .limit(1000)
             .get()

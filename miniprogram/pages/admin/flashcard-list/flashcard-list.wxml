@@ -91,6 +91,9 @@
             </text>
             <text wx:if="{{item.audio}}" class="fc__rec fc__rec--yes">● Enregistré</text>
             <text wx:else class="fc__rec">○ À enregistrer</text>
+            <text class="fc__st fc__st--{{item.status === 'approved' ? 'ok' : 'pending'}}">
+              {{item.status === 'approved' ? '✓ Publié' : '◌ En attente'}}
+            </text>
           </view>
 
           <!-- 法语主词：视觉主角，独立成行 -->
@@ -117,6 +120,18 @@
 
         <!-- 展开后的操作按钮 -->
         <view wx:if="{{openId === item.id}}" class="row__ops">
+          <view
+            class="op {{item.status === 'approved' ? '' : 'op--ok'}}"
+            data-id="{{item.id}}"
+            data-lemma="{{item.lemma}}"
+            data-status="{{item.status}}"
+            catchtap="onReview"
+            hover-class="op--press"
+            hover-stay-time="60"
+          >
+            <text class="op__fr">{{item.status === 'approved' ? 'Retirer' : 'Approuver'}}</text>
+            <text class="op__zh">{{item.status === 'approved' ? '撤回待审' : '审核放行'}}</text>
+          </view>
           <view
             class="op"
             data-id="{{item.id}}"

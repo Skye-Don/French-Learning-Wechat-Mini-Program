@@ -147,6 +147,31 @@ Page({
     wx.navigateTo({ url: '/pages/admin/flashcard-edit/flashcard-edit' })
   },
 
+  /* 闪卡审核放行：approved ⇄ pending，学员端只显示 approved */
+  onReview(e) {
+    const { id, lemma, status } = e.currentTarget.dataset
+    const approved = status === 'approved'
+    wx.showActionSheet({
+      itemList: approved ? ['撤回为待审核'] : ['审核通过并放行学员端'],
+      success: async (r) => {
+        const decision = approved ? 'return' : 'pass'
+        wx.showLoading({ title: 'Traitement…', mask: true })
+        const res = await api.adminReviewCard(id, decision)
+        wx.hideLoading()
+        if (res.code === 0) {
+          wx.showToast({
+            title: decision === 'pass' ? '已放行' : '已撤回待审',
+            icon: 'none',
+          })
+          this.fetch()
+        } else {
+          wx.showToast({ title: res.message || '操作失败', icon: 'none' })
+        }
+      },
+      fail: () => { /* 取消 */ },
+    })
+  },
+
   onDelete(e) {
     const { id, lemma } = e.currentTarget.dataset
     wx.showModal({
