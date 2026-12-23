@@ -69,6 +69,7 @@
   line-height: 1.25;
 }
 .section__zh {
+  font-weight: 600;
   margin-top: 2rpx;
   font-size: 20rpx;
   color: var(--c-ink-3);
@@ -112,6 +113,7 @@
   line-height: 1.25;
 }
 .hubintro__zh {
+  font-weight: 600;
   margin-top: 8rpx;
   font-size: 23rpx;
   color: var(--c-ink-3);
@@ -148,8 +150,90 @@
   transform: scale(.975);
   box-shadow: var(--sh-md);
 }
-.lvcard--lock {
-  opacity: .58;
+/* 未解锁卡：整卡内容虚化 + 降透明度，锁图标在最上层保持清晰 */
+.lvcard--lock .lvcard__top,
+.lvcard--lock .lvcard__fr,
+.lvcard--lock .lvcard__zh,
+.lvcard--lock .lvcard__foot {
+  filter: blur(2.5rpx);
+  opacity: .5;
+}
+.lvcard--lock { background: #FCFBF8; }
+
+/* 未解锁浮层：锁 + 解锁引导，整体居中于卡片，不随内容虚化 */
+.lvlock-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+.lvlock-hint {
+  font-size: 19rpx;
+  color: var(--c-blue);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  padding: 0 16rpx;
+  letter-spacing: 0.5rpx;
+}
+
+/* 像素风锁：硬边方块拼出，无圆角、无模糊阴影。
+   浮在卡片最上层，不跟着内容一起虚化/降透明。 */
+.pixlock {
+  position: relative;
+  width: 76rpx;
+  height: 70rpx;
+  z-index: 5;
+  pointer-events: none;
+}
+/* 锁梁：方头倒 U 形，粗描边 */
+.pixlock__shackle {
+  position: absolute;
+  left: 17rpx;
+  top: 0;
+  width: 42rpx;
+  height: 32rpx;
+  border: 8rpx solid var(--c-blue);
+  border-bottom: none;
+  box-sizing: border-box;
+}
+/* 锁体：硬描边 + 硬投影，无圆角 */
+.pixlock__body {
+  position: absolute;
+  left: 0;
+  top: 28rpx;
+  width: 76rpx;
+  height: 42rpx;
+  background: var(--c-blue);
+  border: 5rpx solid #0F2647;
+  box-sizing: border-box;
+  box-shadow: 6rpx 6rpx 0 rgba(15, 38, 71, .22);
+}
+/* 锁孔：竖方块 + 下方小方块，像素感 */
+.pixlock__hole {
+  position: absolute;
+  left: 50%;
+  top: 36rpx;
+  transform: translateX(-50%);
+  width: 8rpx;
+  height: 16rpx;
+  background: #fff;
+}
+.pixlock__hole::after {
+  content: '';
+  position: absolute;
+  left: -4rpx;
+  top: 16rpx;
+  width: 16rpx;
+  height: 8rpx;
+  background: #fff;
 }
 .lvcard__top {
   display: flex;

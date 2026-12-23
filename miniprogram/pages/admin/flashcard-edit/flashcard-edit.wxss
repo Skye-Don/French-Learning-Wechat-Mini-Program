@@ -10,6 +10,7 @@
   margin-bottom: 12rpx;
 }
 .fld__inp {
+  width: 100%;
   height: 88rpx;
   border-radius: var(--r-md);
   border: 1rpx solid var(--c-line);

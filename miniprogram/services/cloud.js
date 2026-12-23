@@ -66,6 +66,8 @@ module.exports = {
   },
   updatePreferences: (patch) => call('auth', { action: 'updatePreferences', patch }),
   optInSensitive: (value) => call('auth', { action: 'optInSensitive', value }),
+  /* 订阅消息：用户每授权一次记一条下发额度（一次性订阅，用掉需再授权） */
+  recordSubscribe: (delta) => call('auth', { action: 'recordSubscribe', delta: delta || 1 }),
   /* V1：解锁等级（分数不落库，只持久化等级） */
   claimLevel: async (level) => {
     const res = await call('auth', { action: 'claimLevel', level })
@@ -85,6 +87,8 @@ module.exports = {
   /* 学习模块用：按 column（word/phrase）+ level 取卡 */
   getModuleCards: (column, level) => call('study', { action: 'moduleCards', column, level }),
   submitReview: (cardId, known) => call('study', { action: 'review', cardId, known }),
+  /* 及时复习：真实待复习卡片（首页计数与复习页共用，保证数字一致） */
+  getDueCards: (limit) => call('study', { action: 'dueCards', limit }),
 
   checkin: () => call('study', { action: 'checkin' }),
   getTodaySummary: () => call('study', { action: 'summary' }),

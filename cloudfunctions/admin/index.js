@@ -80,15 +80,11 @@ function roleCan(role, cap) {
   return caps.indexOf('*') > -1 || caps.indexOf(cap) > -1
 }
 
-const STATUS_FLOW = [
-  'draft',
-  'collected',
-  'authenticity_check',
-  'expert_review',
-  'culture_review',
-  'copyright_check',
-  'published',
-]
+/* V1.1.7 简化审核：管理员只有一人，无需多层审核。
+   状态仅 4 态：draft 草稿 / pending 待审核 / published 审核通过 / archived 归档。
+   审核三档决策：pass→published（直接发布）、return→draft（退回草稿）、reject→archived（归档）。
+   归档里再删除 = 物理删除（remove action）。此常量保留兼容旧代码引用。 */
+const STATUS_FLOW = ['draft', 'pending', 'published', 'archived']
 
 /* 口令 → 角色 */
 function roleOfPassword(pw) {
@@ -218,12 +214,11 @@ exports.main = async (event) => {
         const from = item.review_status
         let to = from
 
+        /* V1.1.7 单层审核：三档一步到位，不再逐层推进。
+           pass 直接发布；return 退回草稿；reject 归档（归档后可物理删除）。 */
         if (decision === 'return') to = 'draft'
         else if (decision === 'reject') to = 'archived'
-        else {
-          const idx = STATUS_FLOW.indexOf(from)
-          to = idx > -1 && idx < STATUS_FLOW.length - 1 ? STATUS_FLOW[idx + 1] : 'published'
-        }
+        else to = 'published'
 
         const patch = {
           review_status: to,
@@ -253,7 +248,7 @@ exports.main = async (event) => {
         const [totalRes, publishedRes, pendingRes, usersRes, recordsRes] = await Promise.all([
           coll.count(),
           coll.where({ review_status: 'published' }).count(),
-          coll.where({ review_status: _.nin(['draft', 'published', 'archived']) }).count(),
+          coll.where({ review_status: 'pending' }).count(),
           db.collection('users').count(),
           db.collection('learning_records').orderBy('created_at', 'desc').limit(500).get(),
         ])

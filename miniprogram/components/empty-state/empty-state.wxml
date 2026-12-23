@@ -1,4 +1,4 @@
-<view class="empty">
+<view class="empty {{large ? 'empty--large' : ''}}">
   <image wx:if="{{iconSrc}}" class="empty__ico" src="{{iconSrc}}" mode="aspectFit" />
   <view wx:else class="empty__icon">{{icon}}</view>
   <view class="empty__text">{{text}}</view>

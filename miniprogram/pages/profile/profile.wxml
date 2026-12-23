@@ -101,7 +101,7 @@
       <view class="row">
         <view class="grow">
           <view class="row__label serif">Rappel quotidien</view>
-          <view class="row__hint">每日提醒 · V1.0 仅保存开关，后续接入订阅消息</view>
+          <view class="row__hint">每日提醒 · 开启需微信授权，可随时关闭</view>
         </view>
         <switch checked="{{prefs.reminder_enabled}}" color="#17396B" bindchange="onToggleReminder" />
       </view>
@@ -109,10 +109,19 @@
       <view wx:if="{{prefs.reminder_enabled}}" class="row">
         <view class="grow">
           <view class="row__label">提醒时间</view>
+          <view wx:if="{{subscribeReady}}" class="row__hint">剩余可推送 {{prefs.subscribe_quota || 0}} 次 · 每次打开小程序可续订</view>
         </view>
         <picker mode="time" value="{{prefs.reminder_time}}" bindchange="onChangeReminderTime">
           <view class="picker">{{prefs.reminder_time}}</view>
         </picker>
+      </view>
+
+      <view wx:if="{{prefs.reminder_enabled && subscribeReady && (prefs.subscribe_quota || 0) <= 0}}" class="row">
+        <view class="grow">
+          <view class="row__label">提醒额度已用完</view>
+          <view class="row__hint">重新授权后可再接收一条提醒</view>
+        </view>
+        <view class="renew-btn" bindtap="onRenewSubscribe">续订</view>
       </view>
     </view>
   </view>
@@ -140,7 +149,7 @@
 
   <view wx:if="{{showAbout}}" class="px mt-3">
     <view class="about">
-      <view class="about__title serif">FrancEtude 法语小站 V1.1.6</view>
+      <view class="about__title serif">FrancEtude 法语小站 V1.1.7</view>
       <view class="about__text">
         给法语学习者的一小块真实语境。所有语料来自真实生活采编，逐条标注来源、场景、语域与文化背景，不编造例句。
       </view>
@@ -178,7 +187,7 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
 
   <!-- 头像授权引导：无有效头像时进页面弹一次，用微信官方 chooseAvatar 能力授权，
        弹过一次后写本地标记不再打扰。默认先显示字母头像兜底。 -->
