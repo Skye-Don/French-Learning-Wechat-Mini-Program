@@ -26,6 +26,34 @@
     </view>
   </scroll-view>
 
+  <!-- 审核状态筛选 + 一键放行 -->
+  <view class="px mt-3">
+    <scroll-view class="chips chips--sm chips--flush" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip chip--all {{statusSel === '' ? 'chip--lvOn' : ''}}" data-status="" bindtap="onPickStatus">
+        <text>Tous</text>
+        <text class="chip__n">{{statusCounts.all}}</text>
+      </view>
+      <view class="chip {{statusSel === 'pending' ? 'chip--lvOn' : ''}}" data-status="pending" bindtap="onPickStatus">
+        <text>◌ En attente</text>
+        <text class="chip__n">{{statusCounts.pending}}</text>
+      </view>
+      <view class="chip {{statusSel === 'approved' ? 'chip--lvOn' : ''}}" data-status="approved" bindtap="onPickStatus">
+        <text>✓ Publié</text>
+        <text class="chip__n">{{statusCounts.approved}}</text>
+      </view>
+    </scroll-view>
+    <view class="row-between mt-3">
+      <view class="section">
+        <view class="section__title serif">Résultats</view>
+        <view class="section__zh">{{total}} points</view>
+      </view>
+      <view wx:if="{{statusCounts.pending > 0}}" class="apbtn" bindtap="onApproveAll" hover-class="apbtn--press">
+        <text class="apbtn__t">Tout approuver</text>
+        <text class="apbtn__n">{{statusCounts.pending}} en attente</text>
+      </view>
+    </view>
+  </view>
+
   <view class="px mt-3">
     <view wx:if="{{loading}}">
       <view class="skeleton" style="height:150rpx;margin-bottom:16rpx;"></view>
@@ -50,11 +78,24 @@
             <text class="tag tag--mini tag--line lvchip lvchip--{{item.lv}}">{{item.lv}}</text>
             <text class="tag tag--mini">{{item.exCount}} ex.</text>
             <text class="tag tag--mini">{{item.pCount}} parag.</text>
+            <text class="row__status row__status--{{item.status === 'approved' ? 'published' : 'pending'}}">{{item.statusLabel}}</text>
           </view>
         </view>
 
         <!-- 底部操作栏：常驻，横向平分，绝不溢出 -->
         <view class="crow__ops">
+          <view
+            class="op {{item.status === 'approved' ? '' : 'op--ok'}}"
+            data-id="{{item._id}}"
+            data-t="{{item.zh}}"
+            data-status="{{item.status}}"
+            catchtap="onReview"
+            hover-class="op--press"
+            hover-stay-time="60"
+          >
+            <text class="op__fr">{{item.status === 'approved' ? 'Retirer' : 'Approuver'}}</text>
+            <text class="op__zh">{{item.status === 'approved' ? '撤回待审' : '审核放行'}}</text>
+          </view>
           <view
             class="cop"
             data-id="{{item._id}}"

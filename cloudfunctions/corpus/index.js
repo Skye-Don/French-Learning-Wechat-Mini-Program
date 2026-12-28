@@ -102,10 +102,11 @@ exports.main = async (event) => {
         return ok(res.data[0] || null)
       }
 
-      /* 语法点：学习者端只读。内容由教师在后台维护。 */
+      /* 语法点：学习者端只读，且只读 status='approved'（与语料、闪卡审核口径一致）。
+         教师在后台新增/撤回的语法点会立即在学员端隐藏。 */
       case 'grammarList': {
         const { lv } = event
-        const where = lv ? { lv } : {}
+        const where = lv ? { lv, status: 'approved' } : { status: 'approved' }
         const res = await db
           .collection('grammar_points')
           .where(where)

@@ -27,11 +27,14 @@ Page({
     /* 多选状态：空数组 = 不限 */
     catSel: [],
     levelSel: [],
+    /* 审核状态筛选：'' 全部 / 'pending' 待审 / 'approved' 已放行 */
+    statusSel: '',
     /* 选中态布尔 map：WXML 不支持 indexOf()，用 map 才能涂黑 */
     catSelMap: {},
     levelSelMap: {},
     list: [],
     counts: { all: 0, word: 0, phrase: 0 },
+    statusCounts: { all: 0, approved: 0, pending: 0 },
     levelCounts: {},
     openId: '',
     /* 下拉弹层 */
@@ -54,9 +57,15 @@ Page({
       return
     }
     const all = res.data.list || []
+    const statusCounts = res.data.statusCounts || {
+      all: all.length,
+      approved: all.filter((c) => c.status === 'approved').length,
+      pending: all.filter((c) => c.status !== 'approved').length,
+    }
     this.setData({
       loading: false,
       counts: res.data.counts || { all: all.length, word: 0, phrase: 0 },
+      statusCounts,
       levelCounts: res.data.levelCounts || {},
       all,
     })
@@ -68,9 +77,11 @@ Page({
     const all = this.data.all || []
     const catSel = this.data.catSel || []
     const levelSel = this.data.levelSel || []
+    const statusSel = this.data.statusSel || ''
     const list = all.filter((c) => {
       if (catSel.length && catSel.indexOf(c.column) === -1) return false
       if (levelSel.length && levelSel.indexOf(c.level) === -1) return false
+      if (statusSel && (c.status || 'pending') !== statusSel) return false
       return true
     })
 
@@ -128,6 +139,35 @@ Page({
   selectAllLevels() {
     this.setData({ levelSel: LEVELS.slice() })
     this.applyFilter()
+  },
+
+  onPickStatus(e) {
+    this.setData({ statusSel: e.currentTarget.dataset.status || '' })
+    this.applyFilter()
+  },
+
+  /* 一键放行全部待审闪卡（与语料、语法点审核口径一致） */
+  onApproveAll() {
+    const n = (this.data.statusCounts && this.data.statusCounts.pending) || 0
+    if (!n) return
+    wx.showModal({
+      title: 'Approuver tout',
+      content: `将放行全部 ${n} 条待审闪卡，学员端立即可见。确认继续？`,
+      confirmText: '全部放行',
+      confirmColor: '#17396B',
+      success: async (r) => {
+        if (!r.confirm) return
+        wx.showLoading({ title: 'Traitement…', mask: true })
+        const res = await api.adminApproveAll('card')
+        wx.hideLoading()
+        if (res.code === 0) {
+          wx.showToast({ title: `已放行 ${res.data.updated} 条`, icon: 'none' })
+          this.fetch()
+        } else {
+          wx.showToast({ title: res.message || '操作失败', icon: 'none' })
+        }
+      },
+    })
   },
 
   /* ---------- 列表操作 ---------- */
