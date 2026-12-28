@@ -76,3 +76,4 @@
 /* 状态徽标在标签行右对齐，与操作栏高度对齐 */
 .crow__meta .row__status { margin-left: auto; }
 .row__ops .op { height: 66rpx; }
+/* FrancEtude editorial accent */.tip { position: relative; }.tip::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }

@@ -467,3 +467,4 @@
   color: #9AA0AB;
   padding: 12rpx 24rpx;
 }
+/* Only today's existing chart marker is highlighted. */.chart__dot--today { background: var(--c-red); box-shadow: 0 0 0 5rpx var(--c-red-soft); }

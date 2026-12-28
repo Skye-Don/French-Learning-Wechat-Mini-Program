@@ -61,3 +61,4 @@
 .checkin-title { font-size: 34rpx; font-weight: 600; margin-top: 16rpx; }
 .checkin-desc { font-size: 26rpx; color: var(--fr-text2); margin-top: 12rpx; line-height: 1.7; }
 .streak-num { font-size: 34rpx; color: var(--fr-red); font-weight: 700; }
+/* FrancEtude editorial accent */.sum__title { position: relative; }.sum__title::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }
