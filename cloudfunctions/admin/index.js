@@ -40,7 +40,7 @@ const ROLE_CAPS = {
   super_admin: ['*'],
   admin: [
     'corpus.read', 'corpus.write', 'corpus.review', 'corpus.remove',
-    'grammar.read', 'grammar.write', 'grammar.remove',
+    'grammar.read', 'grammar.write', 'grammar.remove', 'grammar.review',
     'audio.read', 'audio.write',
     'card.read', 'card.write', 'card.remove', 'card.review',
     'dashboard.read', 'users.read', 'audit.read',
@@ -61,6 +61,9 @@ const ACTION_CAPS = {
   grammarGet: 'grammar.read',
   grammarSave: 'grammar.write',
   grammarRemove: 'grammar.remove',
+  grammarReview: 'grammar.review',
+  // 一键放行全部待审（card / grammar），按 kind 在 case 内二次校验权限
+  approveAll: 'card.review',
   // 音频
   audioList: 'audio.read',
   audioSave: 'audio.write',
@@ -310,17 +313,22 @@ exports.main = async (event) => {
         const { lv } = evt
         const where = lv ? { lv } : {}
         const res = await grammarColl.where(where).orderBy('order', 'asc').limit(200).get()
-        return ok(res.data)
+        /* 教师端要看全量：status 缺省视为 pending（未审核放行） */
+        const list = (res.data || []).map((g) => ({ ...g, status: g.status || 'pending' }))
+        return ok(list)
       }
 
       case 'grammarGet': {
         const res = await grammarColl.doc(evt.id).get()
-        return ok(res.data)
+        return ok(res.data ? { ...res.data, status: res.data.status || 'pending' } : res.data)
       }
 
       case 'grammarSave': {
         const payload = { ...(evt.payload || {}) }
         delete payload._id
+        /* 审核状态只能由 audit/review action 写入，禁止编辑表单绕过 */
+        delete payload.status
+        delete payload.reviewed_at
         if (!payload.lv || !payload.t) {
           return fail(400, '等级和标题为必填项')
         }
@@ -329,12 +337,15 @@ exports.main = async (event) => {
 
         if (evt.payload && evt.payload._id) {
           const id = evt.payload._id
+          /* 编辑已放行内容保持原 status，避免教师改错字后学员端突然消失 */
           await grammarColl.doc(id).update({ data: payload })
           await audit(OPENID, 'grammar.update', { id })
           const res = await grammarColl.doc(id).get()
           return ok(res.data)
         }
 
+        /* 新建语法点默认 pending，须教师审核放行后学员端可见 */
+        payload.status = 'pending'
         payload.created_at = db.serverDate()
         payload.order = Number(payload.order) || 99
         const addRes = await grammarColl.add({ data: payload })
@@ -346,6 +357,22 @@ exports.main = async (event) => {
         await grammarColl.doc(evt.id).remove()
         await audit(OPENID, 'grammar.remove', { id: evt.id })
         return ok(true)
+      }
+
+      /* 语法点审核放行（两态）：pass → approved（学员端可见）；其余 → pending（隐藏） */
+      case 'grammarReview': {
+        const { id, decision = 'pass' } = evt
+        if (!id) return fail(400, '缺少 id')
+        const cur = await grammarColl.doc(id).get()
+        const item = cur.data
+        if (!item) return fail(404, '语法点不存在')
+        const from = item.status || 'pending'
+        const to = decision === 'pass' ? 'approved' : 'pending'
+        await grammarColl.doc(id).update({
+          data: { status: to, reviewed_at: db.serverDate() },
+        })
+        await audit(OPENID, 'grammar.review', { id, from, to, decision })
+        return ok({ _id: id, status: to, from })
       }
 
       /* ---------- 闪卡（单词 / 短语，教师轻量管理） ----------
@@ -380,13 +407,15 @@ exports.main = async (event) => {
         }))
 
         const counts = { all: list.length, word: 0, phrase: 0 }
+        const statusCounts = { all: list.length, approved: 0, pending: 0 }
         const levelCounts = {}
         list.forEach((c) => {
           counts[c.column] = (counts[c.column] || 0) + 1
+          statusCounts[c.status === 'approved' ? 'approved' : 'pending'] += 1
           levelCounts[c.level] = (levelCounts[c.level] || 0) + 1
         })
 
-        return ok({ list, total: list.length, counts, levelCounts })
+        return ok({ list, total: list.length, counts, statusCounts, levelCounts })
       }
 
       case 'cardGet': {
@@ -466,6 +495,36 @@ exports.main = async (event) => {
         })
         await audit(OPENID, 'card.review', { id, from, to, decision })
         return ok({ _id: id, status: to })
+      }
+
+      /* 一键放行当前全部待审（闪卡 / 语法点）。
+         单批上限 500 条，避免云函数超时；384 条闪卡可一次放行。 */
+      case 'approveAll': {
+        const { kind } = evt
+        const target = kind === 'grammar'
+          ? { coll: grammarColl, cap: 'grammar.review', label: 'grammar' }
+          : kind === 'card'
+            ? { coll: db.collection('flashcards'), cap: 'card.review', label: 'card' }
+            : null
+        if (!target) return fail(400, 'kind 仅支持 card / grammar')
+        if (!roleCan(effectiveRole, target.cap)) {
+          return fail(403, `当前角色（${effectiveRole}）无权执行该操作`)
+        }
+        let updated = 0
+        for (let page = 0; page < 5; page++) {
+          const res = await target.coll.where({ status: 'pending' }).limit(100).get()
+          const rows = res.data || []
+          if (!rows.length) break
+          for (const row of rows) {
+            await target.coll.doc(row._id).update({
+              data: { status: 'approved', reviewed_at: db.serverDate() },
+            })
+            updated += 1
+          }
+          if (rows.length < 100) break
+        }
+        await audit(OPENID, 'approveAll', { kind: target.label, updated })
+        return ok({ kind: target.label, updated })
       }
 
       /* ---------- 音频（教师逐条录制 / 上传） ---------- */

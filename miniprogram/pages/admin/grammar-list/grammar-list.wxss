@@ -37,15 +37,42 @@
   color: var(--c-ink-3);
 }
 
-/* 语法列表只有一个删除按钮：右对齐小尺寸，不再是撑满整行的大粉色方块 */
+/* 审核放行 / 编辑 / 删除三按钮平分宽度，绝不横向溢出 */
 .row__ops {
-  justify-content: flex-end;
   padding: 0 0 20rpx;
 }
 .row__ops .op {
-  flex: 0 0 auto;
-  flex-direction: row;
-  gap: 10rpx;
-  padding: 12rpx 28rpx;
-  height: 62rpx;
+  flex: 1 1 0;
+  min-width: 0;
 }
+/* 审核放行按钮（与闪卡列表同一口径） */
+.op--ok { background: #E6F4EC; }
+.op--ok .op__fr { color: #2E7D4F; }
+.op--ok .op__zh { color: rgba(46, 125, 79, 0.6); }
+.op--ok.op--press { background: #D3EADB; }
+
+/* 一键放行 */
+.apbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10rpx 22rpx;
+  border-radius: var(--r-md);
+  background: var(--c-blue-soft);
+  border: 1rpx solid rgba(23, 57, 107, 0.14);
+}
+.apbtn--press { opacity: .7; }
+.apbtn__t {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--c-blue);
+}
+.apbtn__n {
+  font-size: 17rpx;
+  color: var(--c-ink-3);
+}
+
+/* 状态徽标在标签行右对齐，与操作栏高度对齐 */
+.crow__meta .row__status { margin-left: auto; }
+.row__ops .op { height: 66rpx; }

@@ -9,9 +9,12 @@ Page({
     loading: true,
     saving: false,
     lv: '',
+    /* 审核状态筛选：'' 全部 / 'pending' 待审 / 'approved' 已放行 */
+    statusSel: '',
     list: [],
     levels: LEVELS,
     total: 0,
+    statusCounts: { all: 0, approved: 0, pending: 0 },
     role: 'admin',
     canEdit: true,
   },
@@ -32,18 +35,80 @@ Page({
       wx.showToast({ title: res.message || 'Échec du chargement', icon: 'none' })
       return
     }
-    const rows = (res.data || []).map((g, i) => ({
-      ...g,
-      order: g.order == null ? i + 1 : g.order,
-      exCount: (g.ex || []).length,
-      pCount: (g.p || []).length,
-    }))
-    this.setData({ loading: false, list: rows, total: rows.length })
+    const all = res.data || []
+    const statusCounts = {
+      all: all.length,
+      approved: all.filter((g) => (g.status || 'pending') === 'approved').length,
+      pending: all.filter((g) => (g.status || 'pending') !== 'approved').length,
+    }
+    const statusSel = this.data.statusSel || ''
+    const rows = all
+      .filter((g) => !statusSel || (g.status || 'pending') === statusSel)
+      .map((g, i) => ({
+        ...g,
+        order: g.order == null ? i + 1 : g.order,
+        exCount: (g.ex || []).length,
+        pCount: (g.p || []).length,
+        status: g.status || 'pending',
+        statusLabel: (g.status || 'pending') === 'approved' ? '✓ Publié' : '◌ En attente',
+      }))
+    this.setData({ loading: false, list: rows, total: rows.length, statusCounts })
   },
 
   onPickLv(e) {
     this.setData({ lv: e.currentTarget.dataset.lv || '' })
     this.fetch()
+  },
+
+  onPickStatus(e) {
+    this.setData({ statusSel: e.currentTarget.dataset.status || '' })
+    this.fetch()
+  },
+
+  /* 语法点审核放行：approved ⇄ pending，学员端只读 approved */
+  onReview(e) {
+    const { id, t, status } = e.currentTarget.dataset
+    const approved = status === 'approved'
+    wx.showActionSheet({
+      itemList: approved ? ['撤回为待审核'] : ['审核通过并放行学员端'],
+      success: async (r) => {
+        const decision = approved ? 'return' : 'pass'
+        wx.showLoading({ title: 'Traitement…', mask: true })
+        const res = await api.adminReviewGrammar(id, decision)
+        wx.hideLoading()
+        if (res.code === 0) {
+          wx.showToast({ title: decision === 'pass' ? '已放行' : '已撤回待审', icon: 'none' })
+          this.fetch()
+        } else {
+          wx.showToast({ title: res.message || '操作失败', icon: 'none' })
+        }
+      },
+      fail: () => { /* 取消 */ },
+    })
+  },
+
+  /* 一键放行全部待审语法点 */
+  onApproveAll() {
+    const n = (this.data.statusCounts && this.data.statusCounts.pending) || 0
+    if (!n) return
+    wx.showModal({
+      title: 'Approuver tout',
+      content: `将放行全部 ${n} 条待审语法点，学员端立即可见。确认继续？`,
+      confirmText: '全部放行',
+      confirmColor: '#17396B',
+      success: async (r) => {
+        if (!r.confirm) return
+        wx.showLoading({ title: 'Traitement…', mask: true })
+        const res = await api.adminApproveAll('grammar')
+        wx.hideLoading()
+        if (res.code === 0) {
+          wx.showToast({ title: `已放行 ${res.data.updated} 条`, icon: 'none' })
+          this.fetch()
+        } else {
+          wx.showToast({ title: res.message || '操作失败', icon: 'none' })
+        }
+      },
+    })
   },
 
   goEdit(e) {

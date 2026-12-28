@@ -56,12 +56,34 @@
     </view>
   </view>
 
-  <!-- 结果计数 -->
+  <!-- 审核状态筛选：计数来自全量，不随其他筛选变化 -->
+  <view class="px mt-3">
+    <scroll-view class="chips chips--sm chips--flush" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip chip--all {{statusSel === '' ? 'chip--lvOn' : ''}}" data-status="" bindtap="onPickStatus">
+        <text>Tous</text>
+        <text class="chip__n">{{statusCounts.all}}</text>
+      </view>
+      <view class="chip {{statusSel === 'pending' ? 'chip--lvOn' : ''}}" data-status="pending" bindtap="onPickStatus">
+        <text>◌ En attente</text>
+        <text class="chip__n">{{statusCounts.pending}}</text>
+      </view>
+      <view class="chip {{statusSel === 'approved' ? 'chip--lvOn' : ''}}" data-status="approved" bindtap="onPickStatus">
+        <text>✓ Publié</text>
+        <text class="chip__n">{{statusCounts.approved}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 结果计数 + 一键放行 -->
   <view class="px mt-3">
     <view class="row-between">
       <view class="section">
         <view class="section__title serif">Résultats</view>
         <view class="section__zh">{{list.length}} cartes</view>
+      </view>
+      <view wx:if="{{statusCounts.pending > 0}}" class="apbtn" bindtap="onApproveAll" hover-class="apbtn--press">
+        <text class="apbtn__t">Tout approuver</text>
+        <text class="apbtn__n">{{statusCounts.pending}} en attente</text>
       </view>
     </view>
   </view>

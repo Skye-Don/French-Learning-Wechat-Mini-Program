@@ -156,6 +156,9 @@ module.exports = {
   adminGetGrammar: (id) => adminCall({ action: 'grammarGet', id }),
   adminSaveGrammar: (payload) => adminCall({ action: 'grammarSave', payload }),
   adminDeleteGrammar: (id) => adminCall({ action: 'grammarRemove', id }),
+  adminReviewGrammar: (id, decision) => adminCall({ action: 'grammarReview', id, decision }),
+  /* 一键放行：kind = 'card' | 'grammar' */
+  adminApproveAll: (kind) => adminCall({ action: 'approveAll', kind }),
   /* 音频：教师逐条录制并上传 */
   /* 闪卡管理（教师端轻量版） */
   adminListCards: () => adminCall({ action: 'cardList' }),

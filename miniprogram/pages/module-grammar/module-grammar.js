@@ -36,19 +36,21 @@ Page({
 
   async loadGrammar() {
     this.setData({ loading: true })
-    const local = this.grammarOf(this.data.level)
-    this.setData({ grammarList: local, fromCloud: false })
-
     try {
       const res = await api.getGrammarPoints(this.data.level)
-      if (res.code === 0 && Array.isArray(res.data) && res.data.length) {
+      /* 云端调用成功即信任云端结果：返回空数组代表「没有已审核放行的语法点」，
+         此时绝不能回落本地全量语法点，否则教师端撤回/待审审核会失效。 */
+      if (res.code === 0 && Array.isArray(res.data)) {
         const list = res.data.map((g, i) => ({ ...this.normalize(g), i }))
-        this.setData({ grammarList: list, fromCloud: true })
+        this.setData({ grammarList: list, fromCloud: true, loading: false })
+        return
       }
+      throw new Error(res.message || '云端语法点读取失败')
     } catch (e) {
-      /* 网络异常：保持本地兜底内容 */
+      /* 仅网络异常 / 云函数不可用时使用本地兜底，保证弱网下页面可用 */
+      const local = this.grammarOf(this.data.level)
+      this.setData({ grammarList: local, fromCloud: false, loading: false })
     }
-    this.setData({ loading: false })
   },
 
   /* 归一化：确保每条语法点的 exAudio 与 ex 等长（云端老数据可能没有该字段） */
