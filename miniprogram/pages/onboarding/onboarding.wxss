@@ -3,25 +3,22 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  box-sizing: border-box;
 }
 
+/* 顶部品牌行：新 Logo 方形图标，尺寸与原 fr 方块一致（64rpx） */
 .ob__brand {
   display: flex;
   align-items: center;
   gap: 16rpx;
-  margin-bottom: 72rpx;
+  flex: 0 0 auto;
 }
 .ob__mark {
   width: 64rpx;
   height: 64rpx;
   border-radius: var(--r-sm);
-  background: var(--c-blue);
-  color: #fff;
-  font-size: 28rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 1rpx;
+  background: #FAF7F0;
+  flex: 0 0 64rpx;
 }
 .ob__name {
   font-size: 24rpx;
@@ -29,23 +26,25 @@
   letter-spacing: 3rpx;
 }
 
-.ob__title {
-  font-size: 54rpx;
-  color: var(--c-blue);
-  line-height: 1.3;
-}
-.ob__desc {
-  margin-top: 24rpx;
-  font-size: 26rpx;
-  color: var(--c-ink-2);
-  line-height: 1.8;
+/* 主体内容垂直居中 */
+.ob__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
+/* 法语问句为主，中文为辅 */
 .ob__q {
-  margin: 64rpx 0 24rpx;
-  font-size: 24rpx;
+  font-size: 46rpx;
+  color: var(--c-blue);
+  line-height: 1.35;
+  margin-bottom: 8rpx;
+}
+.ob__q-zh {
+  font-size: 25rpx;
   color: var(--c-ink-3);
-  letter-spacing: 1rpx;
+  margin-bottom: 48rpx;
 }
 
 .opt {
@@ -109,7 +108,7 @@
   opacity: 0.85;
 }
 
+/* 按钮紧跟小字下方，不再推到页面底部 */
 .ob__actions {
-  margin-top: auto;
-  padding-top: 60rpx;
+  margin-top: 36rpx;
 }

@@ -3,8 +3,8 @@
     "_id": "l-a1-1",
     "level": "A1",
     "order": 1,
-    "title": "Bonjour 之后说什么",
-    "subtitle": "打招呼与自我介绍",
+    "title": "Après « Bonjour »",
+    "subtitle": "Saluer et se présenter",
     "card_count": 8,
     "corpus_ids": [
       "c001",
@@ -16,8 +16,8 @@
     "_id": "l-a1-2",
     "level": "A1",
     "order": 2,
-    "title": "点单与结账",
-    "subtitle": "咖啡馆、餐厅、面包店",
+    "title": "Commander et payer",
+    "subtitle": "Cafés, restaurants, boulangeries",
     "card_count": 8,
     "corpus_ids": [
       "c001",
@@ -29,8 +29,8 @@
     "_id": "l-a2-1",
     "level": "A2",
     "order": 1,
-    "title": "出门办事不慌",
-    "subtitle": "问路、买票、刷卡",
+    "title": "Faire ses courses en ville",
+    "subtitle": "Demander son chemin, acheter un billet, payer",
     "card_count": 8,
     "corpus_ids": [
       "c005",
@@ -42,8 +42,8 @@
     "_id": "l-a2-2",
     "level": "A2",
     "order": 2,
-    "title": "听懂年轻人在说什么",
-    "subtitle": "verlan 与口语缩略",
+    "title": "Comprendre les jeunes",
+    "subtitle": "Le verlan et les abréviations",
     "card_count": 8,
     "corpus_ids": [
       "c018",
@@ -55,8 +55,8 @@
     "_id": "l-b1-1",
     "level": "B1",
     "order": 1,
-    "title": "职场里的委婉",
-    "subtitle": "道歉、拖延、争取",
+    "title": "La politesse au travail",
+    "subtitle": "S’excuser, gagner du temps, convaincre",
     "card_count": 8,
     "corpus_ids": [
       "c015",
@@ -68,8 +68,8 @@
     "_id": "l-b1-2",
     "level": "B1",
     "order": 2,
-    "title": "数字的另一套说法",
-    "subtitle": "septante / nonante —— 比利时与瑞士",
+    "title": "Les nombres : l’autre façon de dire",
+    "subtitle": "septante / nonante — Belgique et Suisse",
     "card_count": 2,
     "corpus_ids": [
       "c032"
@@ -79,8 +79,8 @@
     "_id": "l-b2-1",
     "level": "B2",
     "order": 1,
-    "title": "读懂新闻里的法语",
-    "subtitle": "标题句式与文化背景",
+    "title": "Lire le français des journaux",
+    "subtitle": "Les titres et leur contexte culturel",
     "card_count": 8,
     "corpus_ids": [
       "c035",
@@ -93,7 +93,7 @@
     "level": "A1",
     "order": 3,
     "title": "Les mots du quotidien",
-    "subtitle": "A1 高频词 20 选（上）",
+    "subtitle": "A1 · Mots essentiels (20)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -102,7 +102,7 @@
     "level": "A1",
     "order": 4,
     "title": "Les phrases de survie",
-    "subtitle": "A1 生存句式 20 选（下）",
+    "subtitle": "A1 · Phrases de survie (20)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -111,7 +111,7 @@
     "level": "A2",
     "order": 3,
     "title": "Les mots qui servent",
-    "subtitle": "A2 日常高频词（上）",
+    "subtitle": "A2 · Mots du quotidien",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -120,7 +120,7 @@
     "level": "A2",
     "order": 4,
     "title": "Les phrases du quotidien",
-    "subtitle": "A2 日常句式（下）",
+    "subtitle": "A2 · Phrases du quotidien",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -129,7 +129,7 @@
     "level": "B1",
     "order": 3,
     "title": "Nuancer son propos",
-    "subtitle": "B1 让表达更准确的词（上）",
+    "subtitle": "B1 · Nuancer son propos",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -138,7 +138,7 @@
     "level": "B1",
     "order": 4,
     "title": "Argumenter sans avoir l'air fâché",
-    "subtitle": "B1 委婉论证句式（下）",
+    "subtitle": "B1 · Argumenter avec tact",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -147,7 +147,7 @@
     "level": "B2",
     "order": 3,
     "title": "Le vocabulaire de l'analyse",
-    "subtitle": "B2 分析与评论词汇（上）",
+    "subtitle": "B2 · Vocabulaire de l’analyse",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -156,7 +156,7 @@
     "level": "B2",
     "order": 4,
     "title": "Prendre position avec finesse",
-    "subtitle": "B2 高级立场表达（下）",
+    "subtitle": "B2 · Prendre position avec finesse",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -165,7 +165,7 @@
     "level": "A1",
     "order": 5,
     "title": "À la boulangerie",
-    "subtitle": "A1 面包店与早市 · 10 条",
+    "subtitle": "A1 · Boulangerie et marché (10)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -174,7 +174,7 @@
     "level": "A1",
     "order": 6,
     "title": "En ville",
-    "subtitle": "A1 问路与城市生活 · 12 条",
+    "subtitle": "A1 · Se repérer en ville (12)",
     "card_count": 12,
     "corpus_ids": []
   },
@@ -183,7 +183,7 @@
     "level": "A1",
     "order": 7,
     "title": "Chez moi",
-    "subtitle": "A1 家里与日常安排 · 10 条",
+    "subtitle": "A1 · Maison et quotidien (10)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -192,7 +192,7 @@
     "level": "A1",
     "order": 8,
     "title": "Le temps qu'il fait",
-    "subtitle": "A1 天气与四季 · 10 条",
+    "subtitle": "A1 · Temps et saisons (10)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -201,7 +201,7 @@
     "level": "A1",
     "order": 9,
     "title": "Faire connaissance",
-    "subtitle": "A1 认识新朋友 · 10 条",
+    "subtitle": "A1 · Faire connaissance (10)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -210,7 +210,7 @@
     "level": "A1",
     "order": 10,
     "title": "Premier jour au bureau",
-    "subtitle": "A1 上班第一周 · 10 条",
+    "subtitle": "A1 · Premier jour au bureau (10)",
     "card_count": 10,
     "corpus_ids": []
   },
@@ -219,7 +219,7 @@
     "level": "A1",
     "order": 11,
     "title": "Identité & présentation",
-    "subtitle": "A1 身份与介绍 · 16 个词",
+    "subtitle": "A1 · Identité et présentation (16)",
     "card_count": 16
   },
   {
@@ -227,7 +227,7 @@
     "level": "A1",
     "order": 12,
     "title": "La famille",
-    "subtitle": "A1 家庭与亲戚 · 16 个词",
+    "subtitle": "A1 · Famille et parents (16)",
     "card_count": 16
   },
   {
@@ -235,7 +235,7 @@
     "level": "A1",
     "order": 13,
     "title": "Nourriture & boissons",
-    "subtitle": "A1 食物与饮品 · 17 个词",
+    "subtitle": "A1 · Nourriture et boissons (17)",
     "card_count": 17
   },
   {
@@ -243,7 +243,7 @@
     "level": "A1",
     "order": 14,
     "title": "Argent & achats",
-    "subtitle": "A1 金钱与购物 · 15 个词",
+    "subtitle": "A1 · Argent et achats (15)",
     "card_count": 15
   },
   {
@@ -251,7 +251,7 @@
     "level": "A1",
     "order": 15,
     "title": "Temps & dates",
-    "subtitle": "A1 时间与日期 · 20 个词",
+    "subtitle": "A1 · Temps et dates (20)",
     "card_count": 20
   },
   {
@@ -259,7 +259,7 @@
     "level": "A1",
     "order": 16,
     "title": "Logement & maison",
-    "subtitle": "A1 居住与家里 · 13 个词",
+    "subtitle": "A1 · Logement (13)",
     "card_count": 13
   },
   {
@@ -267,7 +267,7 @@
     "level": "A1",
     "order": 17,
     "title": "Les transports",
-    "subtitle": "A1 交通与出行 · 16 个词",
+    "subtitle": "A1 · Transports (16)",
     "card_count": 16
   },
   {
@@ -275,7 +275,7 @@
     "level": "A1",
     "order": 18,
     "title": "Santé & corps",
-    "subtitle": "A1 健康与身体 · 14 个词",
+    "subtitle": "A1 · Santé et corps (14)",
     "card_count": 14
   },
   {
@@ -283,7 +283,7 @@
     "level": "A1",
     "order": 19,
     "title": "Travail & activités",
-    "subtitle": "A1 工作与日常 · 13 个词",
+    "subtitle": "A1 · Travail et activités (13)",
     "card_count": 13
   },
   {
@@ -291,7 +291,7 @@
     "level": "A1",
     "order": 20,
     "title": "Nature & météo",
-    "subtitle": "A1 自然与天气 · 10 个词",
+    "subtitle": "A1 · Nature et météo (10)",
     "card_count": 10
   },
   {
@@ -299,7 +299,7 @@
     "level": "A1",
     "order": 21,
     "title": "Nombres & quantités",
-    "subtitle": "A1 数字 1–10 · 10 个词",
+    "subtitle": "A1 · Nombres 1–10 (10)",
     "card_count": 10
   },
   {
@@ -307,7 +307,7 @@
     "level": "A1",
     "order": 22,
     "title": "Vêtements & couleurs",
-    "subtitle": "A1 衣物与颜色 · 10 个词",
+    "subtitle": "A1 · Vêtements et couleurs (10)",
     "card_count": 10
   },
   {
@@ -315,7 +315,7 @@
     "level": "A1",
     "order": 23,
     "title": "À la poste",
-    "subtitle": "A1 邮局：寄信与邮票 · 10 条",
+    "subtitle": "A1 · La poste : lettres et timbres (10)",
     "card_count": 10
   },
   {
@@ -323,7 +323,7 @@
     "level": "A1",
     "order": 24,
     "title": "Chez le médecin",
-    "subtitle": "A1 看医生：说症状 · 10 条",
+    "subtitle": "A1 · Chez le médecin : les symptômes (10)",
     "card_count": 10
   },
   {
@@ -331,7 +331,7 @@
     "level": "A1",
     "order": 25,
     "title": "À la banque",
-    "subtitle": "A1 银行：取钱与换汇 · 10 条",
+    "subtitle": "A1 · À la banque : retrait et change (10)",
     "card_count": 10
   },
   {
@@ -339,7 +339,7 @@
     "level": "A1",
     "order": 26,
     "title": "Chercher un logement",
-    "subtitle": "A1 找住处：看房问价 · 10 条",
+    "subtitle": "A1 · Chercher un logement (10)",
     "card_count": 10
   },
   {
@@ -347,7 +347,7 @@
     "level": "A2",
     "order": 5,
     "title": "À la poste : envois et services",
-    "subtitle": "A2 邮局：挂号、保价与查件 · 10 条",
+    "subtitle": "A2 · La poste : recommandé et suivi (10)",
     "card_count": 10
   },
   {
@@ -355,7 +355,7 @@
     "level": "A2",
     "order": 6,
     "title": "À l'hôpital : le parcours de soins",
-    "subtitle": "A2 就医：挂号、检查与病假条 · 10 条",
+    "subtitle": "A2 · Santé : rendez-vous et arrêt de travail (10)",
     "card_count": 10
   },
   {
@@ -363,7 +363,7 @@
     "level": "A2",
     "order": 7,
     "title": "À la banque : compte et virements",
-    "subtitle": "A2 银行：开户、转账与对账单 · 10 条",
+    "subtitle": "A2 · Banque : compte et virements (10)",
     "card_count": 10
   },
   {
@@ -371,7 +371,7 @@
     "level": "A2",
     "order": 8,
     "title": "Signer un bail : propriétaire et dépôt",
-    "subtitle": "A2 租房：签约、押金与租约 · 10 条",
+    "subtitle": "A2 · Location : bail et dépôt (10)",
     "card_count": 10
   },
   {
@@ -379,7 +379,7 @@
     "level": "A1",
     "order": 27,
     "title": "Premiers échanges",
-    "subtitle": "A1 打招呼与自我介绍 · 9 条",
+    "subtitle": "A1 · Salutations et présentation (9)",
     "card_count": 9,
     "corpus_ids": []
   },
@@ -388,7 +388,7 @@
     "level": "A1",
     "order": 28,
     "title": "Au café et au restaurant",
-    "subtitle": "A1 咖啡馆与餐厅 · 5 条",
+    "subtitle": "A1 · Café et restaurant (5)",
     "card_count": 5,
     "corpus_ids": []
   },
@@ -397,7 +397,7 @@
     "level": "A1",
     "order": 29,
     "title": "Bonnes occasions",
-    "subtitle": "A1 节日与祝福 · 4 条",
+    "subtitle": "A1 · Fêtes et vœux (4)",
     "card_count": 4,
     "corpus_ids": []
   },
@@ -406,7 +406,7 @@
     "level": "A2",
     "order": 9,
     "title": "Administration & démarches",
-    "subtitle": "A2 办事流程与材料 · 6 个词",
+    "subtitle": "A2 · Démarches et documents (6)",
     "card_count": 6,
     "corpus_ids": []
   },
@@ -415,7 +415,7 @@
     "level": "A2",
     "order": 10,
     "title": "Logement : location & entretien",
-    "subtitle": "A2 租房与维修 · 6 个词",
+    "subtitle": "A2 · Location et réparations (6)",
     "card_count": 6,
     "corpus_ids": []
   },
@@ -424,7 +424,7 @@
     "level": "A2",
     "order": 11,
     "title": "Travail et études",
-    "subtitle": "A2 求职与学业 · 6 个词",
+    "subtitle": "A2 · Emploi et études (6)",
     "card_count": 6,
     "corpus_ids": []
   },
@@ -433,7 +433,7 @@
     "level": "A2",
     "order": 12,
     "title": "Voyager et s'organiser",
-    "subtitle": "A2 出行与预订 · 6 个词",
+    "subtitle": "A2 · Voyage et réservation (6)",
     "card_count": 6,
     "corpus_ids": []
   },
@@ -442,7 +442,7 @@
     "level": "A2",
     "order": 13,
     "title": "Santé : symptômes et médicaments",
-    "subtitle": "A2 症状与用药 · 5 个词",
+    "subtitle": "A2 · Symptômes et médicaments (5)",
     "card_count": 5,
     "corpus_ids": []
   },
@@ -451,7 +451,7 @@
     "level": "A2",
     "order": 14,
     "title": "Argent et achats",
-    "subtitle": "A2 付款与换货 · 5 个词",
+    "subtitle": "A2 · Paiement et échange (5)",
     "card_count": 5,
     "corpus_ids": []
   },
@@ -460,7 +460,7 @@
     "level": "A2",
     "order": 15,
     "title": "Loisirs et culture",
-    "subtitle": "A2 休闲与文化 · 5 个词",
+    "subtitle": "A2 · Loisirs et culture (5)",
     "card_count": 5,
     "corpus_ids": []
   },
@@ -469,7 +469,7 @@
     "level": "A2",
     "order": 16,
     "title": "Météo et saisons",
-    "subtitle": "A2 天气与季节 · 5 个词",
+    "subtitle": "A2 · Météo et saisons (5)",
     "card_count": 5,
     "corpus_ids": []
   },
@@ -478,7 +478,7 @@
     "level": "A2",
     "order": 17,
     "title": "Habitudes et opinions",
-    "subtitle": "A2 习惯与看法 · 6 个词",
+    "subtitle": "A2 · Habitudes et opinions (6)",
     "card_count": 6,
     "corpus_ids": []
   },
@@ -487,7 +487,7 @@
     "level": "A2",
     "order": 18,
     "title": "En magasin et au comptoir",
-    "subtitle": "A2 商店与柜台 · 7 条",
+    "subtitle": "A2 · Magasin et comptoir (7)",
     "card_count": 7,
     "corpus_ids": []
   },
@@ -496,7 +496,7 @@
     "level": "A2",
     "order": 19,
     "title": "Sortir et se retrouver",
-    "subtitle": "A2 出门与约见 · 7 条",
+    "subtitle": "A2 · Sortir et se retrouver (7)",
     "card_count": 7,
     "corpus_ids": []
   },
@@ -505,7 +505,7 @@
     "level": "A2",
     "order": 20,
     "title": "Le temps et les limites",
-    "subtitle": "A2 时间与局限 · 6 条",
+    "subtitle": "A2 · Temps et limites (6)",
     "card_count": 6,
     "corpus_ids": []
   }

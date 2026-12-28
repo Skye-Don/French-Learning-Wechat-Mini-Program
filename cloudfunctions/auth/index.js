@@ -130,6 +130,42 @@ exports.main = async (event) => {
         return ok(await getPrefs(OPENID))
       }
 
+      /* V1.1.7：一次性订阅消息 —— 用户每授权一次记一条下发额度。
+         quota 由定时推送函数消费（-1）；total 只增不减，用于统计。
+         只接受 delta=1，防止外部伪造大额写入。 */
+      case 'recordSubscribe': {
+        const delta = Number(event.delta) === 1 ? 1 : 0
+        if (!delta) return fail(400, '无效的授权增量')
+        const hit = await db.collection('user_preferences').where({ openid: OPENID }).limit(1).get()
+        const inc = _.inc(delta)
+        if (hit.data.length) {
+          await db.collection('user_preferences').doc(hit.data[0]._id).update({
+            data: {
+              subscribe_quota: inc,
+              subscribe_total: inc,
+              last_subscribe_at: db.serverDate(),
+              updated_at: db.serverDate(),
+            },
+          })
+        } else {
+          await db.collection('user_preferences').add({
+            data: {
+              openid: OPENID,
+              sensitive_opt_in: false,
+              daily_goal: 10,
+              reminder_enabled: false,
+              reminder_time: '20:00',
+              subscribe_quota: delta,
+              subscribe_total: delta,
+              last_subscribe_at: db.serverDate(),
+              onboarded: false,
+              created_at: db.serverDate(),
+            },
+          })
+        }
+        return ok(await getPrefs(OPENID))
+      }
+
       case 'optInSensitive': {
         const value = !!event.value
         const hit = await db.collection('user_preferences').where({ openid: OPENID }).limit(1).get()

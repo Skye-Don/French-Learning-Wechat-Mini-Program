@@ -42,7 +42,7 @@ const ROLE_CAPS = {
     'corpus.read', 'corpus.write', 'corpus.review', 'corpus.remove',
     'grammar.read', 'grammar.write', 'grammar.remove',
     'audio.read', 'audio.write',
-    'card.read', 'card.write', 'card.remove',
+    'card.read', 'card.write', 'card.remove', 'card.review',
     'dashboard.read', 'users.read', 'audit.read',
   ],
 }
@@ -69,6 +69,7 @@ const ACTION_CAPS = {
   cardGet: 'card.read',
   cardSave: 'card.write',
   cardRemove: 'card.remove',
+  cardReview: 'card.review',
   // 仅 super_admin
   removeUser: 'user.remove',
   setPassword: 'password.write',
@@ -80,15 +81,11 @@ function roleCan(role, cap) {
   return caps.indexOf('*') > -1 || caps.indexOf(cap) > -1
 }
 
-const STATUS_FLOW = [
-  'draft',
-  'collected',
-  'authenticity_check',
-  'expert_review',
-  'culture_review',
-  'copyright_check',
-  'published',
-]
+/* V1.1.7 简化审核：管理员只有一人，无需多层审核。
+   状态仅 4 态：draft 草稿 / pending 待审核 / published 审核通过 / archived 归档。
+   审核三档决策：pass→published（直接发布）、return→draft（退回草稿）、reject→archived（归档）。
+   归档里再删除 = 物理删除（remove action）。此常量保留兼容旧代码引用。 */
+const STATUS_FLOW = ['draft', 'pending', 'published', 'archived']
 
 /* 口令 → 角色 */
 function roleOfPassword(pw) {
@@ -200,6 +197,7 @@ exports.main = async (event) => {
         payload.review_basis = ''
         payload.created_at = db.serverDate()
         payload.review_status = payload.review_status || 'draft'
+        payload.status = 'pending'
         const addRes = await coll.add({ data: payload })
         await audit(OPENID, 'corpus.create', { id: addRes._id })
         return ok({ _id: addRes._id, ...payload })
@@ -218,15 +216,17 @@ exports.main = async (event) => {
         const from = item.review_status
         let to = from
 
+        /* V1.1.7 单层审核：三档一步到位，不再逐层推进。
+           pass 直接发布；return 退回草稿；reject 归档（归档后可物理删除）。 */
         if (decision === 'return') to = 'draft'
         else if (decision === 'reject') to = 'archived'
-        else {
-          const idx = STATUS_FLOW.indexOf(from)
-          to = idx > -1 && idx < STATUS_FLOW.length - 1 ? STATUS_FLOW[idx + 1] : 'published'
-        }
+        else to = 'published'
 
+        /* 内容大清洗统一审核口径：审核通过 = 学员端可见，同步写 status='approved'；
+           退回草稿 / 归档则回到 pending，学员端立即不可见。 */
         const patch = {
           review_status: to,
+          status: to === 'published' ? 'approved' : 'pending',
           reviewer_id: actorId,
           review_basis: comment || `后台${decision}`,
           updated_at: db.serverDate(),
@@ -253,7 +253,7 @@ exports.main = async (event) => {
         const [totalRes, publishedRes, pendingRes, usersRes, recordsRes] = await Promise.all([
           coll.count(),
           coll.where({ review_status: 'published' }).count(),
-          coll.where({ review_status: _.nin(['draft', 'published', 'archived']) }).count(),
+          coll.where({ review_status: 'pending' }).count(),
           db.collection('users').count(),
           db.collection('learning_records').orderBy('created_at', 'desc').limit(500).get(),
         ])
@@ -375,6 +375,8 @@ exports.main = async (event) => {
           /* level 直接存在闪卡上（V1.1.3）；老数据兜底走 lessons 关联 */
           level: c.level || lessonLevel[c.lesson_id] || 'A1',
           audio: c.audio || '',
+          status: c.status || 'pending',
+          topic: c.topic || '',
         }))
 
         const counts = { all: list.length, word: 0, phrase: 0 }
@@ -434,6 +436,8 @@ exports.main = async (event) => {
           await audit(OPENID, 'card.update', { id })
           return ok({ id })
         }
+        /* 新建闪卡默认 pending（待教师审核放行），与内容大清洗统一口径一致 */
+        payload.status = 'pending'
         const add = await db.collection('flashcards').add({ data: payload })
         await audit(OPENID, 'card.create', { id: add._id })
         return ok({ id: add._id })
@@ -444,6 +448,24 @@ exports.main = async (event) => {
         await db.collection('flashcards').doc(evt.id).remove()
         await audit(OPENID, 'card.remove', { id: evt.id })
         return ok(true)
+      }
+
+      /* 闪卡审核放行（内容大清洗统一口径）：
+         pass → status='approved'（学员端可见）；return / reject → status='pending'（隐藏）。
+         与语料 review 共用「审核通过即放行」的语义，但闪卡无 review_status 字段。 */
+      case 'cardReview': {
+        const { id, decision = 'pass' } = evt
+        if (!id) return fail(400, '缺少 id')
+        const cur = await db.collection('flashcards').doc(id).get()
+        const card = cur.data
+        if (!card) return fail(404, '闪卡不存在')
+        const from = card.status || 'pending'
+        const to = decision === 'pass' ? 'approved' : 'pending'
+        await db.collection('flashcards').doc(id).update({
+          data: { status: to, reviewed_at: db.serverDate() },
+        })
+        await audit(OPENID, 'card.review', { id, from, to, decision })
+        return ok({ _id: id, status: to })
       }
 
       /* ---------- 音频（教师逐条录制 / 上传） ---------- */

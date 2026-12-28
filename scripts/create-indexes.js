@@ -32,6 +32,8 @@ const INDEXES = [
   ['authentic_corpora','idx_topic_tags',[{name:'topic_tags',direction:'1'}]],
   ['authentic_corpora','idx_publish_date',[{name:'publish_date',direction:'-1'}]],
   ['flashcards','idx_lesson_id',[{name:'lesson_id',direction:'1'}]],
+  ['flashcards','idx_status_level_topic',[{name:'status',direction:'1'},{name:'level',direction:'1'},{name:'topic',direction:'1'}]],
+  ['authentic_corpora','idx_status_cefr_topic',[{name:'status',direction:'1'},{name:'cefr_level',direction:'1'},{name:'topic',direction:'1'}]],
   ['lessons','idx_level_order',[{name:'level',direction:'1'},{name:'order',direction:'1'}]],
   ['checkins','idx_openid_date',[{name:'openid',direction:'1'},{name:'date',direction:'1'}]],
   ['flashcard_progress','idx_openid_card',[{name:'openid',direction:'1'},{name:'card_id',direction:'1'}]],

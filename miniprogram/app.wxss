@@ -69,7 +69,7 @@ page {
   -webkit-font-smoothing: antialiased;
 }
 
-view, text, scroll-view, swiper { box-sizing: border-box; }
+view, text, scroll-view, swiper, input, textarea { box-sizing: border-box; }
 
 /* ---------- 排版 ---------- */
 .serif {
@@ -600,6 +600,7 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 .mhead__zh {
   margin-top: 6rpx;
   font-size: 22rpx;
+  font-weight: 600;
   color: var(--c-ink-3);
 }
 .mhead__desc {
@@ -751,6 +752,7 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 .section__zh {
   margin-top: 2rpx;
   font-size: 20rpx;
+  font-weight: 600;
   color: var(--c-ink-3);
   letter-spacing: 1rpx;
 }
@@ -897,6 +899,7 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 .mhead__zh {
   margin-top: 4rpx;
   font-size: 21rpx;
+  font-weight: 600;
   color: var(--c-ink-3);
   letter-spacing: .6rpx;
 }
@@ -929,6 +932,7 @@ view, text, scroll-view, swiper { box-sizing: border-box; }
 .hubintro__zh {
   margin-top: 4rpx;
   font-size: 20rpx;
+  font-weight: 600;
   color: var(--c-ink-3);
   letter-spacing: .8rpx;
 }

@@ -52,12 +52,12 @@
 /* 3D 卡片 */
 .stage {
   perspective: 1600rpx;
-  padding: 40rpx 40rpx 0;
+  padding: 28rpx 40rpx 0;
 }
 .card3d {
   position: relative;
   width: 100%;
-  height: 720rpx;
+  height: 460rpx;
   transform-style: preserve-3d;
   transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -69,7 +69,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: var(--r-xl);
-  padding: 56rpx 48rpx;
+  padding: 40rpx 40rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,7 +97,7 @@
   font-style: italic;
 }
 .face__lemma {
-  font-size: 68rpx;
+  font-size: 60rpx;
   color: var(--c-blue);
   text-align: center;
   line-height: 1.3;
@@ -175,8 +175,15 @@
   letter-spacing: 1rpx;
 }
 
+.face__backLemma {
+  font-size: 30rpx;
+  color: var(--c-blue);
+  opacity: .5;
+  text-align: center;
+  margin-bottom: 18rpx;
+}
 .face__zh {
-  font-size: 44rpx;
+  font-size: 38rpx;
   color: var(--c-ink);
   text-align: center;
   line-height: 1.45;
@@ -206,12 +213,6 @@
   line-height: 1.55;
 }
 
-.actions {
-  display: flex;
-  gap: 20rpx;
-  padding: 44rpx 40rpx 0;
-}
-.actions__btn { flex: 1; }
 
 /* 完成页 */
 .done {
@@ -308,3 +309,105 @@
   background: var(--c-red-soft);
   font-weight: 600;
 }
+
+/* ============ 四选一 ============ */
+.card3d--press { transform: scale(.99); }
+
+.opts {
+  padding: 28rpx 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  min-height: 96rpx;
+  padding: 20rpx 26rpx;
+  background: #fff;
+  border: 1.5rpx solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
+  transition: background .16s ease, border-color .16s ease, opacity .16s ease;
+}
+.opt--press { background: #F3F6FA; }
+.opt__k {
+  flex: 0 0 48rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 1.5rpx solid var(--c-line);
+  background: var(--c-cream);
+  color: var(--c-ink-3);
+  font-size: 22rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.opt__t {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--c-ink);
+  line-height: 1.45;
+}
+.opt__mark {
+  flex: 0 0 auto;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* 答对：标绿 */
+.opt--right {
+  background: #EDF4F0;
+  border-color: #6E9E86;
+}
+.opt--right .opt__k { background: #4F7F68; border-color: #4F7F68; color: #fff; }
+.opt--right .opt__t { color: #2F5746; font-weight: 600; }
+.opt--right .opt__mark { color: #4F7F68; }
+
+/* 答错：选中项标红 */
+.opt--wrong {
+  background: var(--c-red-soft);
+  border-color: var(--c-red);
+}
+.opt--wrong .opt__k { background: var(--c-red); border-color: var(--c-red); color: #fff; }
+.opt--wrong .opt__t { color: #9C3A2F; }
+.opt--wrong .opt__mark { color: var(--c-red); }
+
+/* 未选中的干扰项：退后 */
+.opt--dim { opacity: .42; }
+
+/* ============ Prochain / Dernier ============ */
+.qact {
+  display: flex;
+  align-items: stretch;
+  gap: 20rpx;
+  padding: 32rpx 40rpx 0;
+}
+.qact__btn {
+  height: 104rpx;
+  border-radius: var(--r-pill);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform .14s ease, opacity .14s ease;
+}
+.qact__btn--press { transform: scale(.98); opacity: .9; }
+.qact__btn--main {
+  flex: 2;
+  background: var(--c-blue);
+  color: #fff;
+  box-shadow: var(--sh-sm);
+}
+.qact__btn--sub {
+  flex: 1;
+  background: #fff;
+  color: var(--c-blue);
+  border: 1.5rpx solid rgba(23, 57, 107, .32);
+}
+.qact__fr { font-size: 30rpx; font-weight: 600; letter-spacing: .5rpx; }
+.qact__zh { font-size: 19rpx; opacity: .78; margin-top: 2rpx; }

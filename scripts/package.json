@@ -10,6 +10,7 @@
     "ci:upload": "node ci.js upload"
   },
   "dependencies": {
+    "@cloudbase/cli": "^3.10.1",
     "@cloudbase/node-sdk": "^2.9.0",
     "miniprogram-ci": "^2.1.31",
     "tencentcloud-sdk-nodejs-cam": "^4.1.319",

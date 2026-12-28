@@ -349,6 +349,15 @@
   color: var(--c-blue);
   padding: 6rpx 0;
 }
+/* 订阅额度用完后重新授权 */
+.renew-btn {
+  font-size: 24rpx;
+  color: #fff;
+  background: var(--c-blue);
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  flex: 0 0 auto;
+}
 
 /* 关于 */
 .about {

@@ -1,7 +1,5 @@
 {
-  "usingComponents": {
-    "flag-dot": "/components/flag-dot/flag-dot"
-  },
+  "usingComponents": {},
   "navigationStyle": "custom",
   "backgroundColor": "#FAF7F2"
 }

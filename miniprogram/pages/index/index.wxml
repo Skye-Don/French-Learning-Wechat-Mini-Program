@@ -58,7 +58,6 @@
         <view class="tag tag--red">Aujourd'hui</view>
         <view class="tag">{{dailyMeta.typeLabel}}</view>
         <view class="tag tag--line">{{daily.cefr_level}}</view>
-        <view class="daily__flag"><flag-dot code="{{dailyMeta.variety.code}}" label="{{dailyMeta.variety.label}}" size="sm" /></view>
       </view>
 
       <view class="daily__text serif">{{daily.original_text}}</view>
@@ -107,10 +106,10 @@
       <view class="soon__item">
         <view class="soon__dot"></view>
         <view class="grow">
-          <view class="soon__name">Audio · 音频播放</view>
-          <view class="soon__desc">单词和句子，点一下就听见</view>
+          <view class="soon__name">Classement PK · 学生 PK 排行榜</view>
+          <view class="soon__desc">和同学比一比谁学得更多、更准</view>
         </view>
-        <view class="tag tag--line">V1.1</view>
+        <view class="tag tag--line">V2</view>
       </view>
       <view class="soon__item">
         <view class="soon__dot"></view>
@@ -131,5 +130,5 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
 </view>

@@ -272,3 +272,17 @@
 .flt__foot text:active {
   opacity: .6;
 }
+
+/* 审核状态徽标 + 放行按钮（内容大清洗统一口径） */
+.fc__st {
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 5rpx;
+  white-space: nowrap;
+}
+.fc__st--ok { color: #2E7D4F; background: #E6F4EC; }
+.fc__st--pending { color: #A87C33; background: #FBF3E3; }
+.op--ok { background: #E6F4EC; }
+.op--ok .op__fr { color: #2E7D4F; }
+.op--ok .op__zh { color: rgba(46, 125, 79, 0.6); }
+.op--ok.op--press { background: #D3EADB; }

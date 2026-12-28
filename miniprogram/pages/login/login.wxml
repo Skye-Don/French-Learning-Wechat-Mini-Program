@@ -2,11 +2,11 @@
   <!-- 品牌区 -->
   <view class="brand">
     <image class="brand__mark" src="/assets/logo-mark.png" mode="widthFix" />
-    <view class="brand__name serif">FrancEtude</view>
+    <view class="brand__name serif">FrançÉtude</view>
   </view>
 
   <view class="slogan">
-    <view class="slogan__t serif">学真实法语，<br/>不只是课本里的法语</view>
+    <view class="slogan__t serif">Apprendre le vrai français, pas que dans le livre NUL</view>
   </view>
 
   <!-- 头像昵称（可选，填了更好认） -->

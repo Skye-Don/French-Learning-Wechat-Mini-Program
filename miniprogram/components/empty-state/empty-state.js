@@ -9,6 +9,8 @@ Component({
     text: { type: String, value: '这里还什么都没有' },
     hint: { type: String, value: '' },
     actionText: { type: String, value: '' },
+    /* large：复习空态等需要更醒目的场景，整体放大一档 */
+    large: { type: Boolean, value: false },
   },
   methods: {
     onAction() {

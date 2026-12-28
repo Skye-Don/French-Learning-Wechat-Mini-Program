@@ -45,7 +45,7 @@
       -->
       <view wx:for="{{list}}" wx:key="_id" class="crow">
         <view class="crow__main" data-id="{{item._id}}" bindtap="goEdit">
-          <view class="crow__title">{{item.t}}</view>
+          <view class="crow__title serif">{{item.zh}}</view>
           <view class="crow__meta">
             <text class="tag tag--mini tag--line lvchip lvchip--{{item.lv}}">{{item.lv}}</text>
             <text class="tag tag--mini">{{item.exCount}} ex.</text>
@@ -67,7 +67,7 @@
           <view
             class="cop cop--danger"
             data-id="{{item._id}}"
-            data-t="{{item.t}}"
+            data-t="{{item.zh}}"
             catchtap="onDelete"
             hover-class="cop--press"
             hover-stay-time="60"

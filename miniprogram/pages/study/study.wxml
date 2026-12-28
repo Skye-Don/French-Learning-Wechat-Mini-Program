@@ -48,6 +48,16 @@
           <text class="lvcard__state">{{item.stateText}}</text>
           <text class="lvcard__arrow">›</text>
         </view>
+
+        <!-- 未解锁：像素锁浮层 + 解锁引导（最上层，不随内容虚化变淡） -->
+        <view wx:if="{{!item.actionable}}" class="lvlock-wrap">
+          <view class="pixlock" aria-label="未解锁">
+            <view class="pixlock__shackle"></view>
+            <view class="pixlock__body"></view>
+            <view class="pixlock__hole"></view>
+          </view>
+          <view class="lvlock-hint">Passez un test pour déverrouiller</view>
+        </view>
       </view>
     </view>
   </view>
@@ -75,5 +85,5 @@
     <view class="btn btn--ghost btn--block" bindtap="goReviewAll">Réviser · 复习待学卡片</view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.6</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
 </view>

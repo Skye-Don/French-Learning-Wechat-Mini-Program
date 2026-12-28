@@ -2,7 +2,7 @@
  * 真实语料云函数（学习者端只读）
  * 对应 PRD 11 章：getAuthenticCorpora / getCorpusDetail / dailyCorpus
  *
- * 权限：学习者只能读到 review_status = published 的语料（PRD 10.4）
+ * 权限：学习者只能读到 status = approved 的语料（内容大清洗后统一审核口径）
  */
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
@@ -32,7 +32,7 @@ exports.main = async (event) => {
     switch (action) {
       case 'list': {
         const { sourceType, level, variety, keyword, page = 1, pageSize = 10 } = event
-        let where = { review_status: 'published' }
+        let where = { status: 'approved' }
         if (!optIn) where.is_sensitive = _.neq(true)
         if (sourceType) where.source_type = sourceType
         if (level) where.cefr_level = level
@@ -70,7 +70,7 @@ exports.main = async (event) => {
         if (!id) return fail(400, '缺少 id')
         const res = await db.collection('authentic_corpora').doc(id).get()
         const item = res.data
-        if (!item || item.review_status !== 'published') {
+        if (!item || item.status !== 'approved') {
           return fail(404, '语料不存在或未发布')
         }
         if (item.is_sensitive && !optIn) {
@@ -79,7 +79,7 @@ exports.main = async (event) => {
         const relatedRes = await db
           .collection('authentic_corpora')
           .where({
-            review_status: 'published',
+            status: 'approved',
             source_type: item.source_type,
             _id: _.neq(id),
           })
@@ -93,7 +93,7 @@ exports.main = async (event) => {
         const today = beijingToday()
         const seed = Number(today.replace(/-/g, ''))
         const coll = db.collection('authentic_corpora')
-        let where = { review_status: 'published' }
+        let where = { status: 'approved' }
         if (!optIn) where.is_sensitive = _.neq(true)
         const countRes = await coll.where(where).count()
         if (!countRes.total) return ok(null)

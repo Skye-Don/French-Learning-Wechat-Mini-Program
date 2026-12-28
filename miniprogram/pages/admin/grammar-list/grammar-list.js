@@ -59,7 +59,7 @@ Page({
     const { id, t } = e.currentTarget.dataset
     wx.showModal({
       title: 'Supprimer',
-      content: `确认删除语法点「${t}」？学员端会立刻不再显示。`,
+      content: `Supprimer le point de grammaire « ${t} » ? Il disparaîtra immédiatement pour les élèves.`,
       confirmText: '删除',
       confirmColor: '#D8483A',
       success: async (r) => {

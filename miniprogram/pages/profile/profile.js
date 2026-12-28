@@ -2,6 +2,7 @@ const api = require('../../services/api')
 const { weekGrid, weekRangeText } = require('../../utils/date')
 const { resolveAvatarUrl, uploadAvatar } = require('../../utils/avatar')
 const { levelIcon } = require('../../utils/level-icon')
+const { requestSubscribe, isConfigured: subscribeConfigured } = require('../../utils/subscribe')
 const LV_TITLES = { A1: 'Débutant', A2: 'Junior', B1: 'Intermédiaire', B2: 'Intermédiaire avancé' }
 
 Page({
@@ -10,7 +11,8 @@ Page({
     loading: true,
     user: { nickName: 'Étudiant', level: 'A1', levelIcon: levelIcon('A1') },
     levelTitle: 'Débutant',
-    prefs: { sensitive_opt_in: false, daily_goal: 10, reminder_enabled: false, reminder_time: '20:00' },
+    prefs: { sensitive_opt_in: false, daily_goal: 10, reminder_enabled: false, reminder_time: '20:00', subscribe_quota: 0 },
+    subscribeReady: subscribeConfigured(),
     summary: { streak: 0, totalLearned: 0, learnedToday: 0, goal: 10, week: [] },
     week: [],
     weekRange: '',
@@ -44,9 +46,9 @@ Page({
     wx.navigateTo({ url: '/pages/login/login' })
   },
 
-  /* V1 等级切换入口 */
+  /* 等级入口：学习主页顶部已有完整等级卡片，直接回学习页 */
   goLevelSelect() {
-    wx.navigateTo({ url: '/pages/v1/v1?view=levelSelect' })
+    wx.switchTab({ url: '/pages/study/study' })
   },
 
   async onLogout() {
@@ -183,14 +185,48 @@ Page({
     })
   },
 
-  onToggleReminder(e) {
+  async onToggleReminder(e) {
     const value = e.detail.value
-    api.updatePreferences({ reminder_enabled: value }).then(() => {
-      this.setData({ 'prefs.reminder_enabled': value })
-      if (value) {
-        wx.showToast({ title: 'V1.0 仅保存开关，后续接入订阅消息', icon: 'none' })
+
+    // 关闭：随时可关，直接保存即可（合规：用户可随时撤回订阅）
+    if (!value) {
+      const res = await api.updatePreferences({ reminder_enabled: false })
+      if (res && res.code === 0) this.setData({ 'prefs.reminder_enabled': false })
+      return
+    }
+
+    // 开启：先请求微信一次性订阅授权，用户同意才记一条下发额度
+    wx.showLoading({ title: '正在请求授权…', mask: true })
+    const auth = await requestSubscribe()
+    wx.hideLoading()
+
+    if (!auth.configured) {
+      // 模板 ID 未配置（测试期）：只保存开关，不打扰用户、不弹授权框
+      const res = await api.updatePreferences({ reminder_enabled: true })
+      if (res && res.code === 0) {
+        this.setData({ 'prefs.reminder_enabled': true })
+        wx.showToast({ title: '已开启（模板未配置，暂不推送）', icon: 'none' })
       }
-    })
+      return
+    }
+    if (!auth.ok || !auth.accepted) {
+      // 用户拒绝 / 基础库不支持 / 授权失败：开关回滚
+      this.setData({ 'prefs.reminder_enabled': false })
+      const msg = auth.reason === 'user_declined' ? '未授权，无法推送提醒' : '授权失败，请稍后重试'
+      wx.showToast({ title: msg, icon: 'none' })
+      return
+    }
+
+    // 授权成功：云端累计额度 + 打开开关
+    await api.recordSubscribe(1)
+    const res = await api.updatePreferences({ reminder_enabled: true })
+    if (res && res.code === 0) {
+      this.setData({
+        'prefs.reminder_enabled': true,
+        'prefs.subscribe_quota': (this.data.prefs.subscribe_quota || 0) + 1,
+      })
+      wx.showToast({ title: '已开启，将按设定时间提醒', icon: 'none' })
+    }
   },
 
   onChangeReminderTime(e) {
@@ -198,6 +234,25 @@ Page({
     api.updatePreferences({ reminder_time: value }).then(() => {
       this.setData({ 'prefs.reminder_time': value })
     })
+  },
+
+  /* 续订：额度用完后重新请求一次授权，额度 +1（一次性订阅特性） */
+  async onRenewSubscribe() {
+    wx.showLoading({ title: '正在续订…', mask: true })
+    const auth = await requestSubscribe()
+    wx.hideLoading()
+    if (!auth.ok || !auth.accepted) {
+      wx.showToast({
+        title: auth.reason === 'user_declined' ? '未授权，无法续订' : '续订失败，请稍后重试',
+        icon: 'none',
+      })
+      return
+    }
+    const res = await api.recordSubscribe(1)
+    if (res && res.code === 0) {
+      this.setData({ 'prefs.subscribe_quota': (this.data.prefs.subscribe_quota || 0) + 1 })
+      wx.showToast({ title: '续订成功，可再收一条提醒', icon: 'none' })
+    }
   },
 
   /* +/- 按钮：以当前输入框值为基准增减 */

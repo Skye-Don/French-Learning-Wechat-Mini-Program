@@ -23,13 +23,11 @@ const VARIETIES = [
 
 const CEFR = ['A1', 'A2', 'B1', 'B2']
 
+/* V1.1.7 简化审核：管理员只有一人，状态收敛到 4 态。
+   draft 草稿 / pending 待审核 / published 已发布 / archived 已归档。 */
 const REVIEW_STATUS = [
   { code: 'draft', label: '草稿' },
-  { code: 'collected', label: '已采集' },
-  { code: 'authenticity_check', label: '真实性校验' },
-  { code: 'expert_review', label: '语言审核' },
-  { code: 'culture_review', label: '文化审核' },
-  { code: 'copyright_check', label: '版权校验' },
+  { code: 'pending', label: '待审核' },
   { code: 'published', label: '已发布' },
   { code: 'archived', label: '已归档' },
 ]
@@ -49,11 +47,7 @@ const COPYRIGHT_FR = ['Original', 'Autorisé', 'Citation', 'À confirmer']
  */
 const REVIEW_STATUS_FR = {
   draft: 'Brouillon',
-  collected: 'Collecté',
-  authenticity_check: 'Authenticité',
-  expert_review: 'Relecture linguistique',
-  culture_review: 'Relecture culturelle',
-  copyright_check: 'Droits',
+  pending: 'En attente',
   published: 'Publié',
   archived: 'Archivé',
 }

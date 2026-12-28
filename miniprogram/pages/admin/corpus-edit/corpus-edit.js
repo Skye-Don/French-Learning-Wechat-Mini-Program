@@ -5,7 +5,6 @@ const dict = require('../../../utils/dict')
    早先这里塞了 level=A1、variety=FR、score=4.5、copyright=original 这些"看起来像已填好"的值，
    老师会误以为系统已经替他选完，直接点提交就漏了溯源信息。 */
 const EMPTY = {
-  title: '',
   original_text: '',
   translation: '',
   context_scene: '',
@@ -81,14 +80,13 @@ Page({
       isEdit: true,
       form: {
         _id: c._id,
-        title: c.title || '',
         original_text: c.original_text || '',
         translation: c.translation || '',
         context_scene: c.context_scene || '',
         source_name: c.source_name || '',
         source_type: c.source_type || 'real_life',
         cefr_level: c.cefr_level || 'A1',
-        language_variety: c.language_variety || 'FR',
+        language_variety: 'FR',
         topic_input: (c.topic_tags || []).join('、'),
         vocab_input: vocabInput,
         grammar: (c.annotation && c.annotation.grammar) || '',
@@ -117,10 +115,6 @@ Page({
 
   onPickLevel(e) {
     this.setData({ 'form.cefr_level': e.currentTarget.dataset.code })
-  },
-
-  onPickVariety(e) {
-    this.setData({ 'form.language_variety': e.currentTarget.dataset.code })
   },
 
   onPickCopyright(e) {
@@ -204,7 +198,6 @@ Page({
 
     return {
       _id: f._id,
-      title: f.title.trim(),
       original_text: f.original_text.trim(),
       translation: f.translation.trim(),
       context_scene: f.context_scene.trim(),
@@ -256,7 +249,8 @@ Page({
   },
 
   async submitReview() {
-    await this.submit('collected', '已提交审核')
+    // V1.1.7：单层审核，提交即进入待审核（pending），不再逐层流转
+    await this.submit('pending', '已提交审核')
   },
 
   async submit(status, toast) {
@@ -265,10 +259,6 @@ Page({
     this.setData({ saving: true })
 
     const payload = this.buildPayload(status)
-    if (!payload.title) {
-      payload.title = payload.original_text.slice(0, 18) || 'Corpus sans titre'
-    }
-
     const res = await api.adminSaveCorpus(payload)
     this.setData({ saving: false })
 

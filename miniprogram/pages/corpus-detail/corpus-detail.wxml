@@ -15,7 +15,6 @@
         <view class="main__top">
           <view class="tag tag--red">{{meta.typeLabel}}</view>
           <view class="tag">{{corpus.cefr_level}}</view>
-          <view class="main__flag"><flag-dot code="{{meta.variety.code}}" label="{{meta.variety.label}}" size="sm" /></view>
         </view>
 
         <!-- 等级不再设门禁，超出当前水平只做一句提示 -->

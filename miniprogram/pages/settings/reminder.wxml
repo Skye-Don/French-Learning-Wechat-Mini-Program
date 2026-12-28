@@ -2,7 +2,7 @@
   <view class="fr-card row">
     <view>
       <view class="row-title">每日学习提醒</view>
-      <view class="muted row-sub">开启后将在设定时间推送提醒（V1 生效）</view>
+      <view class="muted row-sub">开启后将在设定时间推送提醒，可在「我的」页授权</view>
     </view>
     <view class="switch {{enabled ? 'on' : ''}}" bindtap="onToggle"><view class="knob"></view></view>
   </view>
@@ -28,7 +28,7 @@
   <button class="fr-btn" disabled="{{saving}}" bindtap="onSave">{{saving ? '保存中…' : '保存设置'}}</button>
 
   <view class="muted foot-note">
-    注：微信订阅消息需用户在小程序内逐次授权，V0 仅预留设置项与接口，
-    实际推送能力在 V1 接入 wx.requestSubscribeMessage 后生效
+    注：微信一次性订阅消息需用户在小程序内逐次授权，每授权一次可推送一条；
+    用完后可在「我的」页重新开启续订，也可随时关闭。
   </view>
 </view>

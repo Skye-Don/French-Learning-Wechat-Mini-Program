@@ -1,5 +1,6 @@
 const api = require('../../services/api')
 const audioPlayer = require('../../utils/audio')
+const { buildOptions } = require('../../utils/quiz')
 
 Page({
   data: {
@@ -8,15 +9,23 @@ Page({
     loading: true,
     cards: [],
     index: 0,
-    flipped: false,
     card: null,
+    isPhrase: false,
+
+    /* 四选一 */
+    options: [],          // [{ key, text, correct }]
+    picked: -1,           // 选中的下标，-1 = 未选
+    answered: false,      // 是否已作答
+    isRight: false,       // 本题是否答对
+    flipped: false,       // 答完后可翻面看详解
+    scored: false,        // 本题是否已计入统计
+
     knownCount: 0,
     unknownCount: 0,
     finished: false,
     checkedIn: false,
     streak: 0,
     unknownIds: [],
-    isPhrase: false,
   },
 
   onLoad(options) {
@@ -44,16 +53,47 @@ Page({
     this.setData({
       loading: false,
       cards,
-      card: cards[0] || null,
       finished: cards.length === 0,
       index: 0,
       knownCount: 0,
       unknownCount: 0,
       unknownIds: [],
     })
+    this.loadCard(0)
   },
 
+  /** 载入第 i 张卡并生成四选一 */
+  loadCard(i) {
+    const card = this.data.cards[i]
+    if (!card) return
+    this.setData({
+      index: i,
+      card,
+      options: buildOptions(card, this.data.cards),
+      picked: -1,
+      answered: false,
+      isRight: false,
+      flipped: false,
+      scored: false,
+    })
+  },
+
+  /** 选一个选项：答对标绿；答错选中项标红 + 正确项标绿 */
+  pick(e) {
+    if (this.data.answered) return
+    const idx = Number(e.currentTarget.dataset.idx)
+    const opt = this.data.options[idx]
+    if (!opt) return
+    this.setData({
+      picked: idx,
+      answered: true,
+      isRight: opt.correct,
+    })
+  },
+
+  /** 轻触卡片翻面看详解（作答后才允许） */
   flip() {
+    if (!this.data.answered) return
     this.setData({ flipped: !this.data.flipped })
   },
 
@@ -74,15 +114,32 @@ Page({
     audioPlayer.stop()
   },
 
-  /* 学完 → 配套练习（5 题） */
-  goExercise() {
-    wx.navigateTo({ url: '/pages/v1/v1?view=exercise' })
+  /** Prochain · 下一条 */
+  async next() {
+    if (!this.data.answered) {
+      wx.showToast({ title: 'Choisissez une réponse · 请先作答', icon: 'none' })
+      return
+    }
+    await this.submit(this.data.isRight)
+    const nxt = this.data.index + 1
+    if (nxt >= this.data.cards.length) {
+      this.setData({ finished: true })
+      return
+    }
+    this.loadCard(nxt)
   },
 
-  async mark(e) {
-    const known = e.currentTarget.dataset.known === true || e.currentTarget.dataset.known === 'true'
-    const { card } = this.data
-    if (!card) return
+  /** Dernier · 上一条（只回看，不重复计分） */
+  prev() {
+    if (this.data.index <= 0) return
+    this.loadCard(this.data.index - 1)
+  },
+
+  /** 记录本题结果（同一张卡只计一次） */
+  async submit(known) {
+    const { card, scored } = this.data
+    if (!card || scored) return
+    this.setData({ scored: true })
 
     api.submitReview(card._id, known)
 
@@ -94,56 +151,43 @@ Page({
       }
     }
 
-    const next = this.data.index + 1
-    if (next >= this.data.cards.length) {
-      this.setData({
-        finished: true,
-        knownCount: this.data.knownCount + (known ? 1 : 0),
-        unknownCount: this.data.unknownCount + (known ? 0 : 1),
-        unknownIds: known ? this.data.unknownIds : this.data.unknownIds.concat(card._id),
-      })
-      return
-    }
-    const unknownIds = known
-      ? this.data.unknownIds
-      : this.data.unknownIds.concat(card._id)
     this.setData({
-      index: next,
-      card: this.data.cards[next],
-      flipped: false,
       knownCount: this.data.knownCount + (known ? 1 : 0),
       unknownCount: this.data.unknownCount + (known ? 0 : 1),
-      unknownIds,
+      unknownIds: known ? this.data.unknownIds : this.data.unknownIds.concat(card._id),
     })
   },
 
+  /* 学完 → 配套练习（5 题） */
+  goExercise() {
+    wx.navigateTo({ url: '/pages/v1/v1?view=exercise' })
+  },
+
   restart() {
-    /* 「再过一遍不熟的」：先取出本轮标为不认识的卡，只重刷这些。
-       如果本轮全认识，就整课重来。 */
+    /* 「再过一遍不熟的」：只重刷本轮答错的卡；全对就整课重来。 */
     const only = this.data.unknownIds && this.data.unknownIds.length
       ? this.data.cards.filter((c) => this.data.unknownIds.indexOf(c._id) > -1)
       : this.data.cards
     this.setData({
       cards: only,
       unknownIds: [],
-      index: 0,
-      card: only[0] || null,
-      flipped: false,
       knownCount: 0,
       unknownCount: 0,
       finished: false,
     })
+    this.loadCard(0)
   },
 
   /* 中途退出：有进度时二次确认，避免误触丢掉本轮 */
   confirmQuit() {
-    if (this.data.index === 0 && this.data.knownCount === 0 && this.data.unknownCount === 0) {
+    const done = this.data.knownCount + this.data.unknownCount
+    if (done === 0) {
       this.goBack()
       return
     }
     wx.showModal({
       title: '要退出本课吗？',
-      content: `已经过了 ${this.data.index} / ${this.data.cards.length} 张，本轮的记录会保留。`,
+      content: `已经过了 ${done} / ${this.data.cards.length} 张，本轮的记录会保留。`,
       confirmText: '退出',
       cancelText: '继续学',
       confirmColor: '#A9625A',

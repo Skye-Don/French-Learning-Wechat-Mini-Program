@@ -64,7 +64,6 @@
           <view class="item__top">
             <view class="tag tag--mini">{{item.typeLabel}}</view>
             <view class="tag tag--mini lvchip lvchip--{{item.cefr_level}}">{{item.cefr_level}}</view>
-            <view class="item__flag"><flag-dot code="{{item.variety.code}}" label="{{item.variety.label}}" size="sm" /></view>
           </view>
 
           <view class="item__text serif">{{item.original_text}}</view>
