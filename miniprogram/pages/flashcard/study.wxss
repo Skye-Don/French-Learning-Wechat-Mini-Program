@@ -69,3 +69,4 @@
 .study-actions .fr-btn + .fr-btn { margin-left: 24rpx; }
 .btn-wrong { background: #D4837A; }
 .btn-right { background: #7CB69D; }
+/* FrancEtude editorial accent */.progressWrap__text { position: relative; }.progressWrap__text::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }

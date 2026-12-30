@@ -112,3 +112,4 @@
 .ob__actions {
   margin-top: 36rpx;
 }
+/* FrancEtude editorial accent */.ob__name { position: relative; }.ob__name::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }

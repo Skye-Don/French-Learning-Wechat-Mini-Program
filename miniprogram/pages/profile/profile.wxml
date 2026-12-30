@@ -56,7 +56,7 @@
         <view class="chart__axis"></view>
         <view wx:for="{{weekSegments}}" wx:key="key" class="chart__seg" style="left:{{item.left}}px;top:{{item.top}}px;width:{{item.w}}px;transform:rotate({{item.a}}deg);"></view>
         <view wx:for="{{geoPoints}}" wx:key="key" class="chart__pt" style="left:{{item.x}}px;top:{{item.y}}px;">
-          <view class="chart__dot"></view>
+          <view class="chart__dot {{item.isToday ? 'chart__dot--today' : ''}}"></view>
           <view class="chart__val">{{item.count}}</view>
         </view>
       </view>
@@ -149,7 +149,7 @@
 
   <view wx:if="{{showAbout}}" class="px mt-3">
     <view class="about">
-      <view class="about__title serif">FrancEtude 法语小站 V1.1.7</view>
+      <view class="about__title serif">FrancEtude 法语小站 V1.1.8</view>
       <view class="about__text">
         给法语学习者的一小块真实语境。所有语料来自真实生活采编，逐条标注来源、场景、语域与文化背景，不编造例句。
       </view>
@@ -187,7 +187,7 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.8</view>
 
   <!-- 头像授权引导：无有效头像时进页面弹一次，用微信官方 chooseAvatar 能力授权，
        弹过一次后写本地标记不再打扰。默认先显示字母头像兜底。 -->

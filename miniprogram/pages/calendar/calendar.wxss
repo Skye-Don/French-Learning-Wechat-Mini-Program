@@ -96,3 +96,4 @@
 }
 .legend__dot--on { background: var(--c-blue); }
 .legend__dot--today { background: var(--c-red); }
+/* FrancEtude editorial accent */.sum__item:first-child { position: relative; }.sum__item:first-child::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }

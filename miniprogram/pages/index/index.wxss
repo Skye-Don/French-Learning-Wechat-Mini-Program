@@ -339,3 +339,16 @@
 .startrow .start--rev .start__fr { color: var(--c-ink-2); }
 .startrow .start--rev .start__ring { border-color: rgba(23,57,107,.18); }
 .startrow .start--rev .start__arrow { color: var(--c-blue-mid); }
+
+/* French editorial details; existing content order and route targets stay intact. */
+.hero { position: relative; padding-right: 178rpx; }
+.bonnet, .paris-ink, .cafe-note, .pen-stroke { position: absolute; pointer-events: none; }
+.bonnet { width: 116rpx; height: 116rpx; right: 42rpx; bottom: 22rpx; }
+.dash__left { position: relative; z-index: 1; }
+.paris-ink { width: 190rpx; height: 118rpx; right: 24%; bottom: 22rpx; opacity: .28; }
+.daily { position: relative; }
+.cafe-note { width: 108rpx; height: 68rpx; right: 25rpx; top: 12rpx; opacity: .85; }
+.daily__top { padding-right: 92rpx; flex-wrap: wrap; }
+.section__title--bientot { position: relative; display: inline-block; }
+.pen-stroke { width: 116rpx; height: 72rpx; left: 0; bottom: -43rpx; }
+.startrow .start:active { transform: scale(.985); }

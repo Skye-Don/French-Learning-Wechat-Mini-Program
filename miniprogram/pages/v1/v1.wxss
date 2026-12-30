@@ -247,3 +247,4 @@
 /* 复习答错时：选项与操作栏浮在遮罩之上，保证仍可点按 */
 .revstage { position: relative; z-index: 21; }
 .ropts, .qact { position: relative; z-index: 22; }
+/* Small postmark detail, outside the interactive hit area. */.intro__fr { position: relative; }.intro__fr::after { content: ''; position: absolute; right: 8rpx; top: 50%; width: 54rpx; height: 34rpx; transform: translateY(-50%); border: 1rpx solid var(--c-red); border-radius: 50%; opacity: .38; pointer-events: none; }

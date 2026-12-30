@@ -35,6 +35,8 @@
   text-align: center;
   margin-bottom: 32rpx;
 }
+.doc__title { position: relative; }
+.doc__title::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin: 12rpx auto 0; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }
 
 .lead {
   font-size: 24rpx;

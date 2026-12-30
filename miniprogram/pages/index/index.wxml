@@ -1,5 +1,5 @@
 <view class="page page--tabbar" style="padding-top:{{topPad}}px;">
-  <view class="hero">
+  <view class="hero">    <image class="bonnet" src="/assets/french-details/bonnet-standing.png" mode="aspectFit" />
     <view class="hero__date">{{dateLabel}}</view>
     <view class="hero__title">
       <text class="serif">{{greeting}},</text>
@@ -10,7 +10,7 @@
   <!-- 学习状态卡：整块可点，进日历 -->
   <view class="px">
     <view class="dash fade-up" bindtap="goCalendar" hover-class="dash--press" hover-stay-time="80">
-      <view class="dash__left">
+      <image class="paris-ink" src="/assets/french-details/eiffel-ink.png" mode="aspectFit" />      <view class="dash__left">
         <view class="dash__label">
           <text>连续学习</text>
           <text class="dash__cal">日历 ›</text>
@@ -54,7 +54,7 @@
     <view wx:if="{{loading}}" class="skeleton" style="height:300rpx;"></view>
 
     <view wx:elif="{{daily}}" class="daily fade-up" data-id="{{daily._id}}" bindtap="goCorpusDetail">
-      <view class="daily__top">
+      <image class="cafe-note" src="/assets/french-details/cafe-carnet.png" mode="aspectFit" />      <view class="daily__top">
         <view class="tag tag--red">Aujourd'hui</view>
         <view class="tag">{{dailyMeta.typeLabel}}</view>
         <view class="tag tag--line">{{daily.cefr_level}}</view>
@@ -99,7 +99,7 @@
   <!-- 即将上线 -->
   <view class="px mt-6">
     <view class="section">
-      <view class="section__title serif">Bientôt</view>
+      <view class="section__title serif section__title--bientot">Bientôt<image class="pen-stroke" src="/assets/french-details/red-pencil.png" mode="aspectFit" /></view>
       <view class="section__zh">即将上线</view>
     </view>
     <view class="soon mt-3">
@@ -130,5 +130,5 @@
     </view>
   </view>
 
-  <view class="foot">FrancEtude 法语小站 · V1.1.7</view>
+  <view class="foot">FrancEtude 法语小站 · V1.1.8</view>
 </view>

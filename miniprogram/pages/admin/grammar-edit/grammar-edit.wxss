@@ -70,3 +70,4 @@
   font-size: 20rpx;
   color: var(--c-ink-3);
 }
+/* Small postmark detail, outside the interactive hit area. */.tip { position: relative; }.tip::after { content: ''; position: absolute; right: 8rpx; top: 50%; width: 54rpx; height: 34rpx; transform: translateY(-50%); border: 1rpx solid var(--c-red); border-radius: 50%; opacity: .38; pointer-events: none; }

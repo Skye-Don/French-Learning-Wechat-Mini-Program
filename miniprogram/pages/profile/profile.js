@@ -389,6 +389,7 @@ function buildSegments(points, chartW, chartH) {
     x: colW * (i + 0.5),
     y: padTop + (1 - p.pct / 100) * usableH,
     count: p.count,
+    isToday: !!points[i].isToday,
   }))
 
   // 线段：由相邻两点真实像素坐标求长度与旋转角

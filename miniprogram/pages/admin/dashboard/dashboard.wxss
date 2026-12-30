@@ -214,3 +214,4 @@
   font-size: 22rpx;
   color: rgba(255, 255, 255, .85);
 }
+/* FrancEtude editorial accent */.title { position: relative; }.title::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }

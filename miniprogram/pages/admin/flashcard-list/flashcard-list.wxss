@@ -308,3 +308,4 @@
   font-size: 17rpx;
   color: var(--c-ink-3);
 }
+/* FrancEtude editorial accent */.mhead__fr { position: relative; }.mhead__fr::after { content: ''; display: block; width: 48rpx; height: 3rpx; margin-top: 8rpx; background: linear-gradient(90deg, var(--c-blue) 0 58%, var(--c-red) 58% 100%); border-radius: 3rpx; opacity: .72; }
