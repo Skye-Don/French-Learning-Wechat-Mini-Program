@@ -2,15 +2,10 @@
   <nav-bar title="隐私政策" back="{{true}}" />
 
   <view class="doc px">
-    <view class="draft-note">
-      <view class="draft-note__t">测试版本 · 发布前请替换</view>
-      <view class="draft-note__d">本文档为模板，运营主体、联系方式、备案号等信息均以【】占位，正式上线前请替换为真实信息并经法务确认，同时需在微信公众平台配置《小程序用户隐私保护指引》。</view>
-    </view>
-
     <view class="doc__title serif">隐私政策</view>
-    <view class="doc__meta">版本号：V1.1.8　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
+    <view class="doc__meta">版本号：V1.1.8　|　生效日期：2026 年 12 月 31 日</view>
 
-    <view class="lead">【运营主体名称】（以下简称"我们"）重视你的个人信息保护。本政策说明我们如何收集、使用、存储和保护你的信息。请在使用本小程序前仔细阅读。</view>
+    <view class="lead">唐浩哲（以下简称"我们"）重视你的个人信息保护。本政策说明我们如何收集、使用、存储和保护你的信息。请在使用本小程序前仔细阅读。</view>
 
     <view class="clause">
       <view class="clause__h">一、我们收集的信息</view>
@@ -29,7 +24,7 @@
 
     <view class="clause">
       <view class="clause__h">三、信息的存储与安全</view>
-      <view class="clause__p">3.1 你的学习数据存储在腾讯云开发环境中，存储地域为【ap-shanghai】。我们采用权限校验、加密传输等措施保护数据安全。</view>
+      <view class="clause__p">3.1 你的学习数据存储在腾讯云开发环境中，存储地域为ap-shanghai。我们采用权限校验、加密传输等措施保护数据安全。</view>
       <view class="clause__p">3.2 未登录用户的临时数据仅保存在你的设备本地，清除小程序缓存后将无法恢复。</view>
       <view class="clause__p">3.3 我们仅在实现本政策目的所必需的期限内保留你的信息，法律另有规定的除外。</view>
     </view>
@@ -48,14 +43,14 @@
 
     <view class="clause">
       <view class="clause__h">六、未成年人保护</view>
-      <view class="clause__p">6.1 本小程序面向【适龄范围，如 12 周岁以上】用户。若你是未成年人，请在监护人陪同下阅读本政策并使用服务。</view>
+      <view class="clause__p">6.1 本小程序面向12周岁以上用户。若你是12周岁以上但是为未成年人，请在监护人陪同下阅读本政策并使用服务。</view>
       <view class="clause__p">6.2 我们不会明知收集未成年人的敏感个人信息，如发现此类情况将及时删除。</view>
     </view>
 
     <view class="clause">
       <view class="clause__h">七、政策更新与联系</view>
       <view class="clause__p">7.1 本政策可能随功能调整而更新，更新后将在小程序内公示，公示后继续使用即视为接受。</view>
-      <view class="clause__p">7.2 如你对本政策有任何疑问或投诉，请联系：运营主体【运营主体名称】，联系邮箱【联系邮箱】，联系电话【联系电话】。</view>
+      <view class="clause__p">7.2 如你对本政策有任何疑问或投诉，请联系：唐浩哲，联系邮箱 skyetang0426@gmail.com，联系电话+86 19983208391。</view>
     </view>
 
     <view class="doc__end">—— 本政策完 ——</view>
