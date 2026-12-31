@@ -2,17 +2,12 @@
   <nav-bar title="用户协议" back="{{true}}" />
 
   <view class="doc px">
-    <view class="draft-note">
-      <view class="draft-note__t">测试版本 · 发布前请替换</view>
-      <view class="draft-note__d">本文档为模板，运营主体、联系方式、备案号等信息均以【】占位，正式上线前请替换为真实信息并经法务确认。</view>
-    </view>
-
     <view class="doc__title serif">用户服务协议</view>
-    <view class="doc__meta">版本号：V1.1.8　|　生效日期：【YYYY 年 MM 月 DD 日】</view>
+    <view class="doc__meta">版本号：V1.1.8　|　生效日期：2026 年 12 月 31 日</view>
 
     <view class="clause">
       <view class="clause__h">一、协议的适用范围</view>
-      <view class="clause__p">1.1 本《用户服务协议》（以下简称"本协议"）由【运营主体名称】（以下简称"我们"）与使用该小程序（以下简称"本小程序"）的用户（以下简称"你"）共同订立，具有法律约束力。</view>
+      <view class="clause__p">1.1 本《用户服务协议》（以下简称"本协议"）由唐浩哲（以下简称"我们"）与使用该小程序（以下简称"本小程序"）的用户（以下简称"你"）共同订立，具有法律约束力。</view>
       <view class="clause__p">1.2 本小程序为法语学习工具，提供真实语境语料浏览、闪卡学习、打卡记录等功能。你在注册或使用前，应仔细阅读并同意本协议及《隐私政策》；如不同意，请停止使用。</view>
       <view class="clause__p">1.3 本小程序目前为测试版本，功能与数据可能调整，我们保留在不违反法律的前提下修改本协议的权利，修改后将在小程序内公示。</view>
     </view>
@@ -33,7 +28,7 @@
 
     <view class="clause">
       <view class="clause__h">四、知识产权</view>
-      <view class="clause__p">4.1 本小程序的程序代码、界面设计、文字内容、图形标识等知识产权归【运营主体名称】或相关权利人所有，受法律保护。</view>
+      <view class="clause__p">4.1 本小程序的程序代码、界面设计、文字内容、图形标识等知识产权归相关权利人唐浩哲所有，受法律保护。</view>
       <view class="clause__p">4.2 小程序内展示的语料，其来源与授权情况在每条内容中标注。未经权利人许可，你不得复制、传播或用于商业用途。</view>
       <view class="clause__p">4.3 你在学习过程中产生的个人学习记录归你所有，你可随时通过清除本机数据或注销账号的方式处理。</view>
     </view>
@@ -52,7 +47,7 @@
 
     <view class="clause">
       <view class="clause__h">七、联系方式</view>
-      <view class="clause__p">如你对本协议有任何疑问、意见或投诉，请联系：运营主体【运营主体名称】，联系邮箱【联系邮箱】，联系电话【联系电话】，通信地址【通信地址】。</view>
+      <view class="clause__p">如你对本协议有任何疑问、意见或投诉，请联系：唐浩哲，联系邮箱 skyetang0426@gmail.com，联系电话+86 19983208391，通信地址四川省成都市双流区安福街18号。</view>
     </view>
 
     <view class="doc__end">—— 本协议完 ——</view>
